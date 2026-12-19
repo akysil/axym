@@ -1,6 +1,6 @@
 # Use written conventions as the baseline
 
-Accepted 2026-12-18. Superseded by [ADR 0003](0003-authority.md). Examples anonymized 2026-12-19.
+Accepted 2026-12-18. Superseded by [ADR 0003](0003-authority.md). Source references anonymized 2026-12-19.
 
 Two sampled implementations agree on unit boundaries. One unit exposes only its entry and keeps a connector internal. Another exposes a step as well. A selective barrel supports both cases. Keep extra file roles local.
 
