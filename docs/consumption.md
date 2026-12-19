@@ -75,7 +75,7 @@ export default mergeConfig(vitestConfig, {
 
 ## Agent instructions
 
-Keep `AGENTS.md` at the consumer root. Include the pinned rules alongside project-specific instructions.
+Keep `AGENTS.md` at the consumer root. In this example, the project adds its own rule for storing sample inputs alongside the pinned guidance.
 
 ```md
 Follow the [installed standard](node_modules/@akysil/standards/docs/) for conventions, testing and contributing.

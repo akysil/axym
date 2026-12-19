@@ -63,8 +63,6 @@ Sort object keys, enums, interfaces, object types, unions and intersections in a
 2. Constructor.
 3. Instance methods, then static methods, each public to protected to private.
 
-[ADR 0007](decisions/0007-independence.md) explains why ordering rules are explicit.
-
 ## Functions
 
 Name functions with a `function` declaration. Arrows stay inline.
