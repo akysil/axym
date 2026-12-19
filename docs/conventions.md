@@ -18,13 +18,13 @@ A unit consists of an entry file and its supporting files. Units can nest. Keep 
 
 When parts exchange data, diagram that flow in the readme, showing only immediate parts.
 
-At three or more files, put the unit in a folder named after the entry, e.g. `render/`. Count tests, count each subfolder once and exclude barrels. For example, `render.ts` and `render.test.ts` can stand alone. Adding `helpers/` brings the count to three.
+At three or more files, put the unit in a folder named after the entry, e.g. `render/`. Count tests and role files, count each subfolder once and exclude barrels. For example, `render.ts` and `render.test.ts` can stand alone. Adding `helpers/` brings the count to three.
 
 ## Files and names
 
 A non-barrel source file exports at most one symbol. Match the file stem to its name, including case. Use camelCase for functions and ordinary values, PascalCase for types and classes. Keep private types in the file that uses them. Tests export nothing. Preserve filenames and export forms mandated by a tool or framework.
 
-Create these files at the unit root only as needed. Each exports one object named after the file stem, with CONSTANT_CASE keys. Choose by meaning, even when every value is a string.
+Create these files only as needed, beside the entry. Give the unit its own folder even below the threshold if ownership would be ambiguous or names would collide. Each exports one object named after the file stem, with CONSTANT_CASE keys. Choose by meaning, even when every value is a string.
 
 | File | What determines the value | Example |
 | --- | --- | --- |
