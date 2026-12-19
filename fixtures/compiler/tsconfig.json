@@ -1,0 +1,5 @@
+{
+    "compilerOptions": { "noEmit": true, "target": "ES2022", "types": [] },
+    "extends": "@akysil/standards/tsconfig.json",
+    "files": ["strict.ts"]
+}

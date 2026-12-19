@@ -6,11 +6,13 @@
         "typescript": "~5.9.3"
     },
     "exports": {
-        "./docs/*.md": "./docs/*.md"
+        "./docs/*.md": "./docs/*.md",
+        "./tsconfig.json": "./compiler.json"
     },
     "files": [
         "CHANGELOG.md",
-        "docs"
+        "docs",
+        "compiler.json"
     ],
     "license": "MIT",
     "name": "@akysil/standards",
@@ -18,7 +20,7 @@
     "repository": "github:akysil/standard",
     "scripts": {
         "build": "npm pack",
-        "check": "tsc && node scripts/checkPackage.ts",
+        "check": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json && node scripts/checkPackage.ts",
         "release:dry-run": "bash scripts/validateRelease.sh",
         "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },
