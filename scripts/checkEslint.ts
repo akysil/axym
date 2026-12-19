@@ -1,16 +1,20 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+const commented = '{ // Settings\n"item":true,}';
 const samples = {
+    '.vscode/settings.json': commented,
     'example.css': 'a{color:red}',
     'example.html': '<!doctype html><html lang="en"><head><title>Example</title></head><body></body></html>',
     'example.json': '{"item10":10,"item2":2}',
+    'example.jsonc': commented,
     'example.md': '#   Example',
     'example.ts':
         'export interface Example{item10:string;item2:string;Alpha:string}\nexport function read({item2,item10}:{item10:string;item2:string}):string{return item2+item10}\nconsole.log("ok")',
     'example.yaml': 'key:    value',
+    'jsconfig.base.json': commented,
     'tsconfig.json': '{ // Project settings\n"compilerOptions":{"strict":true,},}',
 };
 const cwd = mkdtempSync('lint-');
@@ -22,6 +26,7 @@ function contents(): string[] {
 }
 
 try {
+    mkdirSync(join(cwd, '.vscode'));
     writeFileSync(
         join(cwd, 'eslint.config.mjs'),
         `
