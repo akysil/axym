@@ -1,37 +1,46 @@
 # Engineering conventions
 
-Follow the written rule when existing code differs. State each fact once and derive dependent definitions from it, for example types from a schema. Similarity alone does not justify a shared abstraction. Prefer an existing library operation when it fits.
+## Fundamentals
+
+Documented rules take precedence over existing patterns. Every character must earn its place, in code and docs.
+
+- **DRY** — State each fact once and link to it. Similarity alone isn't duplication.
+- **Single source of truth** — Derive dependent definitions from their authoritative source, e.g. types from a schema.
 
 ## Units
 
-A unit consists of an entry file and its supporting files. Units can nest. Keep each responsibility in the smallest unit that owns it.
+A unit consists of an entry file and its supporting files. Units can nest. Tests sit beside what they test.
 
 | Role | Example path | Purpose |
 | --- | --- | --- |
-| Entry | `render.ts` | Gives the unit its name and coordinates its work |
-| Step | `layout.ts` | Performs a distinct stage of that work |
+| Entry | `render.ts` | Gives the unit its name |
+| Step | `layout.ts` | Performs a distinct stage of the unit's workflow |
 | Helper | `helpers/measureText.ts` | Performs a stateless operation for a step |
 | Model | `models/TextBox.ts` | Defines an exported type |
 | Test | `layout.test.ts` | Exercises the adjacent source file |
 | Barrel | `index.ts` | Defines a folder's public surface |
 | Readme | `README.md` | Describes the unit and links to its parts' readmes |
 
-When parts exchange data, diagram that flow in the readme, showing only immediate parts.
+## Readmes
+
+Readmes nest like units. When parts exchange data, diagram that flow in the readme, showing only immediate parts.
+
+## Folders
 
 At three or more files, put the unit in a folder named after the entry, e.g. `render/`. Count tests and role files, count each subfolder once and exclude barrels. For example, `render.ts` and `render.test.ts` can stand alone. Adding `helpers/` brings the count to three.
 
 ## Files and names
 
-A non-barrel source file exports at most one symbol. Match the file stem to its name, including case. Use camelCase for functions and ordinary values, PascalCase for types and classes. Keep private types in the file that uses them. Tests export nothing. Preserve filenames and export forms mandated by a tool or framework.
+A non-barrel file may export at most one symbol, named after the file. Match the stem exactly, including case. Types used only inside it stay in it.
 
-Create these files only as needed, beside the entry. Give the unit its own folder even below the threshold if ownership would be ambiguous or names would collide. Each exports one object named after the file stem, with CONSTANT_CASE keys. Choose by meaning, even when every value is a string.
+Create only the config, labels, constants and data files the unit needs. Place them beside the entry. Each exports one object named after the file stem, with CONSTANT_CASE keys. Choose by meaning, even when every value is a string.
 
 | File | What determines the value | Example |
 | --- | --- | --- |
 | `CONFIG.ts` | A setting intended for tuning | `DEFAULT_LOCALE: 'en'` |
 | `LABELS.ts` | Text a person reads | `SAVE: 'Save'` |
 | `CONSTANTS.ts` | A fixed implementation or protocol requirement | `LANGUAGE_HEADER: 'Accept-Language'` |
-| `DATA.ts` | Static domain records | `LANGUAGES: [{ code: 'en', name: 'English' }]` |
+| `DATA.ts` | Static domain data | `LANGUAGES: [{ code: 'en', name: 'English' }]` |
 
 A retry limit chosen for tuning belongs in `CONFIG`. The same limit imposed by a protocol belongs in `CONSTANTS`. A display name embedded in a language record stays in `DATA`. The standalone caption above the language picker belongs in `LABELS`.
 
@@ -39,18 +48,32 @@ A retry limit chosen for tuning belongs in `CONFIG`. The same limit imposed by a
 
 Give every unit folder and every `helpers/` and `models/` folder an `index.ts`. Re-export only public files using `export *`. Use named exports so they cross these boundaries.
 
-For imports, type-only imports and re-exports, enter through the outermost barrel you cross. From outside `render/`, target `render/index.ts`, even for a nested model. Inside `render/`, reference siblings directly and reach models through `models/index.ts`, including from the unit barrel. Use the spelling required by the resolver, e.g. `./render` with a bundler or `./render/index.js` for compiled Node ESM. Never import your own barrel. Where no barrel exists, use the file path, respecting any intervening barrels.
+Import through a folder's barrel when importing from outside that folder. This applies at every boundary, including type-only imports and re-exports. From outside `render/`, target `render/index.ts`, even for a nested model. Inside `render/`, reference siblings directly and reach models through `models/index.ts`, including from the unit barrel. Use the spelling required by the resolver, e.g. `./render` with a bundler or `./render/index.js` for compiled Node ESM. Never import your own barrel. Where no barrel exists, use the file path, respecting any intervening barrels.
 
 Group imports by source, including type imports. Separate side effects, Node built-ins, packages, parent paths and local paths with blank lines, in that order. Sort within groups and sort re-exports where execution order permits. Preserve side-effect order.
 
 ## Declaration order
 
-After imports, put shared values and private types before the public declaration, then supporting function declarations in reading order. Keep initialization dependencies first. Sort independent object keys and type members alphabetically. Preserve meaningful order, including overload priority.
+Keep initialization dependencies first. Apply [hoisting](#hoisting) to immutable values and [fixture lifetime](testing.md#fixture-lifetime) to test declarations.
+
+Sort independent object keys and members of object types in ascending natural order, ignoring case. There is no blanket order for top-level declarations. For example, a module can put private types before its entry and supporting function declarations after it.
+
+## Functions
+
+Name functions with a `function` declaration. Arrows stay inline.
+
+A function with parameters takes one destructured object, unless a library or a fixed contract dictates its signature.
+
+Prefer destructuring over `object.property` reads.
 
 ## Hoisting
 
 Hoist immutable values to the highest scope where they remain valid. A `const` binding alone does not make its contents immutable.
 
-## Functions
+## Comments
 
-Use named function declarations and reserve arrows for inline callbacks. When a function needs arguments, take one destructured object unless a library or fixed signature dictates otherwise. Prefer destructuring over property reads. Comment only to explain reasoning that names and types cannot express.
+Comment only to explain why when the code can't. Names and types document the rest.
+
+## Libraries
+
+Prefer existing library functions to writing our own.
