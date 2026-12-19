@@ -45,7 +45,7 @@ jobs:
                   tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq '.[].ref')
                   if grep -Fxq "refs/tags/v$version" <<< "$tags"; then exit 1; fi
                   echo "VERSION=$version" >> "$GITHUB_ENV"
-            - run: npm ci
+            - run: npm ci --ignore-scripts
             - run: npm run release:dry-run
             - name: Check packed consumers without changing the artifact
               run: |

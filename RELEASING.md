@@ -30,7 +30,7 @@ Publication is disabled during bootstrap. Follow [the release constraints](docs/
 
 1. Implement the packed fixture gate (`npm run check:consumers`, #12) against the built archive and require it in CI.
 2. Record explicit owner approval for the first release under #13, including npm access and intended repository visibility. Only then replace the bootstrap private assertion in `scripts/checkPackage.ts` and set `private` to `false` in a reviewed change. Update the unpublished notices.
-3. Restrict the GitHub `npm` environment to main with owner approval. Configure its `NPM_TOKEN` secret with the minimum publish scope and lifetime. Keep the environment unconfigured until protection is available.
+3. Restrict the GitHub `npm` environment to main with owner approval. Record verification of both protections under #13. Only then configure `NPM_TOKEN` as an environment secret with the minimum publish scope and lifetime. Never store it as a repository or organization secret.
 
 ## Authorization
 
