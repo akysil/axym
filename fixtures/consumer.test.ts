@@ -1,10 +1,10 @@
 import { execFileSync, spawnSync } from 'node:child_process';
-import { copyFileSync, readFileSync, realpathSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdtempSync, readFileSync, realpathSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { ESLint } from 'eslint';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 
 const documents = [
     'consumption',
@@ -22,6 +22,20 @@ const documents = [
     'decisions/0009-project-layout',
 ];
 
+function copySample({ name }: { name: string }): string {
+    const cwd = mkdtempSync(join(import.meta.dirname, 'sample-'));
+    onTestFinished(() => rmSync(cwd, { force: true, recursive: true }));
+    cpSync(join(import.meta.dirname, name), cwd, { recursive: true });
+    return cwd;
+}
+
+function failure({ args, cwd }: { args: string[]; cwd: string }): { stderr: string; stdout: string } {
+    const { error, status, stderr, stdout } = spawnSync(process.execPath, args, { cwd, encoding: 'utf8' });
+    if (error) throw error;
+    if (status !== 1) throw new Error(`Expected exit 1, got ${status}\n${stderr}${stdout}`);
+    return { stderr, stdout };
+}
+
 describe('installed package', () => {
     it.each(documents)('exports %s', (name) => {
         const path = `docs/${name}.md`;
@@ -31,12 +45,10 @@ describe('installed package', () => {
     });
 
     it('reports and fixes each language in one pass', { timeout: 60000 }, () => {
-        const cwd = join(import.meta.dirname, 'fixtures/eslint');
+        const cwd = copySample({ name: 'eslint' });
         const files = ['css', 'html', 'json', 'md', 'ts', 'yaml'].map((extension) => `example.${extension}`);
         const eslint = [join(import.meta.dirname, 'node_modules/eslint/bin/eslint.js'), '--config', 'config.mjs', ...files];
-        const result = spawnSync(process.execPath, [...eslint, '--format', 'json'], { cwd, encoding: 'utf8' });
-        expect(result.status).toBe(1);
-        const reports = JSON.parse(result.stdout) as ESLint.LintResult[];
+        const reports = JSON.parse(failure({ args: [...eslint, '--format', 'json'], cwd }).stdout) as ESLint.LintResult[];
         expect(reports).toHaveLength(files.length);
         for (const { messages } of reports) {
             expect(messages).toContainEqual(expect.objectContaining({ ruleId: 'prettier/prettier', severity: 2 }));
@@ -50,20 +62,16 @@ describe('installed package', () => {
     });
 
     it('relaxes only the selected coverage threshold', { timeout: 60000 }, () => {
-        const cwd = join(import.meta.dirname, 'fixtures/thresholds');
+        const cwd = copySample({ name: 'thresholds' });
         const vitest = [join(import.meta.dirname, 'node_modules/vitest/vitest.mjs'), 'run', 'src/sign.test.ts'];
-        const options = { cwd, encoding: 'utf8' } as const;
-        const partial = spawnSync(process.execPath, vitest, options);
-        expect(partial.status).toBe(1);
-        expect(partial.stdout + partial.stderr).toMatch(/Coverage for branches .*does not meet global threshold \(100%\)/);
+        expect(failure({ args: vitest, cwd }).stderr).toMatch(/Coverage for branches .*does not meet global threshold \(100%\)/);
         const relaxed = [...vitest, '--config', 'override.ts'];
-        execFileSync(process.execPath, relaxed, options);
+        execFileSync(process.execPath, relaxed, { cwd });
         copyFileSync(join(cwd, '../vitest/report.ts'), join(cwd, 'src/report.ts'));
-        const untested = spawnSync(process.execPath, relaxed, options);
-        expect(untested.status).toBe(1);
+        const untested = failure({ args: relaxed, cwd });
         expect(untested.stdout).toContain('report.ts');
         for (const metric of ['lines', 'functions', 'statements']) {
-            expect(untested.stdout + untested.stderr).toMatch(new RegExp(`Coverage for ${metric} .*does not meet global threshold \\(100%\\)`));
+            expect(untested.stderr).toMatch(new RegExp(`Coverage for ${metric} .*does not meet global threshold \\(100%\\)`));
         }
     });
 });

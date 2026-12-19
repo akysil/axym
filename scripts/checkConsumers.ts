@@ -18,20 +18,20 @@ const options = { cwd, env, stdio: 'inherit' } as const;
 
 try {
     assert(!cwd.startsWith(realpathSync('.') + sep), 'Consumer must be outside the checkout');
-    const fixtures = globSync('fixtures/{compiler,eslint,thresholds,thresholds/src,vitest}/*.{css,html,json,md,mjs,ts,yaml}');
-    for (const file of [archive, ...fixtures, 'vitest.config.ts']) {
+    const fixtures = globSync('{compiler,eslint,thresholds,thresholds/src,vitest}/*.{css,html,json,md,mjs,ts,yaml}', { cwd: 'fixtures' });
+    for (const file of [...fixtures, 'consumer.test.ts', 'vitest.config.ts']) {
         const target = join(cwd, file);
         mkdirSync(dirname(target), { recursive: true });
-        copyFileSync(file, target);
+        copyFileSync(join('fixtures', file), target);
     }
-    copyFileSync('fixtures/consumer.test.ts', join(cwd, 'consumer.test.ts'));
+    copyFileSync(archive, join(cwd, archive));
     writeFileSync(join(cwd, 'package.json'), JSON.stringify({ private: true, type: 'module' }));
     execFileSync('npm', ['install', '--ignore-scripts', '--strict-peer-deps', '--install-strategy=nested', '--no-audit', '--no-fund', `./${archive}`, ...versions], options);
     const installed = JSON.parse(readFileSync(join(cwd, 'node_modules/@akysil/standards/package.json'), 'utf8')) as typeof manifest;
     for (const peer of peers) assert(installed.peerDependencies[peer], peer);
-    for (const compiler of ['fixtures/compiler', 'fixtures/compiler/override.json']) execFileSync(process.execPath, [tsc, '-p', compiler], options);
+    for (const compiler of ['compiler', 'compiler/override.json']) execFileSync(process.execPath, [tsc, '-p', compiler], options);
     const flags = ['--strict', '--noEmit', '--skipLibCheck', '--module', 'NodeNext', '--allowJs', '--checkJs'];
-    const configs = ['consumer.test.ts', 'fixtures/eslint/config.mjs', 'vitest.config.ts', ...globSync('fixtures/thresholds/**/*.ts', { cwd })];
+    const configs = ['consumer.test.ts', 'eslint/config.mjs', 'vitest.config.ts', ...globSync('thresholds/**/*.ts', { cwd })];
     execFileSync(process.execPath, [tsc, ...flags, ...configs], options);
     execFileSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], options);
 } finally {
