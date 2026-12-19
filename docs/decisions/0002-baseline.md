@@ -1,6 +1,6 @@
 # Use written conventions as the baseline
 
-Accepted 2026-12-18
+Accepted 2026-12-18. Superseded by [ADR 0003](0003-authority.md).
 
 [ParserBench](https://github.com/akysil/parserbench/blob/99a77676977db73277434ad3ac84da98086697a0/docs/conventions.md) and a second project agree on unit boundaries. ParserBench's `configs/csvParse` exposes its entry and keeps its connector internal. a second project's `agent` also exposes a step. Both fit a selective barrel. Keep a second project's extra prompt role local.
 
