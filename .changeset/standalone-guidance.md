@@ -2,4 +2,4 @@
 '@akysil/standards': patch
 ---
 
-Add ADR 0007 explaining how the pinned written conventions govern discrepancies with tooling.
+Use the rules and examples included in the pinned package without needing access to other projects.

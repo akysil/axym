@@ -75,7 +75,7 @@ export default mergeConfig(vitestConfig, {
 
 ## Agent instructions
 
-Keep `AGENTS.md` at the consumer root. In this example, the project adds its own rule for storing sample inputs alongside the pinned guidance.
+Keep `AGENTS.md` at the consumer root. Link to the [self-contained standard](decisions/0007-independence.md) at the pinned version. In this example, the project adds its own rule for storing sample inputs alongside the pinned guidance.
 
 ```md
 Follow the [installed standard](node_modules/@akysil/standards/docs/) for conventions, testing and contributing.
@@ -83,6 +83,6 @@ If unavailable, use the [tag matching the exact package pin](https://github.com/
 Keep sample inputs in the unit’s `examples/` folder.
 ```
 
-Local commands, permissions, operational policy and extensions remain authoritative in their scope. The [pinned written standard](conventions.md#fundamentals) governs shared rules, including conflicts with presets or existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
+Local commands, permissions, operational policy and extensions remain authoritative in their scope. The pinned written standard governs shared rules and takes precedence over existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
 
 If neither source is accessible, report the missing version and access problem. Never substitute a moving branch. Defer managed Markdown copies until direct access proves unreliable.
