@@ -24,6 +24,8 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes). Keep paths and ignores in the project.
 
+The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for the three root configuration files below. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
+
 ### TypeScript
 
 Extend the compiler defaults in `tsconfig.json`. Choose the runtime, module resolution, inputs and output locally.
@@ -38,7 +40,7 @@ Extend the compiler defaults in `tsconfig.json`. Choose the runtime, module reso
 
 ### Prettier
 
-Set `"prettier": "@akysil/standards/prettier"` in `package.json` for direct use. For customization, use `prettier.config.mjs` instead. Keep exclusions in `.prettierignore`.
+Set `"prettier": "@akysil/standards/prettier"` in `package.json` for direct use. This string loads the preset itself, so the planned package exposes it as a default export at this one subpath. For customization, use `prettier.config.mjs` instead. Keep exclusions in `.prettierignore`.
 
 ```js
 import prettier from '@akysil/standards/prettier';
@@ -67,10 +69,10 @@ export default defineConfig([
 Merge shared defaults in `vitest.config.ts`. The package resolves its own setup. Append only local setup so the shared file appears once. Keep test selection, environment and coverage thresholds local.
 
 ```ts
-import vitest from '@akysil/standards/vitest';
+import { vitestConfig } from '@akysil/standards/vitest';
 import { mergeConfig } from 'vitest/config';
 
-export default mergeConfig(vitest, {
+export default mergeConfig(vitestConfig, {
     test: { environment: 'node', include: ['src/**/*.test.ts'], setupFiles: ['./vitest.setup.ts'] },
 });
 ```
