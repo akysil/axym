@@ -1,6 +1,6 @@
 # @akysil/standards
 
-Versioned engineering guidance for TypeScript projects. Unpublished. The package ships [TypeScript defaults](docs/consumption.md#typescript), [ESLint presets](docs/consumption.md#eslint) and [Markdown, including versioned decision records](docs/). Find the documents under the `@akysil/standards/docs/*.md` subpaths.
+Versioned engineering guidance for TypeScript projects. Unpublished. The package ships [TypeScript defaults](docs/consumption.md#typescript), [ESLint presets](docs/consumption.md#eslint), [Vitest defaults](docs/consumption.md#vitest) and [Markdown, including versioned decision records](docs/). Find the documents under the `@akysil/standards/docs/*.md` subpaths.
 
 - [Engineering conventions](docs/conventions.md)
 - [Testing](docs/testing.md)
@@ -17,7 +17,7 @@ npm run build
 npm run check
 ```
 
-The build compiles the presets and packs the package. The check type-checks the verification scripts and compiler fixtures, exercises the ESLint presets, inspects a fresh npm pack dry run and checks public subpath resolution in the source tree.
+The build compiles the presets and packs the package. The check type-checks the verification scripts and compiler fixtures, exercises ESLint and Vitest, inspects a fresh npm pack dry run and checks public subpath resolution in the source tree.
 
 Before review, also rehearse the version PR in a disposable checkout as described in the repository’s `RELEASING.md`.
 

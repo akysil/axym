@@ -7,5 +7,5 @@
         "skipLibCheck": true
     },
     "extends": "./tsconfig.json",
-    "include": ["eslint"]
+    "include": ["eslint", "setup.ts", "vitestConfig.ts"]
 }

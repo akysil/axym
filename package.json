@@ -20,12 +20,14 @@
         "@changesets/cli": "^3.2.0",
         "@types/node": "^24.19.5",
         "eslint": "^10.16.0",
-        "typescript": "~5.9.3"
+        "typescript": "~5.9.3",
+        "vitest": "^5.1.2"
     },
     "exports": {
         "./docs/*.md": "./docs/*.md",
         "./eslint": "./dist/eslint/index.js",
-        "./tsconfig.json": "./compiler.json"
+        "./tsconfig.json": "./compiler.json",
+        "./vitest": "./dist/vitestConfig.js"
     },
     "files": [
         "CHANGELOG.md",
@@ -37,13 +39,19 @@
     "name": "@akysil/standards",
     "peerDependencies": {
         "eslint": "^10.16.0",
-        "typescript": "~5.9.3"
+        "typescript": "~5.9.3",
+        "vitest": "^5.1.2"
+    },
+    "peerDependenciesMeta": {
+        "vitest": {
+            "optional": true
+        }
     },
     "private": true,
     "repository": "github:akysil/standard",
     "scripts": {
         "build": "tsc -p tsconfig.build.json && npm pack",
-        "check": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json && node scripts/checkPackage.ts && node scripts/checkEslint.ts",
+        "check": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json && node scripts/checkPackage.ts && node scripts/checkEslint.ts && vitest run --config fixtures/vitest/vitest.config.ts",
         "release:dry-run": "bash scripts/validateRelease.sh",
         "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },

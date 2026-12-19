@@ -1,6 +1,6 @@
 # Consuming the standard
 
-The package is unpublished. The Vitest example illustrates a planned interface. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
+The package is unpublished. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
 
 ## Pin one version
 
@@ -60,7 +60,9 @@ Each preset runs Prettier through the `prettier/prettier` rule with `usePrettier
 
 ### Vitest
 
-Merge shared defaults in `vitest.config.ts`. The package resolves its own setup. Append only local setup so the shared file appears once. Keep test selection, environment and coverage thresholds local.
+Install the optional Vitest peer when testing. Merge shared defaults in `vitest.config.ts`. The package resolves its own setup. Append only local setup so the shared file appears once. Keep test selection, environment, coverage and thresholds local.
+
+The preset enables globals and restores spies before each test. Shared setup turns `console.error` into a thrown error, as in ParserBench. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
 
 ```ts
 import { vitestConfig } from '@akysil/standards/vitest';
