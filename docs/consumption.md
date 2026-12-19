@@ -1,6 +1,6 @@
 # Consuming the standard
 
-The package is unpublished. The examples below illustrate the planned tooling interfaces. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
+The package is unpublished. The ESLint and Vitest examples illustrate planned interfaces. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
 
 ## Pin one version
 

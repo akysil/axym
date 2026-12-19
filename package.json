@@ -20,7 +20,7 @@
     "repository": "github:akysil/standard",
     "scripts": {
         "build": "npm pack",
-        "check": "tsc && node scripts/checkPackage.ts",
+        "check": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json && node scripts/checkPackage.ts",
         "release:dry-run": "bash scripts/validateRelease.sh",
         "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },
