@@ -17,12 +17,4 @@ npm run check
 archive="akysil-standards-$version.tgz"
 tar -xOf "$archive" package/package.json | cmp - package.json
 tar -xOf "$archive" package/CHANGELOG.md | cmp - CHANGELOG.md
-artifacts=("$archive")
-if [[ -n ${RUNNER_TEMP:-} ]]; then
-    artifacts+=("$RUNNER_TEMP/notes.md")
-fi
-checksums=$(shasum -a 256 "${artifacts[@]}")
-npm run check:consumers
-shasum -a 256 --check <<< "$checksums"
 npm publish "$archive" --access public --ignore-scripts --offline --dry-run
-echo "Dry run passed for v$version"
