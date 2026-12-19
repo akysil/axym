@@ -10,6 +10,16 @@ npm install --save-dev --save-exact @akysil/standards@1.2.3
 
 Install compatible versions of the tools you run, including the ESLint peer when linting. Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
 
+## Version policy
+
+One version covers the rules, examples and tooling. Judge impact on a compliant consumer, including a consumer that follows only the written rules.
+
+| Bump  | Change                                                        |
+| ----- | ------------------------------------------------------------- |
+| Patch | Clarification or compatible fix                               |
+| Minor | Optional capability, such as a selectable preset              |
+| Major | Breaks a compliant consumer, including a newly mandatory rule |
+
 ## Compose local settings
 
 Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes). Keep paths and ignores in the project.

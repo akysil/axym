@@ -25,4 +25,4 @@ For a change to this standard, show the use case and effect on previously compli
 
 - Update the rule, affected tooling, tests and examples.
 - Keep the rationale with the rule, following the [ADR guidance](#before-review) for hard-to-reverse choices.
-- When changing released behavior, supply a changelog entry with the consumer impact and any migration steps. Show the old and new forms for breaking changes.
+- For each consumer-facing change, supply a changelog entry describing the impact. Include any migration steps from the released version. Show the old and new forms for breaking changes.
