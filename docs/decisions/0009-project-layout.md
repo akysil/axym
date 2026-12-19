@@ -1,6 +1,6 @@
 # Default to a conventional project layout
 
-Accepted 2026-12-19. Supersedes the path policy in [ADR 0008](0008-tooling-defaults.md).
+Accepted 2026-12-19. Supersedes the path policy and ESLint composition in [ADR 0008](0008-tooling-defaults.md).
 
 Vitest can report full coverage when tests never import an entire module. Include TypeScript under `src/` by default. Projects can [add source directories or replace the scope](../consumption.md#vitest).
 
