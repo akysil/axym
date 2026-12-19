@@ -5,6 +5,7 @@
         "outDir": "dist",
         "rootDir": "."
     },
+    "exclude": ["**/*.test.ts"],
     "extends": "./tsconfig.json",
     "include": ["eslintConfig", "setup.ts", "vitestConfig.ts"]
 }
