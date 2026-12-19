@@ -13,7 +13,7 @@ permissions: {}
 concurrency: npm-release
 
 jobs:
-    publish:
+    validate:
         if: >-
             github.repository == 'akysil/standard' &&
             github.ref == 'refs/heads/main' &&
@@ -22,9 +22,54 @@ jobs:
             github.run_attempt == '1'
         runs-on: ubuntu-latest
         timeout-minutes: 15
+        permissions:
+            contents: read
+        outputs:
+            artifact: ${{ steps.upload.outputs.artifact-id }}
+            version: ${{ steps.authorize.outputs.version }}
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+              with:
+                  node-version-file: .nvmrc
+                  package-manager-cache: false
+            - name: Verify owner authorization and release eligibility
+              id: authorize
+              env:
+                  AUTHORIZATION: ${{ inputs.authorization }}
+              run: |
+                  version=$(node -p 'require("./package.json").version')
+                  test "$AUTHORIZATION" = "publish @akysil/standards@$version public $GITHUB_SHA"
+                  node -e 'require("node:assert/strict").equal(require("./package.json").private, false)'
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+            - run: npm ci --ignore-scripts
+            - run: bash scripts/validateRelease.sh
+            - name: Save the archive before running consumer dependencies
+              env:
+                  VERSION: ${{ steps.authorize.outputs.version }}
+              run: |
+                  mkdir "$RUNNER_TEMP/release"
+                  cp "akysil-standards-$VERSION.tgz" "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/release/"
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              id: upload
+              with:
+                  name: release
+                  path: ${{ runner.temp }}/release/
+                  if-no-files-found: error
+            - run: bash scripts/checkArchive.sh
+
+    publish:
+        needs: validate
+        if: github.run_attempt == '1' && needs.validate.outputs.artifact != ''
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
         environment: npm
         permissions:
             contents: write
+        env:
+            VERSION: ${{ needs.validate.outputs.version }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
@@ -34,28 +79,28 @@ jobs:
                   node-version-file: .nvmrc
                   package-manager-cache: false
                   registry-url: https://registry.npmjs.org
-            - name: Verify owner authorization and release eligibility
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+              with:
+                  artifact-ids: ${{ needs.validate.outputs.artifact }}
+                  merge-multiple: true
+                  path: ${{ runner.temp }}/release/
+                  digest-mismatch: error
+            - name: Verify release inputs and tag availability
               env:
-                  AUTHORIZATION: ${{ inputs.authorization }}
                   GH_TOKEN: ${{ github.token }}
               run: |
-                  version=$(node -p 'require("./package.json").version')
-                  test "$AUTHORIZATION" = "publish @akysil/standards@$version public $GITHUB_SHA"
-                  node -e 'require("node:assert/strict").equal(require("./package.json").private, false)'
-                  tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$version" --jq '.[].ref')
-                  if grep -Fxq "refs/tags/v$version" <<< "$tags"; then exit 1; fi
-                  echo "VERSION=$version" >> "$GITHUB_ENV"
-            - run: npm ci --ignore-scripts
-            - name: Validate release and check packed consumers
-              run: npm run release:dry-run
+                  tags=$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v$VERSION" --jq '.[].ref')
+                  if grep -Fxq "refs/tags/v$VERSION" <<< "$tags"; then exit 1; fi
+                  test -s "$RUNNER_TEMP/release/akysil-standards-$VERSION.tgz"
+                  test -s "$RUNNER_TEMP/release/notes.md"
             - name: Publish the validated tarball
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
               run: |
                   test -n "$NODE_AUTH_TOKEN"
-                  npm publish "akysil-standards-$VERSION.tgz" --ignore-scripts --access public
+                  npm publish "$RUNNER_TEMP/release/akysil-standards-$VERSION.tgz" --ignore-scripts --access public
             - name: Create the matching tag and release
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
-                  gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+                  gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release/notes.md"
