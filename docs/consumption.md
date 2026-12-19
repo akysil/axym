@@ -62,7 +62,7 @@ Each preset runs Prettier through the `prettier/prettier` rule with `usePrettier
 
 Install the optional Vitest peer when testing. Merge shared defaults in `vitest.config.ts`. The package resolves its own setup. Append only local setup so the shared file appears once. Keep test selection, environment, coverage and thresholds local.
 
-The preset enables globals and restores spies before each test. Shared setup turns `console.error` into a thrown error, as in ParserBench. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
+The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error, as in ParserBench. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
 
 ```ts
 import { vitestConfig } from '@akysil/standards/vitest';
