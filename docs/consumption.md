@@ -14,10 +14,10 @@ Install compatible versions of the tools you run, including the ESLint peer when
 
 One version covers the rules, examples and tooling. Judge impact on a compliant consumer, including a consumer that follows only the written rules.
 
-| Bump | Change |
-| --- | --- |
-| Patch | Clarification or compatible fix |
-| Minor | Optional capability, such as a selectable preset |
+| Bump  | Change                                                        |
+| ----- | ------------------------------------------------------------- |
+| Patch | Clarification or compatible fix                               |
+| Minor | Optional capability, such as a selectable preset              |
 | Major | Breaks a compliant consumer, including a newly mandatory rule |
 
 ## Compose local settings
