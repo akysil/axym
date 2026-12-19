@@ -3,6 +3,7 @@
 Versioned engineering guidance for TypeScript projects. Unpublished. The package currently ships [Markdown, including versioned decision records](docs/) under the `@akysil/standards/docs/*.md` subpaths.
 
 - [Engineering conventions](docs/conventions.md)
+- [Testing](docs/testing.md)
 
 ## Local verification
 

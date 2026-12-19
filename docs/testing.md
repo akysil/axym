@@ -1,0 +1,48 @@
+# Testing
+
+[Place tests beside what they test](conventions.md#units), e.g. `total.test.ts` beside `total.ts`. Name the suite after the unit with `describe(total, …)` so renames carry through. Write one test for each way callers use the code, including relevant failure paths. Exercise the unit's own logic and mock its dependencies. Assert what callers rely on, never implementation details or values copied from the output.
+
+## Fixture lifetime
+
+- Mock modules with a `vi.mock` factory after imports. Vitest hoists `vi.mock`. Have the factory return functions that read module-level state when called after setup. Reading it during module initialization can fail before assignment.
+- Declare inputs, fixtures and mock state with uninitialized `let` below the mocks, before `describe`. These bindings serve the suite and let mock functions access current values. Assign fresh values in `beforeEach`, including fresh nested mutable objects. This takes precedence over [hoisting](conventions.md#hoisting), even for inputs shared unchanged by several tests.
+- For a single case, override only what differs inside `it` after initialization. For a group of cases, apply shared overrides in a nested suite’s `beforeEach` after the outer setup. Keeping the common setup in one place minimizes line churn when a fixture changes.
+- Keep intermediate results and case-specific assertions inside `it`. Use no blank lines in its body. Immutable helpers and definitions independent of test state still follow ordinary hoisting.
+
+For example, a total adds the current fee once to the sum of the items:
+
+```ts
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { total } from './total';
+
+vi.mock('./fees', () => ({
+    fee: (): number => charge,
+}));
+
+let charge: number;
+let input: { items: number[] };
+
+describe(total, () => {
+    beforeEach(() => {
+        charge = 2;
+        input = { items: [3, 5] };
+    });
+
+    it('includes the standard fee', () => {
+        const actual = total(input);
+        expect(actual).toBe(10);
+    });
+
+    it('omits a waived fee', () => {
+        charge = 0;
+        expect(total(input)).toBe(8);
+    });
+});
+```
+
+## Isolation
+
+Each test must pass alone and in any order. Never run cases concurrently when they share mutable bindings. In `afterEach` or equivalent runner cleanup, restore spies, timers, globals and environment changes, and release resources even after failures. Clear call history and reset changed mock implementations before reuse. Restoring spies alone does not reset module-level variables.
+
+Consumers own fixture data, runner commands, environment setup and coverage thresholds.
