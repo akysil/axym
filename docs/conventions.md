@@ -63,8 +63,6 @@ Sort object keys, enums, interfaces, object types, unions and intersections in a
 2. Constructor.
 3. Instance methods, then static methods, each public to protected to private.
 
-[ADR 0003](decisions/0003-authority.md) records the source of import and declaration ordering.
-
 ## Functions
 
 Name functions with a `function` declaration. Arrows stay inline.

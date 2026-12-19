@@ -26,6 +26,7 @@ const documents = [
     'decisions/0004-consumption',
     'decisions/0005-release',
     'decisions/0006-validation',
+    'decisions/0007-independence',
 ];
 for (const path of ['tsconfig.json', 'eslint', 'vitest', ...documents.map((doc) => `docs/${doc}.md`)]) {
     const resolved = realpathSync(fileURLToPath(import.meta.resolve(`@akysil/standards/${path}`)));
