@@ -5,7 +5,7 @@ import { vitestConfig } from './vitestConfig.js';
 
 describe('vitestConfig', () => {
     it('requires full coverage by default', () => {
-        expect(vitestConfig.test.coverage).toMatchObject({
+        expect(vitestConfig.test.coverage).toStrictEqual({
             enabled: true,
             thresholds: { branches: 100, functions: 100, lines: 100, statements: 100 },
         });
