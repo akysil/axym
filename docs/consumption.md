@@ -73,11 +73,11 @@ Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Bo
 export { vitestConfig as default } from '@akysil/standards/vitest';
 ```
 
-Use `mergeConfig` from `vitest/config` to override a single threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. It appends arrays, so provide only local setup files and additional coverage patterns.
+Use `mergeConfig` from `vitest/config` to override one threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Arrays append, so pass only local setup files.
 
 The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
 
-To replace the default `src/` scope with a different source tree, replace the include list explicitly.
+To add `lib/`, use `mergeConfig(vitestConfig, { test: { coverage: { include: ['lib/**/*.ts'] } } })`. To exclude `src/` entirely, replace the list.
 
 ```ts
 import { vitestConfig } from '@akysil/standards/vitest';

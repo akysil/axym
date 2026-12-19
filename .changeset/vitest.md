@@ -2,4 +2,6 @@
 '@akysil/standards': minor
 ---
 
-Merge `vitestConfig` from `@akysil/standards/vitest` for globals, spy restoration and failures on unexpected console errors. Shared setup runs before appended local setup. Coverage defaults to 100% for all four metrics. Install matching versions of `vitest` and `@vitest/coverage-v8`. Coverage includes untested TypeScript under `src/`. Replace `test.coverage.include` for other layouts. The `mergeConfig` helper appends patterns.
+Use `vitestConfig` from `@akysil/standards/vitest` with matching versions of `vitest` and `@vitest/coverage-v8`. It enables globals, restores spies and fails on unexpected console errors. Shared setup runs before local setup.
+
+All four coverage thresholds default to 100%, including untested TypeScript under `src/`. Use `mergeConfig` to add patterns or replace `test.coverage.include` to omit `src/`.
