@@ -28,7 +28,7 @@ The examples assume a [local exception](contributing.md#conflicts-and-changes) t
 
 ### TypeScript
 
-Extend the compiler defaults in `tsconfig.json`. Choose the runtime, module resolution, inputs and output locally.
+Extend the strict compiler defaults in `tsconfig.json`. The preset also checks switch fallthrough, overrides, return paths and index signature access. Choose the runtime, module resolution, inputs, emit and library checking locally. Override individual checks in `compilerOptions`.
 
 ```json
 {

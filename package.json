@@ -6,11 +6,13 @@
         "typescript": "~5.9.3"
     },
     "exports": {
-        "./docs/*.md": "./docs/*.md"
+        "./docs/*.md": "./docs/*.md",
+        "./tsconfig.json": "./compiler.json"
     },
     "files": [
         "CHANGELOG.md",
-        "docs"
+        "docs",
+        "compiler.json"
     ],
     "license": "MIT",
     "name": "@akysil/standards",
