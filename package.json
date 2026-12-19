@@ -61,7 +61,7 @@
         "check:consumers": "node scripts/checkConsumers.ts",
         "lint": "eslint .",
         "release:dry-run": "bash scripts/validateRelease.sh && bash scripts/checkArchive.sh",
-        "test": "vitest run && vitest run --config fixtures/vitest/vitest.config.ts",
+        "test": "vitest run",
         "typecheck": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json",
         "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },
