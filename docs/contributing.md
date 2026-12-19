@@ -12,7 +12,7 @@ Use `type/issue-slug` branches, e.g. `feat/5-render`, or `type/slug` without an 
 
 Trace the change from a caller's perspective. Report each actionable finding with severity, file and line where applicable, evidence, practical impact and a concrete correction. Cite the rule, failing case or reproduction that supports it. Separate optional suggestions from required fixes.
 
-Resolve findings with a correction and renewed verification or explain with evidence why no change is warranted. Review the resulting diff.
+Resolve findings with a correction and renewed verification or explain with evidence why no change is warranted. Reviewers check the resulting diff.
 
 ## Conflicts and changes
 
@@ -20,4 +20,4 @@ Apply the [documented rule](conventions.md#fundamentals) when existing code diff
 
 For a project exception, propose the narrowest local deviation in a reviewed change. Cite the pinned rule, constraint, affected paths, rationale and condition for removal. Follow the rule until the exception is accepted under local policy. Keep project commands, permissions and workflow exceptions local.
 
-For a change to this standard, show the use case and effect on previously compliant consumers. Update the rule, affected tooling, tests, examples and migration guidance in the same PR. Link the rationale and include a changelog entry describing the consumer impact. For a breaking change, show the old and new forms and the steps to migrate.
+For a change to this standard, show the use case and effect on previously compliant consumers. Update the rule, affected tooling, tests, examples and migration guidance in the same PR. Link the rationale from the PR. For changes to a released version, supply a changelog entry with the consumer impact and migration steps. Show the old and new forms for breaking changes.
