@@ -1,6 +1,6 @@
 # @akysil/standards
 
-Versioned engineering guidance for TypeScript projects. Unpublished. The package ships [TypeScript defaults](docs/consumption.md#typescript), [ESLint presets](eslint/) and [Markdown, including versioned decision records](docs/). Find the documents under the `@akysil/standards/docs/*.md` subpaths.
+Versioned engineering guidance for TypeScript projects. Unpublished. The package ships [TypeScript defaults](docs/consumption.md#typescript), [ESLint presets](docs/consumption.md#eslint) and [Markdown, including versioned decision records](docs/). Find the documents under the `@akysil/standards/docs/*.md` subpaths.
 
 - [Engineering conventions](docs/conventions.md)
 - [Testing](docs/testing.md)
