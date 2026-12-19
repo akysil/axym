@@ -71,7 +71,7 @@ Keep `AGENTS.md` at the consumer root. For example, Cactory can add its prompt r
 
 ```md
 Follow the [installed standard](node_modules/@akysil/standards/docs/) for conventions, testing and contributing.
-If unavailable, use the [same version](https://github.com/akysil/standard/tree/v1.2.3/docs).
+If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/standard/tree/v1.2.3/docs).
 Keep each unit's AI instructions in its local `PROMPT.md`, e.g. `src/review/PROMPT.md`.
 ```
 
