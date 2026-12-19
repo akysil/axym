@@ -24,7 +24,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes). Keep paths and ignores in the project.
 
-The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for the three root configuration files below. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
+The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for `prettier.config.mjs`, `eslint.config.mjs` and `vitest.config.ts` at the project root. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
 
 ### TypeScript
 
