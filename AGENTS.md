@@ -5,3 +5,4 @@
 - Use `type/issue-slug` branches and Conventional Commits for commits and PR titles.
 - Run [local verification](README.md#local-verification) before review.
 - Respect the [release constraints](docs/decisions/0001-package.md#release-constraints).
+- Follow [engineering conventions](docs/conventions.md).
