@@ -19,6 +19,7 @@
     "devDependencies": {
         "@changesets/cli": "^3.2.0",
         "@types/node": "^24.19.5",
+        "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.16.0",
         "jiti": "^2.7.0",
         "typescript": "~5.9.3",
@@ -39,11 +40,15 @@
     "license": "MIT",
     "name": "@akysil/standards",
     "peerDependencies": {
+        "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.16.0",
         "typescript": "~5.9.3",
         "vitest": "^5.1.2"
     },
     "peerDependenciesMeta": {
+        "@vitest/coverage-v8": {
+            "optional": true
+        },
         "vitest": {
             "optional": true
         }

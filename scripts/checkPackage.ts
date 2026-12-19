@@ -8,7 +8,7 @@ const { license, name } = manifest;
 const [{ files }] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { encoding: 'utf8' })) as [{ files: { path: string }[] }];
 const docs = readdirSync('docs', { encoding: 'utf8', recursive: true }).filter((path) => path.endsWith('.md'));
 
-const modules = ['cssConfig', 'formatting', 'htmlConfig', 'index', 'jsonConfig', 'markdownConfig', 'typescriptConfig', 'ymlConfig'];
+const modules = ['cssConfig', 'eslintConfig', 'formatting', 'htmlConfig', 'index', 'jsonConfig', 'markdownConfig', 'typescriptConfig', 'ymlConfig'];
 const tooling = [...modules.map((file) => `eslint/${file}`), 'setup', 'vitestConfig'].flatMap((file) => [`dist/${file}.js`, `dist/${file}.d.ts`]);
 
 assert.equal(name, '@akysil/standards');

@@ -2,4 +2,4 @@
 '@akysil/standards': minor
 ---
 
-Select flat presets from `@akysil/standards/eslint` and format with `eslint --fix`. Install the ESLint and TypeScript peers.
+Import the combined `eslintConfig` from `@akysil/standards/eslint` and format with `eslint --fix`. Install the ESLint and TypeScript peers.

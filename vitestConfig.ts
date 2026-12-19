@@ -4,6 +4,10 @@ import type { ViteUserConfig } from 'vitest/config';
 
 export const vitestConfig = {
     test: {
+        coverage: {
+            enabled: true,
+            thresholds: { branches: 100, functions: 100, lines: 100, statements: 100 },
+        },
         globals: true,
         restoreMocks: true,
         sequence: { setupFiles: 'list' },

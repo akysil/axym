@@ -45,4 +45,8 @@ describe(total, () => {
 
 Each test must pass alone and in any order. Never run cases concurrently when they share mutable bindings. In `afterEach` or equivalent runner cleanup, restore spies, timers, globals and environment changes, and release resources even after failures. Clear call history and reset changed mock implementations before reuse. Restoring spies alone does not reset module-level variables.
 
-Consumers own fixture data, runner commands, environment setup and coverage thresholds.
+Consumers own fixture data, runner commands and environment setup.
+
+## Coverage
+
+The [Vitest configuration](consumption.md#vitest) enables coverage and requires 100% of branches, functions, lines and statements by default. Set the source scope locally. Without an explicit include pattern, Vitest reports files loaded by the tests. A project can override one threshold without changing the others.

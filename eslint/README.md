@@ -1,9 +1,9 @@
-# ESLint presets
+# ESLint configuration
 
-[Select presets](../docs/consumption.md#eslint) through the barrel. Each preset extends [the same formatting rule](formatting.ts).
+[eslintConfig](eslintConfig.ts) combines file-specific rules with [shared formatting](formatting.ts). [Local settings](../docs/consumption.md#eslint) follow the combined configuration.
 
 ```text
-formatting → language presets → index
+formatting → language presets → eslintConfig → index
 ```
 
 The TypeScript preset uses `@typescript-eslint/member-ordering` for alphabetical order within class member groups. It disables that rule for interfaces and type literals because alphabetical ordering conflicts with Perfectionist’s natural order. Perfectionist sorts interfaces, type literals and objects naturally and destructured keys alphabetically.

@@ -25,10 +25,9 @@ try {
     writeFileSync(
         join(cwd, 'eslint.config.mjs'),
         `
-import { cssConfig, htmlConfig, jsonConfig, markdownConfig, typescriptConfig, ymlConfig } from '@akysil/standards/eslint';
+import { eslintConfig } from '@akysil/standards/eslint';
 import { defineConfig } from 'eslint/config';
-export default defineConfig([typescriptConfig, cssConfig, htmlConfig, jsonConfig, markdownConfig, ymlConfig,
-    { files: ['example.ts'], rules: { 'no-console': 'off' } }]);
+export default defineConfig([eslintConfig, { files: ['example.ts'], rules: { 'no-console': 'off' } }]);
 `,
     );
     for (const [file, source] of Object.entries(samples)) writeFileSync(join(cwd, file), source);

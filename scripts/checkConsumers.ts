@@ -10,7 +10,7 @@ import lock from '../package-lock.json' with { type: 'json' };
 const { version } = manifest;
 const archive = `akysil-standards-${version}.tgz`;
 const tsc = 'node_modules/typescript/bin/tsc';
-const tools = ['@types/node', 'eslint', 'typescript', 'vitest'] as const;
+const tools = ['@types/node', '@vitest/coverage-v8', 'eslint', 'typescript', 'vitest'] as const;
 const versions = tools.map((tool) => `${tool}@${lock.packages[`node_modules/${tool}`].version}`);
 const cwd = mkdtempSync(join(realpathSync(tmpdir()), 'standards-'));
 const env = { ...process.env, NODE_OPTIONS: undefined, NODE_PATH: undefined };
