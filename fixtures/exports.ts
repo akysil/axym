@@ -8,12 +8,12 @@ import { vitestConfig } from '@akysil/standards/vitest';
 import { ESLint } from 'eslint';
 
 const root = join(realpathSync('.'), 'node_modules/@akysil/standards');
-const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+const { peerDependencies, peerDependenciesMeta } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
     peerDependencies: Record<string, string>;
     peerDependenciesMeta: Record<string, { optional: boolean }>;
 };
-assert.deepEqual(Object.keys(manifest.peerDependencies).sort(), ['eslint', 'typescript', 'vitest']);
-assert.deepEqual(manifest.peerDependenciesMeta, { vitest: { optional: true } });
+assert.deepEqual(Object.keys(peerDependencies).sort(), ['eslint', 'typescript', 'vitest']);
+assert.deepEqual(peerDependenciesMeta, { vitest: { optional: true } });
 
 const documents = [
     'consumption',

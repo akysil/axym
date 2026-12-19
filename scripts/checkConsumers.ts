@@ -7,7 +7,9 @@ import { dirname, join, sep } from 'node:path';
 import manifest from '../package.json' with { type: 'json' };
 import lock from '../package-lock.json' with { type: 'json' };
 
-const archive = `akysil-standards-${manifest.version}.tgz`;
+const { version } = manifest;
+const archive = `akysil-standards-${version}.tgz`;
+const tsc = 'node_modules/typescript/bin/tsc';
 const tools = ['@types/node', 'eslint', 'typescript', 'vitest'] as const;
 const versions = tools.map((tool) => `${tool}@${lock.packages[`node_modules/${tool}`].version}`);
 const cwd = mkdtempSync(join(realpathSync(tmpdir()), 'standards-'));
@@ -25,7 +27,6 @@ try {
     writeFileSync(join(cwd, 'package.json'), JSON.stringify({ private: true, type: 'module' }));
     execFileSync('npm', ['install', '--ignore-scripts', '--strict-peer-deps', '--install-strategy=nested', '--no-audit', '--no-fund', `./${archive}`, ...versions], options);
     execFileSync(process.execPath, ['fixtures/exports.ts'], options);
-    const tsc = 'node_modules/typescript/bin/tsc';
     for (const project of ['fixtures/compiler', 'fixtures/compiler/override.json']) execFileSync(process.execPath, [tsc, '-p', project], options);
     execFileSync(
         process.execPath,
