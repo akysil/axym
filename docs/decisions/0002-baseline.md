@@ -8,4 +8,4 @@ Adopt the [common rules](../conventions.md) with these explicit additions and cl
 
 - Allow early folders to prevent role file collisions. Keep responsibilities local. Named exports and entering through the outermost barrel preserve nested boundaries without self-imports. Both sampled units follow this pattern. Treat deep imports that skip an enclosing barrel as violations during migration. Let each resolver dictate path spelling.
 - Both samples use camelCase entries and PascalCase models. Neither exports from source tests. Make these conventions explicit and allow tool-mandated filenames and exports for configuration entry points.
-- Codify import grouping and key sorting shared by the sampled lint configurations. Add a reading order for declarations based on the sampled units. Initialization dependencies take priority.
+- Codify import grouping and key sorting shared by the sampled lint configurations. Add a reading order for declarations, illustrated by the sampled units. Initialization dependencies take priority.

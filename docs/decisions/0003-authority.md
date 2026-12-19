@@ -1,6 +1,6 @@
 # Preserve the written baseline
 
-Accepted 2026-12-18. Supersedes [ADR 0002](0002-baseline.md). Source references anonymized 2026-12-19. [ADR 0007](0007-independence.md) supersedes the choice of authority.
+Accepted 2026-12-18. Supersedes [ADR 0002](0002-baseline.md). Source references anonymized 2026-12-19. Superseded by [ADR 0007](0007-independence.md).
 
 Inferring requirements from two implementations made coincidental patterns mandatory and introduced an unsupported tool exception. Use the written conventions from one pinned reference as the baseline. Validate applicability against other implementations without changing those rules. Keep project-specific roles local.
 
