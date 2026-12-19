@@ -17,7 +17,9 @@ npm run build
 npm run check
 ```
 
-The build compiles the presets and packs the package. The check type-checks the verification scripts and compiler fixtures, exercises ESLint and Vitest, inspects a fresh npm pack dry run and checks public subpath resolution in the source tree.
+Build first and rebuild after editing presets. TypeScript extends the package’s JSON directly. ESLint and Vitest load the compiled exports through package self-references. No published version is required.
+
+`npm run check` runs `npm run typecheck`, `npm run lint`, `npm test` and package and preset checks. Use `npm run lint -- --fix` for formatting. Generated files and intentionally invalid compiler inputs stay outside lint.
 
 Before review, also rehearse the version PR in a disposable checkout as described in the repository’s `RELEASING.md`.
 

@@ -3,8 +3,7 @@
         "declaration": true,
         "noEmit": false,
         "outDir": "dist",
-        "rootDir": ".",
-        "skipLibCheck": true
+        "rootDir": "."
     },
     "extends": "./tsconfig.json",
     "include": ["eslint", "setup.ts", "vitestConfig.ts"]

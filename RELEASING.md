@@ -4,7 +4,7 @@ Use the [version policy](docs/consumption.md#version-policy) to choose the bump.
 
 ## Version PR
 
-Supply the [required changelog entry](docs/contributing.md#conflicts-and-changes) as a changeset. Run `npx changeset`, choose the bump and review the generated Markdown. Internal changes need no bump.
+Supply the [required changelog entry](docs/contributing.md#conflicts-and-changes) as a changeset. Run `npx changeset`, choose the bump, format with `npm run lint -- --fix` after building and review the generated Markdown. Internal changes need no bump.
 
 From clean, current main with pending changesets, create a dedicated branch. Run:
 

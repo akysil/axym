@@ -13,14 +13,14 @@ These come first, in code and docs.
 
 A unit consists of an entry file and its supporting files. Units can nest. Tests sit beside what they test.
 
-| Role | Example path | Purpose |
-| --- | --- | --- |
-| Entry | `render.ts` | Gives the unit its name |
-| Step | `layout.ts` | Performs a distinct stage of the unit's workflow |
-| Helper | `helpers/measureText.ts` | Performs a stateless operation for a step |
-| Model | `models/TextBox.ts` | Defines an exported type |
-| Barrel | `index.ts` | Defines a folder's public surface |
-| Readme | `README.md` | Describes the unit and links to its parts' readmes |
+| Role   | Example path             | Purpose                                            |
+| ------ | ------------------------ | -------------------------------------------------- |
+| Entry  | `render.ts`              | Gives the unit its name                            |
+| Step   | `layout.ts`              | Performs a distinct stage of the unit's workflow   |
+| Helper | `helpers/measureText.ts` | Performs a stateless operation for a step          |
+| Model  | `models/TextBox.ts`      | Defines an exported type                           |
+| Barrel | `index.ts`               | Defines a folder's public surface                  |
+| Readme | `README.md`              | Describes the unit and links to its parts' readmes |
 
 ## Readmes
 
@@ -36,12 +36,12 @@ A non-barrel file may export at most one symbol, named after the file. Match the
 
 Create only the config, labels, constants and data files the unit needs. Place them beside the entry. Each exports one object named after the file stem, with CONSTANT_CASE keys. Choose by meaning, even when every value is a string.
 
-| File | What determines the value | Example |
-| --- | --- | --- |
-| `CONFIG.ts` | A setting intended for tuning | `DEFAULT_LOCALE: 'en'` |
-| `LABELS.ts` | Text a person reads | `SAVE: 'Save'` |
-| `CONSTANTS.ts` | A fixed value dictated by the implementation or a specification | `LANGUAGE_HEADER: 'Accept-Language'` |
-| `DATA.ts` | Static domain data | `LANGUAGES: [{ code: 'en', name: 'English' }]` |
+| File           | What determines the value                                       | Example                                        |
+| -------------- | --------------------------------------------------------------- | ---------------------------------------------- |
+| `CONFIG.ts`    | A setting intended for tuning                                   | `DEFAULT_LOCALE: 'en'`                         |
+| `LABELS.ts`    | Text a person reads                                             | `SAVE: 'Save'`                                 |
+| `CONSTANTS.ts` | A fixed value dictated by the implementation or a specification | `LANGUAGE_HEADER: 'Accept-Language'`           |
+| `DATA.ts`      | Static domain data                                              | `LANGUAGES: [{ code: 'en', name: 'English' }]` |
 
 A retry limit chosen for tuning belongs in `CONFIG`. The same limit imposed by a protocol belongs in `CONSTANTS`. A display name embedded in a language record stays in `DATA`. The standalone caption above the language picker belongs in `LABELS`.
 
