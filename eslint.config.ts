@@ -10,5 +10,5 @@ export default defineConfig([
     markdownConfig,
     ymlConfig,
     { files: ['.github/workflows/*.yml'], rules: { 'yml/no-empty-mapping-value': 'off' } },
-    { files: ['fixtures/vitest/*.ts', 'setup.test.ts'], rules: { 'no-console': 'off' } },
+    { files: ['fixtures/vitest/{isolation.test,local,setup.test}.ts', 'setup.test.ts'], rules: { 'no-console': 'off' } },
 ]);
