@@ -2,8 +2,10 @@
 
 ## Fundamentals
 
-Documented rules take precedence over existing patterns. Every character must earn its place, in code and docs.
+These come first, in code and docs.
 
+- Documented rules take precedence over existing patterns.
+- Every character must earn its place.
 - **DRY** — State each fact once and link to it. Similarity alone isn't duplication.
 - **Single source of truth** — Derive dependent definitions from their authoritative source, e.g. types from a schema.
 
@@ -39,7 +41,7 @@ Create only the config, labels, constants and data files the unit needs. Place t
 | --- | --- | --- |
 | `CONFIG.ts` | A setting intended for tuning | `DEFAULT_LOCALE: 'en'` |
 | `LABELS.ts` | Text a person reads | `SAVE: 'Save'` |
-| `CONSTANTS.ts` | A fixed implementation or protocol requirement | `LANGUAGE_HEADER: 'Accept-Language'` |
+| `CONSTANTS.ts` | A fixed value dictated by the implementation or a specification | `LANGUAGE_HEADER: 'Accept-Language'` |
 | `DATA.ts` | Static domain data | `LANGUAGES: [{ code: 'en', name: 'English' }]` |
 
 A retry limit chosen for tuning belongs in `CONFIG`. The same limit imposed by a protocol belongs in `CONSTANTS`. A display name embedded in a language record stays in `DATA`. The standalone caption above the language picker belongs in `LABELS`.
@@ -56,13 +58,19 @@ Group imports by source, including type imports. Separate side effects, Node bui
 
 Keep initialization dependencies first. Apply [hoisting](#hoisting) to immutable values and [fixture lifetime](testing.md#fixture-lifetime) to test declarations.
 
-Sort independent object keys and members of object types in ascending natural order, ignoring case. There is no blanket order for top-level declarations. For example, a module can put private types before its entry and supporting function declarations after it.
+Follow [ParserBench's sorting rules](https://github.com/akysil/parserbench/blob/99a77676977db73277434ad3ac84da98086697a0/eslintConfig/typescriptConfig.tsx) for object keys, enums, interfaces, object types, unions, intersections, destructured keys and class members. Preserve semantics when ordering declarations.
+
+There is no blanket order for top-level declarations. For example, a module can put private types before its entry and supporting function declarations after it.
 
 ## Functions
 
 Name functions with a `function` declaration. Arrows stay inline.
 
+## Parameters
+
 A function with parameters takes one destructured object, unless a library or a fixed contract dictates its signature.
+
+## Destructuring
 
 Prefer destructuring over `object.property` reads.
 
@@ -72,7 +80,7 @@ Hoist immutable values to the highest scope where they remain valid. A `const` b
 
 ## Comments
 
-Comment only to explain why when the code can't. Names and types document the rest.
+Comment only what the code can't say. Explain why. Names and types document the rest.
 
 ## Libraries
 
