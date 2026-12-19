@@ -2,4 +2,4 @@
 '@akysil/standards': patch
 ---
 
-Make the guidance and decision records self-contained.
+Add ADR 0007 explaining how the pinned written conventions govern discrepancies with tooling.

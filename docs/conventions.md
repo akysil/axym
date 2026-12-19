@@ -4,7 +4,7 @@
 
 These come first, in code and docs.
 
-- Documented rules take precedence over existing patterns.
+- [Documented rules take precedence](decisions/0007-independence.md) over presets and existing patterns.
 - Every character must earn its place.
 - **DRY** — State each fact once and link to it. Similarity alone isn't duplication.
 - **Single source of truth** — Derive dependent definitions from their authoritative source, e.g. types from a schema.
