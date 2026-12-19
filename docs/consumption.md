@@ -40,22 +40,30 @@ Extend the strict compiler defaults in `tsconfig.json`. The preset also checks s
 
 ### ESLint
 
-Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments. ESLint parses trailing commas in these files and removes them from `.json` files with `--fix`. Add local rules for JavaScript if needed, including for the `.mjs` loader itself. The package supplies the plugins, parsers and formatting options. Include TypeScript files, including root configuration files, in the local project for type-aware checks.
-
-```js
-export { eslintConfig as default } from '@akysil/standards/eslint';
-```
-
-ESLint skips `coverage/`, `dist/` and `package-lock.json` at the project root. Append local rules or `globalIgnores` after the shared configuration. This example restores `package-lock.json` and skips a generated data file.
+Use the shared defaults in `eslint.config.mjs`.
 
 ```js
 import { eslintConfig } from '@akysil/standards/eslint';
-import { defineConfig, globalIgnores } from 'eslint/config';
 
-export default defineConfig([eslintConfig, globalIgnores(['!package-lock.json', 'generated.json'])]);
+export default eslintConfig();
 ```
 
-Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save. The `prettier/prettier` rule runs with `usePrettierrc: false`.
+The package includes rules, parsers and formatting for TypeScript, CSS, HTML, JSON, Markdown and YAML. Include linted TypeScript files in your `tsconfig.json`. Add JavaScript rules locally.
+
+ESLint skips root `coverage/`, `dist/` and `package-lock.json`. It applies `ignores` after those defaults, so `!` restores a path. ESLint applies the flat configs in `overrides` last.
+
+```js
+import { eslintConfig } from '@akysil/standards/eslint';
+
+export default eslintConfig({
+    ignores: ['generated.json', '!dist/'],
+    overrides: [{ files: ['scripts/**/*.ts'], rules: { 'no-console': 'off' } }],
+});
+```
+
+Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments and trailing commas. ESLint removes trailing commas from `.json` files with `--fix`.
+
+Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prettier` rule ignores local Prettier settings (`usePrettierrc: false`).
 
 ### Vitest
 

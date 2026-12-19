@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import { eslintConfig } from '@akysil/standards/eslint';
 import { vitestConfig } from '@akysil/standards/vitest';
 import { ESLint } from 'eslint';
-import { globalIgnores } from 'eslint/config';
 
 const root = join(realpathSync('.'), 'node_modules/@akysil/standards');
 const { peerDependencies, peerDependenciesMeta } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
@@ -42,16 +41,29 @@ for (const path of ['tsconfig.json', 'eslint', 'vitest', ...documents.map((doc) 
 const [setup] = vitestConfig.test.setupFiles;
 assert(realpathSync(setup).startsWith(root + sep), setup);
 
-const eslint = new ESLint({ overrideConfig: eslintConfig, overrideConfigFile: true });
+const eslint = new ESLint({ overrideConfig: eslintConfig(), overrideConfigFile: true });
 assert.equal(await eslint.isPathIgnored('example.json'), false);
 assert.equal(await eslint.isPathIgnored('example.ts'), false);
 
-const restored = new ESLint({
-    overrideConfig: [...eslintConfig, globalIgnores(['!coverage/', '!dist/', '!package-lock.json'])],
-    overrideConfigFile: true,
-});
-for (const file of ['coverage/index.html', 'dist/assets/main.css', 'package-lock.json']) {
+for (const [pattern, file] of Object.entries({ 'coverage/': 'coverage/index.html', 'dist/': 'dist/assets/main.css', 'package-lock.json': 'package-lock.json' })) {
+    const restored = new ESLint({ overrideConfig: eslintConfig({ ignores: [`!${pattern}`] }), overrideConfigFile: true });
     assert.equal(await eslint.isPathIgnored(file), true, file);
     assert.equal(await restored.isPathIgnored(file), false, file);
 }
 assert.equal(await eslint.isPathIgnored('src/dist/index.ts'), false);
+
+const local = new ESLint({
+    overrideConfig: eslintConfig({ ignores: ['generated.json'], overrides: [{ files: ['*.json'], rules: { 'json/sort-keys': 'off' } }] }),
+    overrideConfigFile: true,
+});
+assert.equal(await local.isPathIgnored('generated.json'), true);
+assert.equal(await local.isPathIgnored('dist/assets/main.css'), true);
+assert.equal(await local.isPathIgnored('package-lock.json'), true);
+assert.equal(await local.isPathIgnored('coverage/index.html'), true);
+
+const source = '{"z": 1, "a": 2}';
+const [standard] = await eslint.lintText(source, { filePath: 'example.json' });
+const [custom] = await local.lintText(source, { filePath: 'example.json' });
+assert(standard.messages.some(({ ruleId }) => ruleId === 'json/sort-keys'));
+assert(!custom.messages.some(({ ruleId }) => ruleId === 'json/sort-keys'));
+assert(custom.messages.some(({ ruleId }) => ruleId === 'prettier/prettier'));

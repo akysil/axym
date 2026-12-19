@@ -31,8 +31,8 @@ try {
         join(cwd, 'eslint.config.mjs'),
         `
 import { eslintConfig } from '@akysil/standards/eslint';
-import { defineConfig } from 'eslint/config';
-export default defineConfig([eslintConfig, { files: ['example.ts'], rules: { 'no-console': 'off' } }]);
+
+export default eslintConfig({ overrides: [{ files: ['example.ts'], rules: { 'no-console': 'off' } }] });
 `,
     );
     for (const [file, source] of Object.entries(samples)) writeFileSync(join(cwd, file), source);
