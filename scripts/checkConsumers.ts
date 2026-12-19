@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, globSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, globSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, sep } from 'node:path';
 
@@ -10,11 +10,16 @@ import lock from '../package-lock.json' with { type: 'json' };
 const { version } = manifest;
 const archive = `akysil-standards-${version}.tgz`;
 const tsc = 'node_modules/typescript/bin/tsc';
-const peers = ['@vitest/coverage-v8', 'eslint', 'typescript', 'vitest'] as const;
-const versions = (['@types/node', ...peers] as const).map((tool) => `${tool}@${lock.packages[`node_modules/${tool}`].version}`);
+const required = ['eslint', 'typescript'] as const;
+const optional = ['vitest', '@vitest/coverage-v8'] as const;
+const install = ['install', '--save-exact', '--ignore-scripts', '--strict-peer-deps', '--install-strategy=nested', '--no-audit', '--no-fund'];
 const cwd = mkdtempSync(join(realpathSync(tmpdir()), 'standards-'));
 const env = { ...process.env, NODE_OPTIONS: undefined, NODE_PATH: undefined };
 const options = { cwd, env, stdio: 'inherit' } as const;
+
+function versionOf(tool: keyof typeof manifest.devDependencies): string {
+    return `${tool}@${lock.packages[`node_modules/${tool}`].version}`;
+}
 
 try {
     assert(!cwd.startsWith(realpathSync('.') + sep), 'Consumer must be outside the checkout');
@@ -26,9 +31,16 @@ try {
     }
     copyFileSync(archive, join(cwd, archive));
     writeFileSync(join(cwd, 'package.json'), JSON.stringify({ private: true, type: 'module' }));
-    execFileSync('npm', ['install', '--ignore-scripts', '--strict-peer-deps', '--install-strategy=nested', '--no-audit', '--no-fund', `./${archive}`, ...versions], options);
-    const installed = JSON.parse(readFileSync(join(cwd, 'node_modules/@akysil/standards/package.json'), 'utf8')) as typeof manifest;
-    for (const peer of peers) assert(installed.peerDependencies[peer], peer);
+    execFileSync('npm', [...install, `./${archive}`, ...required.map(versionOf)], options);
+    for (const tool of optional) assert(!existsSync(join(cwd, 'node_modules', tool)), tool);
+    execFileSync(process.execPath, ['../node_modules/eslint/bin/eslint.js', '--config', 'config.mjs', 'tsconfig.json'], { ...options, cwd: join(cwd, 'eslint') });
+
+    execFileSync('npm', [...install, versionOf('@types/node'), ...optional.map(versionOf)], options);
+    const { dependencies } = JSON.parse(execFileSync('npm', ['ls', '--depth=1', '--json'], { cwd, encoding: 'utf8', env })) as {
+        dependencies: Record<string, { dependencies: Record<string, { version: string }>; version: string }>;
+    };
+    for (const peer of [...required, ...optional]) assert.equal(dependencies[manifest.name].dependencies[peer]?.version, dependencies[peer].version, peer);
+
     for (const compiler of ['compiler', 'compiler/override.json']) execFileSync(process.execPath, [tsc, '-p', compiler], options);
     const flags = ['--strict', '--noEmit', '--skipLibCheck', '--module', 'NodeNext', '--allowJs', '--checkJs'];
     const configs = ['consumer.test.ts', 'eslint/config.mjs', 'vitest.config.ts', ...globSync('thresholds/**/*.ts', { cwd })];

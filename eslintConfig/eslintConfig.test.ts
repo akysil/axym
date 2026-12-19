@@ -57,6 +57,7 @@ describe(eslintConfig, () => {
         const [result] = await eslint.lintText('{ // Settings\n"item":true,}', { filePath });
         expect(result.messages).toEqual([]);
         expect(result.output).toContain('// Settings');
+        expect(/,\s*}/.test(result.output ?? '')).toBe(filePath.endsWith('.jsonc'));
     });
 
     it('rejects comments in plain JSON', async () => {
