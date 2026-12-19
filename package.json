@@ -53,6 +53,7 @@
     "scripts": {
         "build": "tsc -p tsconfig.build.json && npm pack",
         "check": "npm run typecheck && npm run lint && npm test && node scripts/checkPackage.ts && node scripts/checkEslint.ts",
+        "check:consumers": "node scripts/checkConsumers.ts",
         "lint": "eslint .",
         "release:dry-run": "bash scripts/validateRelease.sh",
         "test": "vitest run && vitest run --config fixtures/vitest/vitest.config.ts",
