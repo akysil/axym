@@ -1,4 +1,8 @@
 import { vitestConfig } from '@akysil/standards/vitest';
-import { mergeConfig } from 'vitest/config';
 
-export default mergeConfig(vitestConfig, { test: { include: ['*.test.ts'] } });
+const { test } = vitestConfig;
+
+export default {
+    ...vitestConfig,
+    test: { ...test, coverage: { ...test.coverage, include: ['vitestConfig.ts'] }, include: ['*.test.ts'] },
+};

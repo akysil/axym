@@ -7,6 +7,7 @@ describe('vitestConfig', () => {
     it('requires full coverage by default', () => {
         expect(vitestConfig.test.coverage).toStrictEqual({
             enabled: true,
+            include: ['src/**/*.{ts,tsx,mts,cts}'],
             thresholds: { branches: 100, functions: 100, lines: 100, statements: 100 },
         });
     });

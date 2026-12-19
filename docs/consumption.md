@@ -22,7 +22,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 ## Compose local settings
 
-Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes). Keep paths and ignores in the project.
+Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
 
 The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for `eslint.config.mjs` and `vitest.config.ts`. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
 
@@ -43,13 +43,17 @@ Extend the strict compiler defaults in `tsconfig.json`. The preset also checks s
 Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments. ESLint parses trailing commas in these files and removes them from `.json` files with `--fix`. Add local rules for JavaScript if needed, including for the `.mjs` loader itself. The package supplies the plugins, parsers and formatting options. Include TypeScript files, including root configuration files, in the local project for type-aware checks.
 
 ```js
+export { eslintConfig as default } from '@akysil/standards/eslint';
+```
+
+ESLint skips `coverage/`, `dist/` and `package-lock.json` at the project root. Append local rules or `globalIgnores` after the shared configuration. This example restores `dist/` and skips a generated data file.
+
+```js
 import { eslintConfig } from '@akysil/standards/eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
-export default defineConfig([globalIgnores(['coverage/', 'dist/', 'package-lock.json']), eslintConfig]);
+export default defineConfig([eslintConfig, globalIgnores(['!dist/', 'generated.json'])]);
 ```
-
-Append local overrides after `eslintConfig`. For example, allow empty trigger values only in workflow files with `{ files: ['.github/workflows/*.yml'], rules: { 'yml/no-empty-mapping-value': 'off' } }`.
 
 Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save. The `prettier/prettier` rule runs with `usePrettierrc: false`.
 
@@ -61,15 +65,21 @@ Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Bo
 export { vitestConfig as default } from '@akysil/standards/vitest';
 ```
 
-Use `mergeConfig` to set the coverage scope or override a single threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Append only local setup files so the shared file runs once.
+Use `mergeConfig` from `vitest/config` to override a single threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. It appends arrays, so provide only local setup files and additional coverage patterns.
 
 The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
 
+To replace the default `src/` scope with a different source tree, replace the include list explicitly.
+
 ```ts
 import { vitestConfig } from '@akysil/standards/vitest';
-import { mergeConfig } from 'vitest/config';
 
-export default mergeConfig(vitestConfig, { test: { coverage: { include: ['src/**/*.ts'] } } });
+const { test } = vitestConfig;
+
+export default {
+    ...vitestConfig,
+    test: { ...test, coverage: { ...test.coverage, include: ['lib/**/*.ts'] } },
+};
 ```
 
 ## Agent instructions

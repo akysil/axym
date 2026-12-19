@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { eslintConfig } from '@akysil/standards/eslint';
 import { vitestConfig } from '@akysil/standards/vitest';
 import { ESLint } from 'eslint';
+import { globalIgnores } from 'eslint/config';
 
 const root = join(realpathSync('.'), 'node_modules/@akysil/standards');
 const { peerDependencies, peerDependenciesMeta } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
@@ -28,6 +29,7 @@ const documents = [
     'decisions/0006-validation',
     'decisions/0007-independence',
     'decisions/0008-tooling-defaults',
+    'decisions/0009-project-layout',
 ];
 for (const path of ['tsconfig.json', 'eslint', 'vitest', ...documents.map((doc) => `docs/${doc}.md`)]) {
     const resolved = realpathSync(fileURLToPath(import.meta.resolve(`@akysil/standards/${path}`)));
@@ -43,3 +45,13 @@ assert(realpathSync(setup).startsWith(root + sep), setup);
 const eslint = new ESLint({ overrideConfig: eslintConfig, overrideConfigFile: true });
 assert.equal(await eslint.isPathIgnored('example.json'), false);
 assert.equal(await eslint.isPathIgnored('example.ts'), false);
+
+const restored = new ESLint({
+    overrideConfig: [...eslintConfig, globalIgnores(['!coverage/', '!dist/', '!package-lock.json'])],
+    overrideConfigFile: true,
+});
+for (const file of ['coverage/index.html', 'dist/assets/main.css', 'package-lock.json']) {
+    assert.equal(await eslint.isPathIgnored(file), true, file);
+    assert.equal(await restored.isPathIgnored(file), false, file);
+}
+assert.equal(await eslint.isPathIgnored('src/dist/index.ts'), false);
