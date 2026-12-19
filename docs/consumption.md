@@ -8,7 +8,7 @@ The package is unpublished. The Vitest example illustrates a planned interface. 
 npm install --save-dev --save-exact @akysil/standards@1.2.3
 ```
 
-Install the ESLint and TypeScript peers alongside the package. ParserBench uses ESLint 10.16 and TypeScript 5.9.3. Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
+Install ESLint and TypeScript within the ranges in [peerDependencies](../package.json). Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
 
 ## Version policy
 
