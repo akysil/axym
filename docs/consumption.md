@@ -1,0 +1,80 @@
+# Consuming the standard
+
+The package is unpublished. The examples below illustrate the planned tooling interfaces. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
+
+## Pin one version
+
+```sh
+npm install --save-dev --save-exact @akysil/standards@1.2.3
+```
+
+Install compatible versions of the tools you run, including the ESLint peer when linting. Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
+
+## Compose local settings
+
+Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes). Keep paths and ignores in the project.
+
+### TypeScript
+
+Extend the compiler defaults in `tsconfig.json`. Choose the runtime, module resolution, inputs and output locally.
+
+```json
+{
+    "extends": "@akysil/standards/tsconfig.json",
+    "compilerOptions": { "module": "NodeNext", "outDir": "dist", "target": "ES2022" },
+    "include": ["src"]
+}
+```
+
+### Prettier
+
+Set `"prettier": "@akysil/standards/prettier"` in `package.json` for direct use. For customization, use `prettier.config.mjs` instead. Keep exclusions in `.prettierignore`.
+
+```js
+import prettier from '@akysil/standards/prettier';
+
+export default { ...prettier, overrides: [...(prettier.overrides ?? []), { files: '*.md', options: { proseWrap: 'preserve' } }] };
+```
+
+### ESLint
+
+Select flat presets in `eslint.config.mjs`. The package owns their plugins and parsers. Place local rule overrides after the presets they refine. Architectural checks are a separate opt-in.
+
+```js
+import { jsonConfig, typescriptConfig } from '@akysil/standards/eslint';
+import { defineConfig, globalIgnores } from 'eslint/config';
+
+export default defineConfig([
+    globalIgnores(['dist/', 'package-lock.json']),
+    typescriptConfig,
+    jsonConfig,
+    { files: ['src/**/*.ts'], rules: { 'no-warning-comments': 'error' } },
+]);
+```
+
+### Vitest
+
+Merge shared defaults in `vitest.config.ts`. The package resolves its own setup. Append only local setup so the shared file appears once. Keep test selection, environment and coverage thresholds local.
+
+```ts
+import vitest from '@akysil/standards/vitest';
+import { mergeConfig } from 'vitest/config';
+
+export default mergeConfig(vitest, {
+    test: { environment: 'node', include: ['src/**/*.test.ts'], setupFiles: ['./vitest.setup.ts'] },
+});
+```
+
+## Agent instructions
+
+Keep `AGENTS.md` at the consumer root. For example, Cactory can add its prompt role alongside the pinned rules:
+
+```md
+Follow the [installed standard](node_modules/@akysil/standards/docs/) for conventions, testing and contributing.
+If unavailable, use the [same version](https://github.com/akysil/standard/tree/v1.2.3/docs).
+Keep each unit's AI instructions in its local `PROMPT.md`, e.g. `src/review/PROMPT.md`.
+```
+
+Local commands, permissions, operational policy and extensions remain authoritative in their scope. The pinned written standard governs shared rules and takes precedence over existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
+
+If neither source is accessible, report the missing version and access problem. Never substitute a moving branch. Defer managed Markdown copies until direct access proves unreliable.
