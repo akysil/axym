@@ -6,5 +6,5 @@
         "rootDir": "."
     },
     "extends": "./tsconfig.json",
-    "include": ["eslint", "setup.ts", "vitestConfig.ts"]
+    "include": ["eslintConfig", "setup.ts", "vitestConfig.ts"]
 }
