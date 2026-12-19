@@ -1,12 +1,6 @@
 # Versioning and releases
 
-One version covers the rules, examples and tooling. Judge impact on a compliant consumer, including a consumer that follows only the written rules.
-
-| Bump | Change |
-| --- | --- |
-| Patch | Clarification or compatible fix |
-| Minor | Optional capability, such as a selectable preset |
-| Major | Breaks a compliant consumer, including a newly mandatory rule |
+Use the [version policy](docs/consumption.md#version-policy) to choose the bump.
 
 ## Version PR
 
