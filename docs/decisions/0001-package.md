@@ -8,4 +8,4 @@ Keep runtime choices, operational policy and project extensions with each consum
 
 ## Release constraints
 
-Keep the repository private. Publication and visibility changes each require explicit owner authorization. Neither CI success nor a merge grants either permission. Keep npm's private flag set during bootstrap. Require packed consumer checks before the first publication.
+Keep the repository private. Publication and visibility changes each require explicit owner authorization. Neither CI success nor a merge grants either permission. Keep npm's private flag set during bootstrap. Require a successful release rehearsal before the first publication.

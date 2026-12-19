@@ -2,4 +2,4 @@
 '@akysil/standards': patch
 ---
 
-Document the separation between packed consumer validation and release credentials.
+Document the separation between package preparation and release credentials.

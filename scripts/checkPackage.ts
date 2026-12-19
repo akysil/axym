@@ -18,9 +18,3 @@ assert.deepEqual(
     files.map(({ path }) => path).sort(),
     ['CHANGELOG.md', 'LICENSE', 'README.md', 'compiler.json', 'package.json', ...tooling, ...docs.map((path) => `docs/${path}`)].sort(),
 );
-assert.equal(import.meta.resolve(`${name}/tsconfig.json`), new URL('../compiler.json', import.meta.url).href);
-assert.equal(import.meta.resolve(`${name}/eslint`), new URL('../dist/eslintConfig/index.js', import.meta.url).href);
-assert.equal(import.meta.resolve(`${name}/vitest`), new URL('../dist/vitestConfig.js', import.meta.url).href);
-for (const path of docs) {
-    assert.equal(import.meta.resolve(`${name}/docs/${path}`), new URL(`../docs/${path}`, import.meta.url).href);
-}

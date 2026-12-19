@@ -1,4 +1,0 @@
-{
-    "compilerOptions": { "lib": ["ES2022"], "types": [] },
-    "extends": "@akysil/standards/tsconfig.json"
-}
