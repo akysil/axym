@@ -1,0 +1,11 @@
+# Ship one version of the standard
+
+Accepted 2026-12-18
+
+Separate documentation and configuration packages could drift. Ship Markdown and future tooling together as one MIT-licensed package, `@akysil/standards`. Use explicit subpaths so consumers can select tools independently while pinning one version. This couples upgrades and keeps guidance accessible without a generator or hosted site.
+
+Keep runtime choices, operational policy and project extensions with each consumer. Defer a CLI, custom configuration language and framework packages until a concrete need emerges.
+
+## Release constraints
+
+Keep the repository private. Publication and visibility changes each require explicit owner authorization. Neither CI success nor a merge grants either permission. Keep npm's private flag set during bootstrap. Require packed consumer checks before the first publication.
