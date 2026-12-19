@@ -2,7 +2,7 @@
 
 Accepted 2026-12-18
 
-Separate documentation and configuration packages could drift. Ship Markdown and future tooling together as one MIT-licensed package, `@akysil/standards`. Use explicit subpaths so consumers can select tools independently while pinning one version. This couples upgrades and keeps guidance accessible without a generator or hosted site.
+Separate documentation and configuration packages could drift. Ship Markdown and future tooling together as one MIT-licensed package, `@akysil/standards`. Include decision records so the rationale travels with the rules. Use explicit subpaths so consumers can select tools independently while pinning one version. This couples upgrades and keeps guidance accessible without a generator or hosted site.
 
 Keep runtime choices, operational policy and project extensions with each consumer. Defer a CLI, custom configuration language and framework packages until a concrete need emerges.
 

@@ -1,6 +1,6 @@
 # @akysil/standards
 
-Versioned engineering guidance for TypeScript projects. Unpublished. The package currently ships [Markdown](docs/) under the `@akysil/standards/docs/*.md` subpaths.
+Versioned engineering guidance for TypeScript projects. Unpublished. The package currently ships [Markdown, including versioned decision records](docs/) under the `@akysil/standards/docs/*.md` subpaths.
 
 ## Local verification
 
@@ -12,6 +12,6 @@ npm run build
 npm run check
 ```
 
-The build packs the current sources. The check type-checks the verification script, inspects the tarball inventory and checks Markdown export resolution in the source tree. Rebuild after edits.
+The build packs the current sources. The check type-checks the verification script, inspects a fresh npm pack dry run and checks Markdown export resolution in the source tree.
 
 [Architecture and release constraints](docs/decisions/0001-package.md) · [MIT license](LICENSE)

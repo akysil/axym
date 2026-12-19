@@ -4,14 +4,14 @@ import { readdirSync } from 'node:fs';
 
 import manifest from '../package.json' with { type: 'json' };
 
-const { license, name, version } = manifest;
-const archive = `akysil-standards-${version}.tgz`;
-const files = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trim().split('\n');
+const { license, name } = manifest;
+const [{ files }]: [{ files: { path: string }[] }] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json'], { encoding: 'utf8' }));
 const docs = readdirSync('docs', { encoding: 'utf8', recursive: true }).filter(path => path.endsWith('.md'));
 
 assert.equal(name, '@akysil/standards');
 assert.equal(license, 'MIT');
-assert.deepEqual(files.sort(), ['package/LICENSE', 'package/README.md', 'package/package.json', ...docs.map(path => `package/docs/${path}`)].sort());
+assert.equal(manifest.private, true);
+assert.deepEqual(files.map(({ path }) => path).sort(), ['LICENSE', 'README.md', 'package.json', ...docs.map(path => `docs/${path}`)].sort());
 for (const path of docs) {
     assert.equal(import.meta.resolve(`${name}/docs/${path}`), new URL(`../docs/${path}`, import.meta.url).href);
 }
