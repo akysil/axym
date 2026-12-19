@@ -1,6 +1,6 @@
 # Consuming the standard
 
-The package is unpublished. The examples below illustrate the planned tooling interfaces. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
+The package is unpublished. The ESLint and Vitest examples illustrate planned interfaces. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
 
 ## Pin one version
 
@@ -28,7 +28,7 @@ The examples assume a [local exception](contributing.md#conflicts-and-changes) t
 
 ### TypeScript
 
-Extend the compiler defaults in `tsconfig.json`. Choose the runtime, module resolution, inputs and output locally.
+Extend the strict compiler defaults in `tsconfig.json`. The preset also checks switch fallthrough, overrides, return paths and index signature access. Choose the runtime, module resolution, inputs, emit and library checking locally. Override individual checks in `compilerOptions`.
 
 ```json
 {
