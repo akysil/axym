@@ -27,7 +27,7 @@
     },
     "exports": {
         "./docs/*.md": "./docs/*.md",
-        "./eslint": "./dist/eslint/index.js",
+        "./eslint": "./dist/eslintConfig/index.js",
         "./tsconfig.json": "./compiler.json",
         "./vitest": "./dist/vitestConfig.js"
     },

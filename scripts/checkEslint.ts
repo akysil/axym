@@ -74,6 +74,11 @@ export default defineConfig([eslintConfig, { files: ['example.ts'], rules: { 'no
     const invalid = spawnSync(process.execPath, [eslint, ...files], { cwd, encoding: 'utf8' });
     assert.equal(invalid.status, 1, invalid.stderr);
     for (const [, rule] of Object.values(failures)) assert(invalid.stdout.includes(rule), invalid.stdout);
+    writeFileSync(join(cwd, 'strict.json'), commented);
+    const strict = spawnSync(process.execPath, [eslint, '--format', 'json', 'strict.json'], { cwd, encoding: 'utf8' });
+    assert.equal(strict.status, 1, strict.stderr);
+    const [report] = JSON.parse(strict.stdout) as { fatalErrorCount: number }[];
+    assert.equal(report.fatalErrorCount, 1);
 } finally {
     rmSync(cwd, { force: true, recursive: true });
 }
