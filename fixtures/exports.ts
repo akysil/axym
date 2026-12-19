@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import { readFileSync, realpathSync } from 'node:fs';
+import { join, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { jsonConfig } from '@akysil/standards/eslint';
+import { vitestConfig } from '@akysil/standards/vitest';
+import { ESLint } from 'eslint';
+
+const root = join(realpathSync('.'), 'node_modules/@akysil/standards');
+const manifest = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+    peerDependencies: Record<string, string>;
+    peerDependenciesMeta: Record<string, { optional: boolean }>;
+};
+assert.deepEqual(Object.keys(manifest.peerDependencies).sort(), ['eslint', 'typescript', 'vitest']);
+assert.deepEqual(manifest.peerDependenciesMeta, { vitest: { optional: true } });
+
+const documents = [
+    'consumption',
+    'contributing',
+    'conventions',
+    'testing',
+    'decisions/0001-package',
+    'decisions/0002-baseline',
+    'decisions/0003-authority',
+    'decisions/0004-consumption',
+    'decisions/0005-release',
+];
+for (const path of ['tsconfig.json', 'eslint', 'vitest', ...documents.map((doc) => `docs/${doc}.md`)]) {
+    const resolved = realpathSync(fileURLToPath(import.meta.resolve(`@akysil/standards/${path}`)));
+    assert(resolved.startsWith(root + sep), resolved);
+    if (path.endsWith('.md')) {
+        assert.equal(resolved, join(root, path));
+        assert(readFileSync(resolved, 'utf8').trim(), path);
+    }
+}
+const [setup] = vitestConfig.test.setupFiles;
+assert(realpathSync(setup).startsWith(root + sep), setup);
+
+const eslint = new ESLint({ overrideConfig: jsonConfig, overrideConfigFile: true });
+assert.equal(await eslint.isPathIgnored('example.json'), false);
+assert.equal(await eslint.isPathIgnored('example.ts'), true);

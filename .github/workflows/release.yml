@@ -46,12 +46,8 @@ jobs:
                   if grep -Fxq "refs/tags/v$version" <<< "$tags"; then exit 1; fi
                   echo "VERSION=$version" >> "$GITHUB_ENV"
             - run: npm ci --ignore-scripts
-            - run: npm run release:dry-run
-            - name: Check packed consumers without changing the artifact
-              run: |
-                  sha256sum "akysil-standards-$VERSION.tgz" "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/archive.sha256"
-                  npm run check:consumers
-                  sha256sum --check "$RUNNER_TEMP/archive.sha256"
+            - name: Validate release and check packed consumers
+              run: npm run release:dry-run
             - name: Publish the validated tarball
               env:
                   NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
