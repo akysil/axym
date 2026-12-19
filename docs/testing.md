@@ -49,4 +49,4 @@ Consumers own fixture data, runner commands and environment setup.
 
 ## Coverage
 
-The [Vitest configuration](consumption.md#vitest) enables coverage and requires 100% of branches, functions, lines and statements by default. Set the source scope locally. Without an explicit include pattern, Vitest reports files loaded by the tests. A project can override one threshold without changing the others.
+The [Vitest configuration](consumption.md#vitest) enables coverage and requires 100% of branches, functions, lines and statements by default. Vitest normally measures files loaded by tests. Set a local include pattern to count untested files too.

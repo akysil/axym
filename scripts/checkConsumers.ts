@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { copyFileSync, globSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, sep } from 'node:path';
@@ -9,6 +9,7 @@ import lock from '../package-lock.json' with { type: 'json' };
 
 const { version } = manifest;
 const archive = `akysil-standards-${version}.tgz`;
+const vitest = ['node_modules/vitest/vitest.mjs', 'run', '--config', 'fixtures/vitest/vitest.config.ts'];
 const tsc = 'node_modules/typescript/bin/tsc';
 const tools = ['@types/node', '@vitest/coverage-v8', 'eslint', 'typescript', 'vitest'] as const;
 const versions = tools.map((tool) => `${tool}@${lock.packages[`node_modules/${tool}`].version}`);
@@ -34,7 +35,10 @@ try {
         options,
     );
     execFileSync(process.execPath, ['scripts/checkEslint.ts'], options);
-    execFileSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run', '--config', 'fixtures/vitest/vitest.config.ts'], options);
+    execFileSync(process.execPath, vitest, options);
+    const { status, stderr, stdout } = spawnSync(process.execPath, [...vitest, 'isolation.test.ts'], { cwd, encoding: 'utf8', env });
+    assert.equal(status, 1, stderr);
+    assert.match(stdout + stderr, /does not meet global threshold/);
 } finally {
     rmSync(cwd, { force: true, recursive: true });
 }

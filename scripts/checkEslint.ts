@@ -11,6 +11,7 @@ const samples = {
     'example.ts':
         'export interface Example{item10:string;item2:string;Alpha:string}\nexport function read({item2,item10}:{item10:string;item2:string}):string{return item2+item10}\nconsole.log("ok")',
     'example.yaml': 'key:    value',
+    'tsconfig.json': '{ // Project settings\n"compilerOptions":{"strict":true,},}',
 };
 const cwd = mkdtempSync('lint-');
 const eslint = join(process.cwd(), 'node_modules/eslint/bin/eslint.js');
@@ -21,7 +22,6 @@ function contents(): string[] {
 }
 
 try {
-    writeFileSync(join(cwd, 'tsconfig.json'), '{"compilerOptions":{"strict":true}}');
     writeFileSync(
         join(cwd, 'eslint.config.mjs'),
         `

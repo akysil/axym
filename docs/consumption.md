@@ -40,7 +40,7 @@ Extend the strict compiler defaults in `tsconfig.json`. The preset also checks s
 
 ### ESLint
 
-Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. The package supplies the plugins, parsers and formatting options. Include TypeScript files in the local project for type-aware checks.
+Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. Compiler configs, VS Code settings and `.jsonc` files accept comments and trailing commas. The package supplies the plugins, parsers and formatting options. Include TypeScript files in the local project for type-aware checks.
 
 ```js
 import { eslintConfig } from '@akysil/standards/eslint';
@@ -55,13 +55,13 @@ Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixe
 
 ### Vitest
 
-Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. The [coverage defaults](testing.md#coverage) apply without further settings.
+Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
 
 ```ts
 export { vitestConfig as default } from '@akysil/standards/vitest';
 ```
 
-To include untested source files, set the project’s coverage scope with `mergeConfig`. Override individual thresholds under `test.coverage.thresholds` when needed. Append only local setup files so the shared file runs once.
+Use `mergeConfig` to set the coverage scope or override a single threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Append only local setup files so the shared file runs once.
 
 The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
 
