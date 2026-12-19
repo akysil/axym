@@ -11,7 +11,7 @@ it('runs local setup after shared setup with globals disabled', () => {
 it('can intercept an expected error', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     report({ message: 'expected' });
-    expect(spy).toHaveBeenCalledWith('expected');
+    expect(spy).toHaveBeenCalledExactlyOnceWith('expected');
 });
 
 it('restores the shared handler between tests', () => {

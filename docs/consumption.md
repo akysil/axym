@@ -17,7 +17,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 | Bump  | Change                                                        |
 | ----- | ------------------------------------------------------------- |
 | Patch | Clarification or compatible fix                               |
-| Minor | Optional capability, such as a new tool                       |
+| Minor | Optional capability, such as a new opt-in tool                |
 | Major | Breaks a compliant consumer, including a newly mandatory rule |
 
 ## Compose local settings
@@ -32,15 +32,15 @@ Extend the strict compiler defaults in `tsconfig.json`. The preset also checks s
 
 ```json
 {
+    "compilerOptions": { "module": "NodeNext", "noEmit": true, "skipLibCheck": true, "target": "ES2022" },
     "extends": "@akysil/standards/tsconfig.json",
-    "compilerOptions": { "module": "NodeNext", "outDir": "dist", "target": "ES2022" },
-    "include": ["src"]
+    "include": ["src", "*.ts"]
 }
 ```
 
 ### ESLint
 
-Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` accept comments and trailing commas. Add local rules for JavaScript if needed, including for the `.mjs` loader itself. The package supplies the plugins, parsers and formatting options. Include TypeScript files in the local project for type-aware checks.
+Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` accept comments and trailing commas. Add local rules for JavaScript if needed, including for the `.mjs` loader itself. The package supplies the plugins, parsers and formatting options. Include TypeScript files, including root configuration files, in the local project for type-aware checks.
 
 ```js
 import { eslintConfig } from '@akysil/standards/eslint';
@@ -69,9 +69,7 @@ The preset enables globals and restores spies before each test. For tests that u
 import { vitestConfig } from '@akysil/standards/vitest';
 import { mergeConfig } from 'vitest/config';
 
-export default mergeConfig(vitestConfig, {
-    test: { coverage: { include: ['src/**/*.ts'] }, setupFiles: ['./vitest.setup.ts'] },
-});
+export default mergeConfig(vitestConfig, { test: { coverage: { include: ['src/**/*.ts'] } } });
 ```
 
 ## Agent instructions
