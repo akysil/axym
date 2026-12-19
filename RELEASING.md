@@ -16,7 +16,7 @@ npm run release:dry-run
 
 Changesets consumes pending entries and writes the version and changelog. Preparation synchronizes the npm lockfile. Review those changes together. Commit only the consumed entries, manifest, lockfile and changelog. Push the branch and open a version PR with `gh pr create` using a title such as `chore: prepare v1.2.3`. Regenerate if more entries land before merge.
 
-For a rehearsal, use a disposable checkout and discard the changes. CI does this on PRs and main, including when the version PR has already consumed the entries. Validation checks version consistency, release notes, packed contents and npm's offline publish dry run. It creates no tag or release.
+For a rehearsal, use a disposable checkout and discard the changes. CI does this on PRs and main, including when the version PR has already consumed the entries. Validation checks version consistency, release notes, packed contents, export paths and npm's offline publish dry run. It creates no tag or release.
 
 ## First release prerequisites
 
@@ -30,7 +30,7 @@ Publication is disabled during bootstrap. Follow [the release constraints](docs/
 
 After the version PR merges, verify the exact main commit, green checks, package identity, MIT license, version, changelog and archive. The owner must manually dispatch **Release** on main and enter `publish @akysil/standards@VERSION public FULL_MAIN_SHA` with the actual version and full commit ID. This authorizes public npm access only. Repository visibility is independent and unchanged. Reruns are disabled by the job condition.
 
-The [read-only validation job](docs/decisions/0006-validation.md) rehearses publication and saves the archive and notes. After validation and environment approval, a fresh runner downloads that artifact by ID, checks its digest, rejects an existing tag, publishes the validated archive and creates the matching GitHub release and `vVERSION` tag at the authorized commit. Verify the registry integrity against the archive and install the exact version in a clean project.
+The [read-only validation job](docs/decisions/0010-release-validation.md) rehearses publication and saves the archive and notes. After validation and environment approval, a fresh runner downloads that artifact by ID, checks its digest, rejects an existing tag, publishes the validated archive and creates the matching GitHub release and `vVERSION` tag at the authorized commit. Verify the registry integrity against the archive and install the exact version in a clean project.
 
 ## Recovery
 

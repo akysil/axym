@@ -19,7 +19,7 @@ npm run check
 
 Rebuild after editing the ESLint configuration. ESLint loads the compiled package export. TypeScript extends the JSON directly.
 
-`npm run check` runs type-checking, linting and package checks. Use `npm run lint -- --fix` for formatting.
+`npm run check` runs TypeScript and ESLint. Use `npm run lint -- --fix` for formatting.
 
 Before review, also rehearse the version PR in a disposable checkout as described in the repository’s `RELEASING.md`.
 

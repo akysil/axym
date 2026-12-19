@@ -56,7 +56,7 @@
     "repository": "github:akysil/standard",
     "scripts": {
         "build": "tsc -p tsconfig.build.json && npm pack",
-        "check": "npm run typecheck && npm run lint && node scripts/checkPackage.ts",
+        "check": "npm run typecheck && npm run lint",
         "lint": "eslint .",
         "release:dry-run": "bash scripts/validateRelease.sh",
         "typecheck": "tsc",
