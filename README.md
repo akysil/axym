@@ -5,6 +5,7 @@ Versioned engineering guidance for TypeScript projects. Unpublished. The package
 - [Engineering conventions](docs/conventions.md)
 - [Testing](docs/testing.md)
 - [Contributing](docs/contributing.md)
+- [Consumption and local extensions](docs/consumption.md)
 
 ## Local verification
 
