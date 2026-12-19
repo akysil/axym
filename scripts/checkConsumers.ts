@@ -36,14 +36,23 @@ try {
     execFileSync(process.execPath, ['../node_modules/eslint/bin/eslint.js', '--config', 'config.mjs', 'tsconfig.json'], { ...options, cwd: join(cwd, 'eslint') });
 
     execFileSync('npm', [...install, versionOf('@types/node'), ...optional.map(versionOf)], options);
-    const { dependencies } = JSON.parse(execFileSync('npm', ['ls', '--depth=1', '--json'], { cwd, encoding: 'utf8', env })) as {
-        dependencies: Record<string, { dependencies: Record<string, { version: string }>; version: string }>;
-    };
-    for (const peer of [...required, ...optional]) assert.equal(dependencies[manifest.name].dependencies[peer]?.version, dependencies[peer].version, peer);
+    const tools = JSON.parse(execFileSync('npm', ['explain', '--json', ...required, ...optional], { cwd, encoding: 'utf8', env })) as {
+        dependents: { from: { name: string }; type: string }[];
+        location: string;
+    }[];
+    for (const [kind, peers] of Object.entries({ peer: required, peerOptional: optional })) {
+        for (const peer of peers) {
+            const tool = tools.find(({ location }) => location === `node_modules/${peer}`);
+            assert(
+                tool?.dependents.some(({ from, type }) => from.name === manifest.name && type === kind),
+                peer,
+            );
+        }
+    }
 
-    for (const compiler of ['compiler', 'compiler/override.json']) execFileSync(process.execPath, [tsc, '-p', compiler], options);
+    for (const compiler of ['compiler', 'compiler/override.json', 'thresholds']) execFileSync(process.execPath, [tsc, '-p', compiler], options);
     const flags = ['--strict', '--noEmit', '--skipLibCheck', '--module', 'NodeNext', '--allowJs', '--checkJs'];
-    const configs = ['consumer.test.ts', 'eslint/config.mjs', 'vitest.config.ts', ...globSync('thresholds/**/*.ts', { cwd })];
+    const configs = ['consumer.test.ts', 'eslint/config.mjs', 'vitest.config.ts'];
     execFileSync(process.execPath, [tsc, ...flags, ...configs], options);
     execFileSync(process.execPath, ['node_modules/vitest/vitest.mjs', 'run'], options);
 } finally {

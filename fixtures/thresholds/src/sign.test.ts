@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest';
-
 import { sign } from './sign.js';
 
 describe(sign, () => {

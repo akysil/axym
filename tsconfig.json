@@ -9,5 +9,5 @@
         "types": ["node"]
     },
     "extends": "@akysil/standards/tsconfig.json",
-    "include": ["*.ts", "eslintConfig", "fixtures/*.ts", "fixtures/thresholds", "fixtures/vitest", "scripts"]
+    "include": ["*.ts", "eslintConfig", "fixtures/*.ts", "fixtures/vitest", "scripts"]
 }
