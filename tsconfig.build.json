@@ -1,0 +1,11 @@
+{
+    "compilerOptions": {
+        "declaration": true,
+        "noEmit": false,
+        "outDir": "dist",
+        "rootDir": ".",
+        "skipLibCheck": true
+    },
+    "extends": "./tsconfig.json",
+    "include": ["eslint"]
+}

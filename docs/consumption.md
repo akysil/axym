@@ -1,6 +1,6 @@
 # Consuming the standard
 
-The package is unpublished. The ESLint and Vitest examples illustrate planned interfaces. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
+The package is unpublished. The Vitest example illustrates a planned interface. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
 
 ## Pin one version
 
@@ -8,7 +8,7 @@ The package is unpublished. The ESLint and Vitest examples illustrate planned in
 npm install --save-dev --save-exact @akysil/standards@1.2.3
 ```
 
-Install compatible versions of the tools you run, including the ESLint peer when linting. Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
+Install the ESLint and TypeScript peers alongside the package. ParserBench uses ESLint 10.16 and TypeScript 5.9.3. Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
 
 ## Version policy
 
@@ -40,7 +40,7 @@ Extend the strict compiler defaults in `tsconfig.json`. The preset also checks s
 
 ### ESLint
 
-Select flat presets in `eslint.config.mjs`. The package owns their plugins and parsers. Place local rule overrides after the presets they refine. Architectural checks are a separate opt-in.
+Select flat presets in `eslint.config.mjs`. The package owns their plugins and parsers. Place local rule overrides after the presets they refine. Architectural checks are deferred.
 
 ```js
 import { jsonConfig, typescriptConfig } from '@akysil/standards/eslint';
@@ -53,6 +53,8 @@ export default defineConfig([
     { files: ['src/**/*.ts'], rules: { 'no-warning-comments': 'error' } },
 ]);
 ```
+
+Choose `typescriptConfig` (including Vitest rules for `*.test` files), `cssConfig`, `htmlConfig`, `jsonConfig`, `markdownConfig` or `ymlConfig` (both YAML extensions). Include TypeScript files in the local project for type-aware rules. Keep exclusions and environment exceptions such as empty GitHub Actions triggers local.
 
 Each preset runs Prettier through the `prettier/prettier` rule with `usePrettierrc: false`. Keep formatting options and overrides in ESLint. Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save.
 

@@ -1,26 +1,50 @@
 {
+    "dependencies": {
+        "@eslint/css": "^2.0.1",
+        "@eslint/js": "^10.0.1",
+        "@eslint/json": "^2.1.0",
+        "@eslint/markdown": "^9.0.0",
+        "@html-eslint/eslint-plugin": "^0.69.0",
+        "@html-eslint/parser": "^0.69.0",
+        "@vitest/eslint-plugin": "1.6.27",
+        "eslint-config-prettier": "^10.1.9",
+        "eslint-plugin-perfectionist": "^5.14.0",
+        "eslint-plugin-prettier": "^5.5.7",
+        "eslint-plugin-simple-import-sort": "^14.0.0",
+        "eslint-plugin-tsdoc": "^0.5.3",
+        "eslint-plugin-yml": "^3.10.1",
+        "prettier": "^3.10.1",
+        "typescript-eslint": "^8.74.0"
+    },
     "description": "Engineering conventions and tooling for TypeScript projects",
     "devDependencies": {
         "@changesets/cli": "^3.2.0",
         "@types/node": "^24.19.5",
+        "eslint": "^10.16.0",
         "typescript": "~5.9.3"
     },
     "exports": {
         "./docs/*.md": "./docs/*.md",
+        "./eslint": "./dist/eslint/index.js",
         "./tsconfig.json": "./compiler.json"
     },
     "files": [
         "CHANGELOG.md",
-        "docs",
-        "compiler.json"
+        "compiler.json",
+        "dist",
+        "docs"
     ],
     "license": "MIT",
     "name": "@akysil/standards",
+    "peerDependencies": {
+        "eslint": "^10.16.0",
+        "typescript": ">=5.9.3 <6.1"
+    },
     "private": true,
     "repository": "github:akysil/standard",
     "scripts": {
-        "build": "npm pack",
-        "check": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json && node scripts/checkPackage.ts",
+        "build": "tsc -p tsconfig.build.json && npm pack",
+        "check": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json && node scripts/checkPackage.ts && node scripts/checkEslint.ts",
         "release:dry-run": "bash scripts/validateRelease.sh",
         "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },
