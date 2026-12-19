@@ -1,9 +1,15 @@
 {
     "description": "Engineering conventions and tooling for TypeScript projects",
+    "devDependencies": {
+        "@changesets/cli": "^3.2.0",
+        "@types/node": "^24.19.5",
+        "typescript": "~5.9.3"
+    },
     "exports": {
         "./docs/*.md": "./docs/*.md"
     },
     "files": [
+        "CHANGELOG.md",
         "docs"
     ],
     "license": "MIT",
@@ -12,12 +18,10 @@
     "repository": "github:akysil/standard",
     "scripts": {
         "build": "npm pack",
-        "check": "tsc && node scripts/checkPackage.ts"
+        "check": "tsc && node scripts/checkPackage.ts",
+        "release:dry-run": "bash scripts/validateRelease.sh",
+        "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },
     "type": "module",
-    "version": "0.0.0",
-    "devDependencies": {
-        "@types/node": "^24.19.5",
-        "typescript": "~5.9.3"
-    }
+    "version": "0.0.0"
 }

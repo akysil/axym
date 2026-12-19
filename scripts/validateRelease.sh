@@ -1,0 +1,17 @@
+set -euo pipefail
+
+version=$(node -p 'require("./package.json").version')
+[[ $version =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ && $version != 0.0.0 ]]
+test "$(node -p 'require("./package-lock.json").packages[""].version')" = "$version"
+test "$(grep -m1 '^## ' CHANGELOG.md)" = "## $version"
+awk '/^## / { if (seen++) exit; next } seen && /^- / { found=1 } END { exit !found }' CHANGELOG.md
+pending=$(find .changeset -type f -name '*.md' ! -name README.md -print)
+test -z "$pending"
+
+npm run build
+npm run check
+archive="akysil-standards-$version.tgz"
+tar -xOf "$archive" package/package.json | cmp - package.json
+tar -xOf "$archive" package/CHANGELOG.md | cmp - CHANGELOG.md
+npm publish "$archive" --access public --ignore-scripts --offline --dry-run
+echo "Dry run passed for v$version"

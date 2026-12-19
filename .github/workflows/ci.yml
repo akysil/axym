@@ -23,3 +23,7 @@ jobs:
             - run: npm ci
             - run: npm run build
             - run: npm run check
+            - name: Rehearse versioning and publication in the disposable checkout
+              run: |
+                  npm run version:prepare
+                  npm run release:dry-run
