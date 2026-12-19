@@ -4,7 +4,11 @@ version=$(node -p 'require("./package.json").version')
 [[ $version =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ && $version != 0.0.0 ]]
 test "$(node -p 'require("./package-lock.json").packages[""].version')" = "$version"
 test "$(grep -m1 '^## ' CHANGELOG.md)" = "## $version"
-awk '/^## / { if (seen++) exit; next } seen && /^- / { found=1 } END { exit !found }' CHANGELOG.md
+notes=$(awk '/^## / { if (seen++) exit; next } seen' CHANGELOG.md)
+grep -Eq '^-[[:space:]]+[^[:space:]]' <<< "$notes"
+if [[ -n ${RUNNER_TEMP:-} ]]; then
+    printf '%s\n' "$notes" > "$RUNNER_TEMP/notes.md"
+fi
 pending=$(find .changeset -type f -name '*.md' ! -name README.md -print)
 test -z "$pending"
 

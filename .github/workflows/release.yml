@@ -49,7 +49,7 @@ jobs:
             - run: npm run release:dry-run
             - name: Check packed consumers without changing the artifact
               run: |
-                  sha256sum "akysil-standards-$VERSION.tgz" > "$RUNNER_TEMP/archive.sha256"
+                  sha256sum "akysil-standards-$VERSION.tgz" "$RUNNER_TEMP/notes.md" > "$RUNNER_TEMP/archive.sha256"
                   npm run check:consumers
                   sha256sum --check "$RUNNER_TEMP/archive.sha256"
             - name: Publish the validated tarball
@@ -62,5 +62,4 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
-                  awk '/^## / { if (seen++) exit; next } seen' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
                   gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
