@@ -40,7 +40,7 @@ Extend the compiler defaults in `tsconfig.json`. Choose the runtime, module reso
 
 ### Prettier
 
-Set `"prettier": "@akysil/standards/prettier"` in `package.json` for direct use. For an ES module the loader reads the options from the default export. For customization, use `prettier.config.mjs` instead. Keep exclusions in `.prettierignore`.
+Set `"prettier": "@akysil/standards/prettier"` in `package.json` for direct use. Prettier reads the package module's default export, so direct use needs no local exception. For customization, use `prettier.config.mjs` instead. Keep exclusions in `.prettierignore`.
 
 ```js
 import prettier from '@akysil/standards/prettier';
