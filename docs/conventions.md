@@ -19,7 +19,6 @@ A unit consists of an entry file and its supporting files. Units can nest. Tests
 | Step | `layout.ts` | Performs a distinct stage of the unit's workflow |
 | Helper | `helpers/measureText.ts` | Performs a stateless operation for a step |
 | Model | `models/TextBox.ts` | Defines an exported type |
-| Test | `layout.test.ts` | Exercises the adjacent source file |
 | Barrel | `index.ts` | Defines a folder's public surface |
 | Readme | `README.md` | Describes the unit and links to its parts' readmes |
 
@@ -29,7 +28,7 @@ Readmes nest like units. When parts exchange data, diagram that flow in the read
 
 ## Folders
 
-At three or more files, put the unit in a folder named after the entry, e.g. `render/`. Count tests and role files, count each subfolder once and exclude barrels. For example, `render.ts` and `render.test.ts` can stand alone. Adding `helpers/` brings the count to three.
+At three or more files, put the unit in a folder named after the entry, e.g. `render/`. Count tests, count each subfolder once and exclude barrels. For example, `render.ts` and `render.test.ts` can stand alone. Adding `helpers/` brings the count to three.
 
 ## Files and names
 
@@ -64,7 +63,7 @@ Sort object keys, enums, interfaces, object types, unions and intersections in a
 2. Constructor.
 3. Instance methods, then static methods, each public to protected to private.
 
-See the [configured rules](decisions/0003-authority.md) for provenance.
+[ADR 0003](decisions/0003-authority.md) records the source of import and declaration ordering.
 
 ## Functions
 
