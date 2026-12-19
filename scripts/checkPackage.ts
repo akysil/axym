@@ -11,7 +11,7 @@ const docs = readdirSync('docs', { encoding: 'utf8', recursive: true }).filter(p
 assert.equal(name, '@akysil/standards');
 assert.equal(license, 'MIT');
 assert.equal(manifest.private, true);
-assert.deepEqual(files.map(({ path }) => path).sort(), ['LICENSE', 'README.md', 'package.json', ...docs.map(path => `docs/${path}`)].sort());
+assert.deepEqual(files.map(({ path }) => path).sort(), ['CHANGELOG.md', 'LICENSE', 'README.md', 'package.json', ...docs.map(path => `docs/${path}`)].sort());
 for (const path of docs) {
     assert.equal(import.meta.resolve(`${name}/docs/${path}`), new URL(`../docs/${path}`, import.meta.url).href);
 }
