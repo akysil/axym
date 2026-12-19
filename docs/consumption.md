@@ -46,13 +46,13 @@ Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to Type
 export { eslintConfig as default } from '@akysil/standards/eslint';
 ```
 
-ESLint skips `coverage/`, `dist/` and `package-lock.json` at the project root. Append local rules or `globalIgnores` after the shared configuration. This example restores `dist/` and skips a generated data file.
+ESLint skips `coverage/`, `dist/` and `package-lock.json` at the project root. Append local rules or `globalIgnores` after the shared configuration. This example restores `package-lock.json` and skips a generated data file.
 
 ```js
 import { eslintConfig } from '@akysil/standards/eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
-export default defineConfig([eslintConfig, globalIgnores(['!dist/', 'generated.json'])]);
+export default defineConfig([eslintConfig, globalIgnores(['!package-lock.json', 'generated.json'])]);
 ```
 
 Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save. The `prettier/prettier` rule runs with `usePrettierrc: false`.

@@ -1,6 +1,6 @@
 # ESLint configuration
 
-[eslintConfig](eslintConfig.ts) combines file-specific rules with [shared formatting](formatting.ts). [Local settings](../docs/consumption.md#eslint) follow the combined configuration.
+[eslintConfig](eslintConfig.ts) combines file-specific rules with [shared formatting](formatting.ts). It ignores `coverage/`, `dist/` and `package-lock.json` at the project root. [Local settings](../docs/consumption.md#eslint) follow the combined configuration.
 
 ```text
 formatting → language presets → eslintConfig → index

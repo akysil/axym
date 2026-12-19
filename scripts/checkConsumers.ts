@@ -43,6 +43,7 @@ try {
     const run = { cwd: project, encoding: 'utf8', env } as const;
     const untested = spawnSync(process.execPath, [...vitest, '--config', 'default.config.ts', 'src/example.test.ts'], run);
     assert.equal(untested.status, 1, untested.stderr);
+    assert.match(untested.stdout, /report\.ts/);
     assert.match(untested.stdout + untested.stderr, /does not meet global threshold/);
 
     execFileSync(process.execPath, vitest, { ...options, cwd: project });
