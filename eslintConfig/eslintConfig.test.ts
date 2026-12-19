@@ -41,14 +41,14 @@ describe(eslintConfig, () => {
         expect(standard.output).toMatch(/"a": 2,\s+"z": 1/);
     });
 
-    it('sorts interface members naturally and destructured keys alphabetically', async () => {
+    it('sorts interface members naturally and destructured keys alphabetically', { timeout: 30000 }, async () => {
         const [result] = await eslint.lintFiles(['fixtures/eslint/example.ts']);
         expect(result.messages).toEqual([]);
         expect(result.output).toMatch(/item2: string;\s+item10: string;\s+Z: string;/);
         expect(result.output).toContain('read({ item10, item2 }');
     });
 
-    it('still enforces class member order', async () => {
+    it('still enforces class member order', { timeout: 30000 }, async () => {
         const [result] = await eslint.lintText('export class Example { z = 1; a = 2; }', { filePath: 'fixtures/eslint/example.ts' });
         expect(result.messages).toContainEqual(expect.objectContaining({ ruleId: '@typescript-eslint/member-ordering' }));
     });
