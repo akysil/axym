@@ -24,7 +24,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes). Keep paths and ignores in the project.
 
-The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for each root entry point you use: `eslint.config.mjs`, `vitest.config.ts` and, only when customizing, `prettier.config.mjs`. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
+The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for `eslint.config.mjs` and `vitest.config.ts`. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
 
 ### TypeScript
 
@@ -36,16 +36,6 @@ Extend the compiler defaults in `tsconfig.json`. Choose the runtime, module reso
     "compilerOptions": { "module": "NodeNext", "outDir": "dist", "target": "ES2022" },
     "include": ["src"]
 }
-```
-
-### Prettier
-
-Set `"prettier": "@akysil/standards/prettier"` in `package.json` for direct use. Prettier reads the package module's default export, so direct use needs no local exception. For customization, use `prettier.config.mjs` instead. Keep exclusions in `.prettierignore`.
-
-```js
-import prettier from '@akysil/standards/prettier';
-
-export default { ...prettier, overrides: [...(prettier.overrides ?? []), { files: '*.md', options: { proseWrap: 'preserve' } }] };
 ```
 
 ### ESLint
@@ -63,6 +53,8 @@ export default defineConfig([
     { files: ['src/**/*.ts'], rules: { 'no-warning-comments': 'error' } },
 ]);
 ```
+
+Each preset runs Prettier through the `prettier/prettier` rule with `usePrettierrc: false`. Keep formatting options and overrides in ESLint. Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save.
 
 ### Vitest
 
