@@ -1,0 +1,23 @@
+{
+    "description": "Engineering conventions and tooling for TypeScript projects",
+    "exports": {
+        "./docs/*.md": "./docs/*.md"
+    },
+    "files": [
+        "docs"
+    ],
+    "license": "MIT",
+    "name": "@akysil/standards",
+    "private": true,
+    "repository": "github:akysil/standard",
+    "scripts": {
+        "build": "npm pack",
+        "check": "tsc && node scripts/checkPackage.ts"
+    },
+    "type": "module",
+    "version": "0.0.0",
+    "devDependencies": {
+        "@types/node": "^24.19.5",
+        "typescript": "~5.9.3"
+    }
+}
