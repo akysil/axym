@@ -17,7 +17,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 | Bump  | Change                                                        |
 | ----- | ------------------------------------------------------------- |
 | Patch | Clarification or compatible fix                               |
-| Minor | Optional capability, such as a selectable preset              |
+| Minor | Optional capability, such as a new opt-in tool                |
 | Major | Breaks a compliant consumer, including a newly mandatory rule |
 
 ## Compose local settings
@@ -32,35 +32,36 @@ Extend the strict compiler defaults in `tsconfig.json`. The preset also checks s
 
 ```json
 {
+    "compilerOptions": { "module": "NodeNext", "noEmit": true, "skipLibCheck": true, "target": "ES2022" },
     "extends": "@akysil/standards/tsconfig.json",
-    "compilerOptions": { "module": "NodeNext", "outDir": "dist", "target": "ES2022" },
-    "include": ["src"]
+    "include": ["src", "*.ts"]
 }
 ```
 
 ### ESLint
 
-Select flat presets in `eslint.config.mjs`. The package owns their plugins and parsers. Place local rule overrides after the presets they refine. Architectural checks are deferred.
+Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments. ESLint parses trailing commas in these files and removes them from `.json` files with `--fix`. Add local rules for JavaScript if needed, including for the `.mjs` loader itself. The package supplies the plugins, parsers and formatting options. Include TypeScript files, including root configuration files, in the local project for type-aware checks.
 
 ```js
-import { jsonConfig, typescriptConfig } from '@akysil/standards/eslint';
+import { eslintConfig } from '@akysil/standards/eslint';
 import { defineConfig, globalIgnores } from 'eslint/config';
 
-export default defineConfig([
-    globalIgnores(['dist/', 'package-lock.json']),
-    typescriptConfig,
-    jsonConfig,
-    { files: ['src/**/*.ts'], rules: { 'no-warning-comments': 'error' } },
-]);
+export default defineConfig([globalIgnores(['coverage/', 'dist/', 'package-lock.json']), eslintConfig]);
 ```
 
-Choose `typescriptConfig` (including Vitest rules for `*.test` files), `cssConfig`, `htmlConfig`, `jsonConfig`, `markdownConfig` or `ymlConfig` (both YAML extensions). Include TypeScript files in the local project for type-aware rules. Keep exclusions and environment exceptions such as empty GitHub Actions triggers local.
+Append local overrides after `eslintConfig`. For example, allow empty trigger values only in workflow files with `{ files: ['.github/workflows/*.yml'], rules: { 'yml/no-empty-mapping-value': 'off' } }`.
 
-Each preset runs Prettier through the `prettier/prettier` rule with `usePrettierrc: false`. Keep formatting options and overrides in ESLint. Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save.
+Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save. The `prettier/prettier` rule runs with `usePrettierrc: false`.
 
 ### Vitest
 
-Install the optional Vitest peer when testing. Merge shared defaults in `vitest.config.ts`. The package resolves its own setup. Append only local setup so the shared file appears once. Keep test selection, environment, coverage and thresholds local.
+Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
+
+```ts
+export { vitestConfig as default } from '@akysil/standards/vitest';
+```
+
+Use `mergeConfig` to set the coverage scope or override a single threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Append only local setup files so the shared file runs once.
 
 The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
 
@@ -68,9 +69,7 @@ The preset enables globals and restores spies before each test. For tests that u
 import { vitestConfig } from '@akysil/standards/vitest';
 import { mergeConfig } from 'vitest/config';
 
-export default mergeConfig(vitestConfig, {
-    test: { environment: 'node', include: ['src/**/*.test.ts'], setupFiles: ['./vitest.setup.ts'] },
-});
+export default mergeConfig(vitestConfig, { test: { coverage: { include: ['src/**/*.ts'] } } });
 ```
 
 ## Agent instructions
