@@ -62,7 +62,7 @@ Each preset runs Prettier through the `prettier/prettier` rule with `usePrettier
 
 Install the optional Vitest peer when testing. Merge shared defaults in `vitest.config.ts`. The package resolves its own setup. Append only local setup so the shared file appears once. Keep test selection, environment, coverage and thresholds local.
 
-The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error, as in ParserBench. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
+The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
 
 ```ts
 import { vitestConfig } from '@akysil/standards/vitest';
@@ -75,12 +75,12 @@ export default mergeConfig(vitestConfig, {
 
 ## Agent instructions
 
-Keep `AGENTS.md` at the consumer root. For example, Cactory can add its prompt role alongside the pinned rules:
+Keep `AGENTS.md` at the consumer root. Include the pinned rules alongside project-specific instructions.
 
 ```md
 Follow the [installed standard](node_modules/@akysil/standards/docs/) for conventions, testing and contributing.
 If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/standard/tree/v1.2.3/docs).
-Keep each unit's AI instructions in its local `PROMPT.md`, e.g. `src/review/PROMPT.md`.
+Keep sample inputs in the unit’s `examples/` folder.
 ```
 
 Local commands, permissions, operational policy and extensions remain authoritative in their scope. The pinned written standard governs shared rules and takes precedence over existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
