@@ -52,15 +52,19 @@ Give every unit folder and every `helpers/` and `models/` folder an `index.ts`. 
 
 Import through a folder's barrel when importing from outside that folder. This applies at every boundary, including type-only imports and re-exports. From outside `render/`, target `render/index.ts`, even for a nested model. Inside `render/`, reference siblings directly and reach models through `models/index.ts`, including from the unit barrel. Use the spelling required by the resolver, e.g. `./render` with a bundler or `./render/index.js` for compiled Node ESM. Never import your own barrel. Where no barrel exists, use the file path, respecting any intervening barrels.
 
-Group imports by source, including type imports. Separate side effects, Node built-ins, packages, parent paths and local paths with blank lines, in that order. Sort within groups and sort re-exports where execution order permits. Preserve side-effect order.
+Group imports by source, including type imports. Separate side effects, Node built-ins as configured (`node:` plus bare `child_process`, `crypto`, `fs`, `path`, `url`, `util` and their subpaths), packages, parent paths and local paths with blank lines, in that order. Sort within groups and sort re-exports where execution order permits. Preserve side-effect order.
 
 ## Declaration order
 
-Keep initialization dependencies first. Apply [hoisting](#hoisting) to immutable values and [fixture lifetime](testing.md#fixture-lifetime) to test declarations.
+Apply [hoisting](#hoisting) to immutable values and [fixture lifetime](testing.md#fixture-lifetime) to test declarations.
 
-Follow [ParserBench's sorting rules](https://github.com/akysil/parserbench/blob/99a77676977db73277434ad3ac84da98086697a0/eslintConfig/typescriptConfig.tsx) for object keys, enums, interfaces, object types, unions, intersections, destructured keys and class members. Preserve semantics when ordering declarations.
+Sort object keys, enums, interfaces, object types, unions and intersections in ascending natural order, ignoring case. Sort destructured keys alphabetically. Group class members by kind, then alphabetically within each group:
 
-There is no blanket order for top-level declarations. For example, a module can put private types before its entry and supporting function declarations after it.
+1. Static fields, then instance fields, each private to protected to public.
+2. Constructor.
+3. Instance methods, then static methods, each public to protected to private.
+
+See the [configured rules](decisions/0003-authority.md) for provenance.
 
 ## Functions
 
