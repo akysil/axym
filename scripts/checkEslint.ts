@@ -54,6 +54,10 @@ export default defineConfig([eslintConfig, { files: ['example.ts'], rules: { 'no
     }
     execFileSync(process.execPath, [eslint, '--fix', ...files], { cwd, stdio: 'inherit' });
     const fixed = contents();
+    assert.match(readFileSync(join(cwd, 'example.jsonc'), 'utf8'), /true,\s*}/);
+    for (const file of ['tsconfig.json', 'jsconfig.base.json', '.vscode/settings.json']) {
+        assert.doesNotMatch(readFileSync(join(cwd, file), 'utf8'), /,\s*}/);
+    }
     const sourceText = readFileSync(join(cwd, 'example.ts'), 'utf8');
     assert(sourceText.includes("console.log('ok');"));
     assert.match(sourceText, /\n {4}item2: string;\s+item10: string;/);
