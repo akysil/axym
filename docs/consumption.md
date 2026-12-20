@@ -56,7 +56,7 @@ ESLint skips root `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. 
 import { eslintConfig } from '@akysil/standards/eslint';
 
 export default eslintConfig({
-    ignores: ['generated.json', '!dist/'],
+    ignores: ['generated.json', '!CHANGELOG.md'],
     overrides: [{ files: ['scripts/**/*.ts'], rules: { 'no-console': 'off' } }],
 });
 ```
@@ -77,7 +77,7 @@ export { vitestConfig as default } from '@akysil/standards/vitest';
 
 Use `mergeConfig` from `vitest/config` to override one threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Arrays append, so pass only local setup files.
 
-For global test APIs, include `vitest/globals` in `compilerOptions.types`. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
+For global test APIs, add `vitest/globals` to `compilerOptions.types`, e.g. `["node", "vitest/globals"]` for Node.js. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
 
 Before each test, Vitest restores spies, resets mocks and undoes `vi.stubEnv` and `vi.stubGlobal`. Set up per-test stubs in `beforeEach`. Handle [other cleanup](testing.md#isolation) locally.
 
