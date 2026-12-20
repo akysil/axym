@@ -1,5 +1,11 @@
 # cnvn
 
+## 0.2.0
+
+### Minor Changes
+
+- c819362: Install `cnvn` in place of `adogm`. Replace the package prefix in configuration and documentation links, for example `adogm/eslint` becomes `cnvn/eslint`. The exported settings and subpaths stay the same.
+
 ## 0.1.0
 
 ### Minor Changes
