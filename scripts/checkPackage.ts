@@ -11,7 +11,7 @@ const docs = readdirSync('docs', { encoding: 'utf8', recursive: true }).filter((
 const modules = ['cssConfig', 'eslintConfig', 'formatting', 'htmlConfig', 'index', 'jsonConfig', 'markdownConfig', 'typescriptConfig', 'ymlConfig'];
 const tooling = [...modules.map((file) => `eslintConfig/${file}`), 'setup', 'vitestConfig'].flatMap((file) => [`dist/${file}.js`, `dist/${file}.d.ts`]);
 
-assert.equal(name, 'adogm');
+assert.equal(name, 'axym');
 assert.equal(license, 'MIT');
 assert.equal(manifest.private, false);
 assert.deepEqual(
