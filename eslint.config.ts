@@ -1,3 +1,3 @@
-import { eslintConfig } from 'astandard/eslint';
+import { eslintConfig } from 'dogm/eslint';
 
 export default eslintConfig();
