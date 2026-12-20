@@ -15,7 +15,7 @@ test -z "$pending"
 npm run build
 npm run check
 node scripts/checkPackage.ts
-archive="dogm-$version.tgz"
+archive="codal-$version.tgz"
 tar -xOf "$archive" package/package.json | cmp - package.json
 tar -xOf "$archive" package/CHANGELOG.md | cmp - CHANGELOG.md
 npm publish "$archive" --access public --ignore-scripts --offline --dry-run
