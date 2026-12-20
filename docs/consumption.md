@@ -69,7 +69,7 @@ Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prett
 
 ### Vitest
 
-Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
+Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs use V8 and enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
 
 ```ts
 export { vitestConfig as default } from '@akysil/standards/vitest';
@@ -77,7 +77,9 @@ export { vitestConfig as default } from '@akysil/standards/vitest';
 
 Use `mergeConfig` from `vitest/config` to override one threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Arrays append, so pass only local setup files.
 
-The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
+For global test APIs, include `vitest/globals` in `compilerOptions.types`. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
+
+Before each test, Vitest restores spies, resets mocks and undoes `vi.stubEnv` and `vi.stubGlobal`. Set up per-test stubs in `beforeEach`. Handle [other cleanup](testing.md#isolation) locally.
 
 To add `lib/`, use `mergeConfig(vitestConfig, { test: { coverage: { include: ['lib/**/*.ts'] } } })`. To exclude `src/` entirely, replace the list.
 
