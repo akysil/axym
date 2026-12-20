@@ -1,4 +1,4 @@
-import { defineConfig } from 'eslint/config';
+import { type ConfigObject, defineConfig, globalIgnores } from 'eslint/config';
 
 import { cssConfig } from './cssConfig.js';
 import { htmlConfig } from './htmlConfig.js';
@@ -7,4 +7,20 @@ import { markdownConfig } from './markdownConfig.js';
 import { typescriptConfig } from './typescriptConfig.js';
 import { ymlConfig } from './ymlConfig.js';
 
-export const eslintConfig = defineConfig([typescriptConfig, cssConfig, htmlConfig, jsonConfig, markdownConfig, ymlConfig]);
+interface Options {
+    ignores?: readonly string[];
+    overrides?: Parameters<typeof defineConfig>;
+}
+
+export function eslintConfig({ ignores = [], overrides = [] }: Options = {}): ConfigObject[] {
+    return defineConfig([
+        globalIgnores(['coverage/', 'dist/', 'CHANGELOG.md', 'package-lock.json', ...ignores]),
+        typescriptConfig,
+        cssConfig,
+        htmlConfig,
+        jsonConfig,
+        markdownConfig,
+        ymlConfig,
+        ...overrides,
+    ]);
+}

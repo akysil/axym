@@ -1,6 +1,6 @@
 # ESLint configuration
 
-[eslintConfig](eslintConfig.ts) combines file-specific rules with [shared formatting](formatting.ts). [Local settings](../docs/consumption.md#eslint) follow the combined configuration.
+[eslintConfig](eslintConfig.ts) combines file-specific rules with [shared formatting](formatting.ts). It appends [local ignores and overrides](../docs/consumption.md#eslint) after the defaults.
 
 ```text
 formatting → language presets → eslintConfig → index

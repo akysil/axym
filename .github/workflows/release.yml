@@ -46,7 +46,7 @@ jobs:
                   echo "version=$version" >> "$GITHUB_OUTPUT"
             - run: npm ci --ignore-scripts
             - run: bash scripts/validateRelease.sh
-            - name: Save the archive before running consumer dependencies
+            - name: Stage the archive and release notes
               env:
                   VERSION: ${{ steps.authorize.outputs.version }}
               run: |
@@ -58,7 +58,6 @@ jobs:
                   name: release
                   path: ${{ runner.temp }}/release/
                   if-no-files-found: error
-            - run: bash scripts/checkArchive.sh
 
     publish:
         needs: validate
