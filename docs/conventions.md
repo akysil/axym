@@ -57,7 +57,7 @@ Group imports by source, including type imports. Separate side effects, Node bui
 
 Apply [hoisting](#hoisting) to immutable values and [fixture lifetime](testing.md#fixture-lifetime) to test declarations.
 
-Sort object keys, enums, interfaces, object types, unions and intersections in ascending natural order, ignoring case. Sort destructured keys alphabetically. Group class members by kind, then alphabetically within each group:
+Sort object keys, interfaces, object types, unions and intersections in ascending natural order, ignoring case. Apply the same order to enum members where allowed. The [compiler defaults](consumption.md#typescript) reject runtime enums. Sort destructured keys alphabetically. Group class members by kind, then alphabetically within each group:
 
 1. Static fields, then instance fields, each private to protected to public.
 2. Constructor.

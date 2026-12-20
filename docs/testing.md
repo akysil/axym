@@ -43,10 +43,10 @@ describe(total, () => {
 
 ## Isolation
 
-Each test must pass alone and in any order. Never run cases concurrently when they share mutable bindings. In `afterEach` or equivalent runner cleanup, restore spies, timers, globals and environment changes, and release resources even after failures. Clear call history and reset changed mock implementations before reuse. Restoring spies alone does not reset module-level variables.
+Each test must pass alone and in any order. Never run cases concurrently when they share mutable bindings. Use runner cleanup where available. The [Vitest preset](consumption.md#vitest) restores spies, resets mocks and undoes `vi.stubEnv` and `vi.stubGlobal` before each test. Restore timers, direct assignments and any remaining state in `afterEach`. Release resources even after failures.
 
 Consumers own fixture data, runner commands and environment setup.
 
 ## Coverage
 
-The [Vitest configuration](consumption.md#vitest) enables coverage and requires 100% of branches, functions, lines and statements by default. Vitest normally measures files loaded by tests. Set a local include pattern to count untested files too.
+The [Vitest configuration](consumption.md#vitest) enables coverage and requires 100% of branches, functions, lines and statements by default. The default scope is `src/**/*.{ts,tsx,mts,cts}`, including untested modules. Projects with sources elsewhere must [set their scope](consumption.md#vitest). An empty scope can pass without measuring any code.

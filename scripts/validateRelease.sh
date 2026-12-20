@@ -14,6 +14,7 @@ test -z "$pending"
 
 npm run build
 npm run check
+node scripts/checkPackage.ts
 archive="akysil-standards-$version.tgz"
 tar -xOf "$archive" package/package.json | cmp - package.json
 tar -xOf "$archive" package/CHANGELOG.md | cmp - CHANGELOG.md

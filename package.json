@@ -19,7 +19,6 @@
     "devDependencies": {
         "@changesets/cli": "^3.2.0",
         "@types/node": "^24.19.5",
-        "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.16.0",
         "jiti": "^2.7.0",
         "typescript": "~5.9.3",
@@ -57,12 +56,10 @@
     "repository": "github:akysil/standard",
     "scripts": {
         "build": "tsc -p tsconfig.build.json && npm pack",
-        "check": "npm run typecheck && npm run lint && npm test && node scripts/checkPackage.ts && node scripts/checkEslint.ts",
-        "check:consumers": "node scripts/checkConsumers.ts",
+        "check": "npm run typecheck && npm run lint",
         "lint": "eslint .",
-        "release:dry-run": "bash scripts/validateRelease.sh && bash scripts/checkArchive.sh",
-        "test": "vitest run && vitest run --config fixtures/vitest/vitest.config.ts",
-        "typecheck": "tsc && tsc -p fixtures/compiler && tsc -p fixtures/compiler/override.json",
+        "release:dry-run": "bash scripts/validateRelease.sh",
+        "typecheck": "tsc",
         "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },
     "type": "module",

@@ -2,4 +2,6 @@
 '@akysil/standards': minor
 ---
 
-Import the combined `eslintConfig` from `@akysil/standards/eslint` and format with `eslint --fix`. Install the ESLint and TypeScript peers. JSONC, VS Code settings and tsconfig and jsconfig files support comments.
+Call `eslintConfig()` from `@akysil/standards/eslint`. Install the ESLint and TypeScript peers. Use `eslint --fix` for formatting.
+
+ESLint skips root `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. Add patterns or restore a default pattern with `!` in `ignores`. Pass local flat configs in `overrides`. JSONC, tsconfig, jsconfig and VS Code settings allow comments and trailing commas.

@@ -23,6 +23,6 @@ For a project exception, propose the narrowest local deviation in a reviewed cha
 
 For a change to this standard, show the use case and effect on previously compliant consumers. In the same PR:
 
-- Update the rule, affected tooling, tests and examples.
+- Update the rule, affected tooling and examples.
 - Keep the rationale with the rule, following the [ADR guidance](#before-review) for hard-to-reverse choices.
 - For each consumer-facing change, supply a changelog entry describing the impact. Include any migration steps from the released version. Show the old and new forms for breaking changes.

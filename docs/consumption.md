@@ -22,54 +22,77 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 ## Compose local settings
 
-Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes). Keep paths and ignores in the project.
+Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
 
 The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for `eslint.config.mjs` and `vitest.config.ts`. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
 
 ### TypeScript
 
-Extend the strict compiler defaults in `tsconfig.json`. The preset also checks switch fallthrough, overrides, return paths and index signature access. Choose the runtime, module resolution, inputs, emit and library checking locally. Override individual checks in `compilerOptions`.
+In `tsconfig.json`, extend the shared defaults for strict type-checking with erasable syntax, ES2022 and preserved modules.
 
 ```json
 {
-    "compilerOptions": { "module": "NodeNext", "noEmit": true, "skipLibCheck": true, "target": "ES2022" },
-    "extends": "@akysil/standards/tsconfig.json",
-    "include": ["src", "*.ts"]
+    "extends": "@akysil/standards/tsconfig.json"
 }
 ```
 
+Override individual options in `compilerOptions`. Set `noEmit` to `false` when the compiler must produce output. Use `module: "NodeNext"` for Node.js module resolution.
+
 ### ESLint
 
-Use `eslintConfig` in `eslint.config.mjs`. It applies the matching rules to TypeScript, CSS, HTML, JSON, Markdown and YAML files. Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments. ESLint parses trailing commas in these files and removes them from `.json` files with `--fix`. Add local rules for JavaScript if needed, including for the `.mjs` loader itself. The package supplies the plugins, parsers and formatting options. Include TypeScript files, including root configuration files, in the local project for type-aware checks.
+Use the shared defaults in `eslint.config.mjs`.
 
 ```js
 import { eslintConfig } from '@akysil/standards/eslint';
-import { defineConfig, globalIgnores } from 'eslint/config';
 
-export default defineConfig([globalIgnores(['coverage/', 'dist/', 'package-lock.json']), eslintConfig]);
+export default eslintConfig();
 ```
 
-Append local overrides after `eslintConfig`. For example, allow empty trigger values only in workflow files with `{ files: ['.github/workflows/*.yml'], rules: { 'yml/no-empty-mapping-value': 'off' } }`.
+The package includes rules, parsers and formatting for TypeScript, CSS, HTML, JSON, Markdown and YAML. Include linted TypeScript files in your `tsconfig.json`. Add JavaScript rules locally.
 
-Run `eslint .` to check and `eslint . --fix` to apply fixes. Use ESLint for fixes on save. The `prettier/prettier` rule runs with `usePrettierrc: false`.
+ESLint skips root `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. Local `ignores` follow the defaults. Prefix a default pattern with `!` to restore it. ESLint applies `overrides` last.
+
+```js
+import { eslintConfig } from '@akysil/standards/eslint';
+
+export default eslintConfig({
+    ignores: ['generated.json', '!CHANGELOG.md'],
+    overrides: [{ files: ['scripts/**/*.ts'], rules: { 'no-console': 'off' } }],
+});
+```
+
+Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments and trailing commas. ESLint removes trailing commas from `.json` files with `--fix`.
+
+Use explicit values for YAML mappings, such as `pull_request: {}` in GitHub Actions workflows.
+
+Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prettier` rule uses `usePrettierrc: false`. Files listed in `.prettierignore` still skip formatting.
 
 ### Vitest
 
-Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
+Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs use V8 and enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
 
 ```ts
 export { vitestConfig as default } from '@akysil/standards/vitest';
 ```
 
-Use `mergeConfig` to set the coverage scope or override a single threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Append only local setup files so the shared file runs once.
+Use `mergeConfig` from `vitest/config` to override one threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Arrays append, so pass only local setup files.
 
-The preset enables globals and restores spies before each test. For tests that use globals without imports, include `vitest/globals` in the project’s `compilerOptions.types`. Shared setup turns `console.error` into a thrown error. With Vitest’s default file isolation, setup runs once per test file, in list order so local setup can refine the handler. Spy on it for expected errors. Keep other [cleanup](testing.md#isolation) with the tests.
+For global test APIs, add `vitest/globals` to `compilerOptions.types`, e.g. `["node", "vitest/globals"]` for Node.js. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
+
+Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isolation).
+
+To add `lib/`, use `mergeConfig(vitestConfig, { test: { coverage: { include: ['lib/**/*.ts'] } } })`. To exclude `src/` entirely, replace the list.
 
 ```ts
 import { vitestConfig } from '@akysil/standards/vitest';
-import { mergeConfig } from 'vitest/config';
 
-export default mergeConfig(vitestConfig, { test: { coverage: { include: ['src/**/*.ts'] } } });
+const { test } = vitestConfig;
+const { coverage } = test;
+
+export default {
+    ...vitestConfig,
+    test: { ...test, coverage: { ...coverage, include: ['lib/**/*.ts'] } },
+};
 ```
 
 ## Agent instructions
