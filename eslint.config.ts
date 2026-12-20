@@ -1,3 +1,3 @@
-import { eslintConfig } from 'adogm/eslint';
+import { eslintConfig } from 'axym/eslint';
 
 export default eslintConfig();

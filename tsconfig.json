@@ -3,6 +3,6 @@
         "module": "NodeNext",
         "types": ["node"]
     },
-    "extends": "adogm/tsconfig.json",
+    "extends": "axym/tsconfig.json",
     "include": ["*.ts", "eslintConfig", "scripts"]
 }

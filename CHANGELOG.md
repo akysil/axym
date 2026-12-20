@@ -1,4 +1,10 @@
-# adogm
+# axym
+
+## 0.2.0
+
+### Minor Changes
+
+- Install `axym` in place of `adogm`. Replace the package prefix in configuration and documentation links, for example `adogm/eslint` becomes `axym/eslint`. The exported settings and subpaths stay the same.
 
 ## 0.1.0
 
