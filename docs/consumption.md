@@ -87,10 +87,11 @@ To add `lib/`, use `mergeConfig(vitestConfig, { test: { coverage: { include: ['l
 import { vitestConfig } from '@akysil/standards/vitest';
 
 const { test } = vitestConfig;
+const { coverage } = test;
 
 export default {
     ...vitestConfig,
-    test: { ...test, coverage: { ...test.coverage, include: ['lib/**/*.ts'] } },
+    test: { ...test, coverage: { ...coverage, include: ['lib/**/*.ts'] } },
 };
 ```
 
