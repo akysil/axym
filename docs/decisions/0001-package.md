@@ -1,6 +1,6 @@
 # Ship one version of the standard
 
-Accepted 2026-12-18. [ADR 0011](0011-version-pr.md) supersedes the repository visibility constraint. [PR #48](https://github.com/akysil/dogm/pull/48) ends package bootstrap. Publication still requires owner approval.
+Accepted 2026-12-18. [ADR 0011](0011-version-pr.md) supersedes the repository visibility constraint. [PR #48](https://github.com/akysil/dogm/pull/48) ends package bootstrap.
 
 Separate documentation and configuration packages could drift. Ship Markdown and future tooling together as one MIT-licensed package, `dogm`. Include decision records so the rationale travels with the rules. Use explicit subpaths so consumers can select tools independently while pinning one version. This couples upgrades and keeps guidance accessible without a generator or hosted site.
 
