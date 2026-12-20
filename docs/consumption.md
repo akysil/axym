@@ -28,15 +28,15 @@ The examples assume a [local exception](contributing.md#conflicts-and-changes) t
 
 ### TypeScript
 
-Extend the strict compiler defaults in `tsconfig.json`. The preset also checks switch fallthrough, overrides, return paths and index signature access. Choose the runtime, module resolution, inputs, emit and library checking locally. Override individual checks in `compilerOptions`.
+In `tsconfig.json`, extend the shared defaults for strict type-checking with erasable syntax, ES2022 and preserved modules.
 
 ```json
 {
-    "compilerOptions": { "module": "NodeNext", "noEmit": true, "skipLibCheck": true, "target": "ES2022" },
-    "extends": "@akysil/standards/tsconfig.json",
-    "include": ["src", "*.ts"]
+    "extends": "@akysil/standards/tsconfig.json"
 }
 ```
+
+Override individual options in `compilerOptions`. Set `noEmit` to `false` when the compiler must produce output. Use `module: "NodeNext"` for Node.js module resolution.
 
 ### ESLint
 
