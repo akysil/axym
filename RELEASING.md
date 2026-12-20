@@ -1,12 +1,12 @@
-# Versioning and releases
-
-Use the [version policy](docs/consumption.md#version-policy) to choose the bump.
+# Releasing dogm
 
 ## Version PR
 
-Supply the [required changelog entry](docs/contributing.md#conflicts-and-changes) as a changeset. Run `npx changeset`, choose the bump, format with `npm run lint -- --fix` after building and review the generated Markdown. Internal changes need no bump.
+Run `npx changeset` for [consumer-facing changes](docs/consumption.md#version-policy). On pushes to main, **Version PR** collects pending entries into one PR. Review the version, lockfile and changelog together. Merging never publishes.
 
-From clean, current main with pending changesets, create a dedicated branch. Run:
+Install the release GitHub App with write access to contents and pull requests. Set the repository secret `RELEASE_APP_PRIVATE_KEY`, then set the variable `RELEASE_APP_CLIENT_ID` to enable automation.
+
+For manual preparation, run these commands on a branch from current main. For a rehearsal, use a disposable checkout and discard the changes.
 
 ```sh
 npm ci
@@ -14,24 +14,17 @@ npm run version:prepare
 npm run release:dry-run
 ```
 
-Changesets consumes pending entries and writes the version and changelog. Preparation synchronizes the npm lockfile. Review those changes together. Commit only the consumed entries, manifest, lockfile and changelog. Push the branch and open a version PR with `gh pr create` using a title such as `chore: prepare v1.2.3`. Regenerate if more entries land before merge.
+## First publication
 
-For a rehearsal, use a disposable checkout and discard the changes. CI does this on PRs and main, including when the version PR has already consumed the entries. Validation checks version consistency, release notes, packed contents, export paths and npm's offline publish dry run. It creates no tag or release.
+1. Verify the `npm` environment permits only main and requires owner approval. The owner must be able to approve their own dispatch.
+2. Record explicit owner authorization for public npm access and confirm repository visibility in #13. Only then set `private` to `false`, update the assertion in `scripts/checkPackage.ts` and remove unpublished notices in a reviewed change.
+3. For the first publication only, use a short-lived, minimally scoped `NPM_TOKEN` in the protected environment. Revoke it and delete the secret after publication.
+4. Before the next release, configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `akysil/standard`, workflow `release.yml`, environment `npm`. Allow direct publishing. Make the first trusted publish within two days of setup.
 
-## First release prerequisites
+## Publish
 
-Publication is disabled during bootstrap. Follow [the release constraints](docs/decisions/0001-package.md#release-constraints) and [release decision](docs/decisions/0005-release.md). Before enabling it:
+Check the version, MIT license, changelog, archive and green CI at the exact main commit. As owner, dispatch **Release** on main with `publish dogm@VERSION public FULL_MAIN_SHA`. Review the [validated archive](docs/decisions/0010-release-validation.md) before approving deployment. The workflow publishes it with provenance, then creates the matching GitHub release and tag.
 
-1. Verify the release rehearsal passes in CI.
-2. Record explicit owner approval for the first release under #13, including npm access and intended repository visibility. Only then replace the bootstrap private assertion in `scripts/checkPackage.ts` and set `private` to `false` in a reviewed change. Update the unpublished notices.
-3. Restrict the GitHub `npm` environment to main with owner approval. Confirm the repository plan supports both protections and record verification under #13. Keep publication disabled if either is unavailable. Only then configure `NPM_TOKEN` as an environment secret with the minimum publish scope and lifetime. Never store it as a repository or organization secret.
+Compare registry integrity with the archive. Install the exact version in a clean project and verify the exports and documentation.
 
-## Authorization
-
-After the version PR merges, verify the exact main commit, green checks, package identity, MIT license, version, changelog and archive. The owner must manually dispatch **Release** on main and enter `publish dogm@VERSION public FULL_MAIN_SHA` with the actual version and full commit ID. This authorizes public npm access only. Repository visibility is independent and unchanged. Reruns are disabled by the job condition.
-
-The [read-only validation job](docs/decisions/0010-release-validation.md) rehearses publication and saves the archive and notes. After validation and environment approval, a fresh runner downloads that artifact by ID, checks its digest, rejects an existing tag, publishes the validated archive and creates the matching GitHub release and `vVERSION` tag at the authorized commit. Verify the registry integrity against the archive and install the exact version in a clean project.
-
-## Recovery
-
-If npm succeeded but GitHub failed, verify registry integrity and the authorized SHA before completing only the missing GitHub step with owner authorization. Check any existing tag points to that SHA. Never move a tag or republish a version. If the artifact is wrong, prepare a corrected version.
+If only GitHub failed, verify npm integrity and the authorized commit before completing the missing GitHub step with owner approval. Never move a tag or republish a version.
