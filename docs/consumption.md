@@ -79,7 +79,7 @@ Use `mergeConfig` from `vitest/config` to override one threshold, such as `test.
 
 For global test APIs, add `vitest/globals` to `compilerOptions.types`, e.g. `["node", "vitest/globals"]` for Node.js. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
 
-Before each test, Vitest restores spies, resets mocks and undoes `vi.stubEnv` and `vi.stubGlobal`. Set up per-test stubs in `beforeEach`. Handle [other cleanup](testing.md#isolation) locally.
+Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isolation).
 
 To add `lib/`, use `mergeConfig(vitestConfig, { test: { coverage: { include: ['lib/**/*.ts'] } } })`. To exclude `src/` entirely, replace the list.
 
