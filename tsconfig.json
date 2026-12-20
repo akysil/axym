@@ -3,6 +3,6 @@
         "module": "NodeNext",
         "types": ["node"]
     },
-    "extends": "dogm/tsconfig.json",
+    "extends": "codal/tsconfig.json",
     "include": ["*.ts", "eslintConfig", "scripts"]
 }
