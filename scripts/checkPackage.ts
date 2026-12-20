@@ -13,7 +13,7 @@ const tooling = [...modules.map((file) => `eslintConfig/${file}`), 'setup', 'vit
 
 assert.equal(name, 'dogm');
 assert.equal(license, 'MIT');
-assert.equal(manifest.private, true);
+assert.equal(manifest.private, false);
 assert.deepEqual(
     files.map(({ path }) => path).sort(),
     ['CHANGELOG.md', 'LICENSE', 'README.md', 'compiler.json', 'package.json', ...tooling, ...docs.map((path) => `docs/${path}`)].sort(),

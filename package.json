@@ -52,7 +52,7 @@
             "optional": true
         }
     },
-    "private": true,
+    "private": false,
     "repository": "github:akysil/dogm",
     "scripts": {
         "build": "tsc -p tsconfig.build.json && npm pack",

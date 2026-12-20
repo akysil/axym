@@ -1,6 +1,6 @@
 # Consuming the standard
 
-The package is unpublished. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
+Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
 
 ## Pin one version
 
