@@ -63,7 +63,9 @@ export default eslintConfig({
 
 Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments and trailing commas. ESLint removes trailing commas from `.json` files with `--fix`.
 
-Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prettier` rule ignores local Prettier settings (`usePrettierrc: false`).
+Use explicit values for YAML mappings, such as `pull_request: {}` in GitHub Actions workflows.
+
+Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prettier` rule uses `usePrettierrc: false`. Files listed in `.prettierignore` still skip formatting.
 
 ### Vitest
 
