@@ -35,5 +35,5 @@ jobs:
               with:
                   github-token: ${{ steps.app.outputs.token }}
                   version-script: npm run version:prepare
-                  commit-message: 'chore: version dogm'
-                  pr-title: 'chore: version dogm'
+                  commit-message: 'chore: version codal'
+                  pr-title: 'chore: version codal'
