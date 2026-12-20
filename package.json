@@ -53,7 +53,7 @@
         }
     },
     "private": true,
-    "repository": "github:akysil/standard",
+    "repository": "github:akysil/dogm",
     "scripts": {
         "build": "tsc -p tsconfig.build.json && npm pack",
         "check": "npm run typecheck && npm run lint",
