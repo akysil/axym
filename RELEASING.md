@@ -1,4 +1,4 @@
-# Releasing adogm
+# Releasing cnvn
 
 ## Version PR
 
@@ -23,7 +23,7 @@ npm run release:dry-run
 
 ## Publish
 
-Check the version, MIT license, changelog, archive and green CI at the exact main commit. As owner, dispatch **Release** on main with `publish adogm@VERSION public FULL_MAIN_SHA`. Review the [validated archive](docs/decisions/0010-release-validation.md) before approving deployment. The workflow publishes it with provenance, then creates the matching GitHub release and tag.
+Check the version, MIT license, changelog, archive and green CI at the exact main commit. As owner, dispatch **Release** on main with `publish cnvn@VERSION public FULL_MAIN_SHA`. Review the [validated archive](docs/decisions/0010-release-validation.md) before approving deployment. The workflow publishes it with provenance, then creates the matching GitHub release and tag.
 
 Compare registry integrity with the archive. Install the exact version in a clean project and verify the exports and documentation.
 
