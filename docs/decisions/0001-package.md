@@ -2,7 +2,7 @@
 
 Accepted 2026-12-18. [ADR 0011](0011-version-pr.md) supersedes the repository visibility constraint. [PR #48](https://github.com/akysil/dogm/pull/48) ends package bootstrap.
 
-Separate documentation and configuration packages could drift. Ship Markdown and future tooling together as one MIT-licensed package, `codal`. Include decision records so the rationale travels with the rules. Use explicit subpaths so consumers can select tools independently while pinning one version. This couples upgrades and keeps guidance accessible without a generator or hosted site.
+Separate documentation and configuration packages could drift. Ship Markdown and future tooling together as one MIT-licensed package, `adogm`. Include decision records so the rationale travels with the rules. Use explicit subpaths so consumers can select tools independently while pinning one version. This couples upgrades and keeps guidance accessible without a generator or hosted site.
 
 Keep runtime choices, operational policy and project extensions with each consumer. Defer a CLI, custom configuration language and framework packages until a concrete need emerges.
 

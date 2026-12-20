@@ -5,7 +5,7 @@ Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release an
 ## Pin one version
 
 ```sh
-npm install --save-dev --save-exact codal@1.2.3
+npm install --save-dev --save-exact adogm@1.2.3
 ```
 
 Install ESLint and TypeScript within the ranges in [peerDependencies](../package.json). Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
@@ -32,7 +32,7 @@ In `tsconfig.json`, extend the shared defaults for strict type-checking with era
 
 ```json
 {
-    "extends": "codal/tsconfig.json"
+    "extends": "adogm/tsconfig.json"
 }
 ```
 
@@ -43,7 +43,7 @@ Override individual options in `compilerOptions`. Set `noEmit` to `false` when t
 Use the shared defaults in `eslint.config.mjs`.
 
 ```js
-import { eslintConfig } from 'codal/eslint';
+import { eslintConfig } from 'adogm/eslint';
 
 export default eslintConfig();
 ```
@@ -53,7 +53,7 @@ The package includes rules, parsers and formatting for TypeScript, CSS, HTML, JS
 ESLint skips root `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. Local `ignores` follow the defaults. Prefix a default pattern with `!` to restore it. ESLint applies `overrides` last.
 
 ```js
-import { eslintConfig } from 'codal/eslint';
+import { eslintConfig } from 'adogm/eslint';
 
 export default eslintConfig({
     ignores: ['generated.json', '!CHANGELOG.md'],
@@ -72,7 +72,7 @@ Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prett
 Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs use V8 and enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
 
 ```ts
-export { vitestConfig as default } from 'codal/vitest';
+export { vitestConfig as default } from 'adogm/vitest';
 ```
 
 Use `mergeConfig` from `vitest/config` to override one threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Arrays append, so pass only local setup files.
@@ -84,7 +84,7 @@ Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isol
 To add `lib/`, use `mergeConfig(vitestConfig, { test: { coverage: { include: ['lib/**/*.ts'] } } })`. To exclude `src/` entirely, replace the list.
 
 ```ts
-import { vitestConfig } from 'codal/vitest';
+import { vitestConfig } from 'adogm/vitest';
 
 const { test } = vitestConfig;
 const { coverage } = test;
@@ -100,7 +100,7 @@ export default {
 Keep `AGENTS.md` at the consumer root. In this example, the last line is a local rule.
 
 ```md
-Follow the [installed standard](node_modules/codal/docs/) for conventions, testing and contributing.
+Follow the [installed standard](node_modules/adogm/docs/) for conventions, testing and contributing.
 If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/dogm/tree/v1.2.3/docs).
 Keep sample inputs in the unit’s `examples/` folder.
 ```
