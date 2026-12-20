@@ -1,11 +1,11 @@
 # Consuming the standard
 
-The package is unpublished. Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
+Use the same release for the package and its Git tag.
 
 ## Pin one version
 
 ```sh
-npm install --save-dev --save-exact dogm@1.2.3
+npm install --save-dev --save-exact dogm@0.1.0
 ```
 
 Install ESLint and TypeScript within the ranges in [peerDependencies](../package.json). Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
@@ -101,7 +101,7 @@ Keep `AGENTS.md` at the consumer root. In this example, the last line is a local
 
 ```md
 Follow the [installed standard](node_modules/dogm/docs/) for conventions, testing and contributing.
-If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/dogm/tree/v1.2.3/docs).
+If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/dogm/tree/v0.1.0/docs).
 Keep sample inputs in the unit’s `examples/` folder.
 ```
 
