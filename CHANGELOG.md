@@ -1,1 +1,1 @@
-# @akysil/standard
+# astandard

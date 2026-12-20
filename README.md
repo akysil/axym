@@ -1,6 +1,6 @@
-# @akysil/standard
+# astandard
 
-Versioned engineering guidance for TypeScript projects. Unpublished. The package ships [TypeScript defaults](docs/consumption.md#typescript), [ESLint configuration](docs/consumption.md#eslint), [Vitest defaults](docs/consumption.md#vitest) and [Markdown, including versioned decision records](docs/). Find the documents under the `@akysil/standard/docs/*.md` subpaths.
+Versioned engineering guidance for TypeScript projects. Unpublished. The package ships [TypeScript defaults](docs/consumption.md#typescript), [ESLint configuration](docs/consumption.md#eslint), [Vitest defaults](docs/consumption.md#vitest) and [Markdown, including versioned decision records](docs/). Find the documents under the `astandard/docs/*.md` subpaths.
 
 - [Engineering conventions](docs/conventions.md)
 - [Testing](docs/testing.md)

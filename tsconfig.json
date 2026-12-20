@@ -3,6 +3,6 @@
         "module": "NodeNext",
         "types": ["node"]
     },
-    "extends": "@akysil/standard/tsconfig.json",
+    "extends": "astandard/tsconfig.json",
     "include": ["*.ts", "eslintConfig", "scripts"]
 }

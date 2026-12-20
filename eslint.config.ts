@@ -1,3 +1,3 @@
-import { eslintConfig } from '@akysil/standard/eslint';
+import { eslintConfig } from 'astandard/eslint';
 
 export default eslintConfig();
