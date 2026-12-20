@@ -37,7 +37,7 @@
         "docs"
     ],
     "license": "MIT",
-    "name": "@akysil/standards",
+    "name": "@akysil/standard",
     "peerDependencies": {
         "@vitest/coverage-v8": "^5.1.2",
         "eslint": "^10.16.0",

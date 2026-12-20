@@ -1,1 +1,1 @@
-# @akysil/standards
+# @akysil/standard

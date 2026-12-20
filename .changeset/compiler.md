@@ -1,5 +1,5 @@
 ---
-'@akysil/standards': minor
+'@akysil/standard': minor
 ---
 
-Add `@akysil/standards/tsconfig.json` with strict checks, erasable syntax, ES2022, `module: "Preserve"` and `noEmit: true`.
+Add `@akysil/standard/tsconfig.json` with strict checks, erasable syntax, ES2022, `module: "Preserve"` and `noEmit: true`.
