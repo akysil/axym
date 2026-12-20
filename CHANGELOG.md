@@ -1,16 +1,16 @@
-# codal
+# adogm
 
 ## 0.1.0
 
 ### Minor Changes
 
-- 22bfd47: Add `codal/tsconfig.json` with strict checks, erasable syntax, ES2022, `module: "Preserve"` and `noEmit: true`.
+- 22bfd47: Add `adogm/tsconfig.json` with strict checks, erasable syntax, ES2022, `module: "Preserve"` and `noEmit: true`.
 - d936703: Introduce versioned TypeScript engineering, testing and contribution rules with a guide to exact version pins and local extensions.
-- a758b54: Call `eslintConfig()` from `codal/eslint`. Install the ESLint and TypeScript peers. Use `eslint --fix` for formatting.
+- a758b54: Call `eslintConfig()` from `adogm/eslint`. Install the ESLint and TypeScript peers. Use `eslint --fix` for formatting.
 
   ESLint skips root `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. Add patterns or restore a default pattern with `!` in `ignores`. Pass local flat configs in `overrides`. JSONC, tsconfig, jsconfig and VS Code settings allow comments and trailing commas.
 
-- f6732ce: Use `vitestConfig` from `codal/vitest` with matching versions of `vitest` and `@vitest/coverage-v8`. It enables globals, isolates files and fails on unexpected console errors. Before each test, Vitest restores spies, resets mocks and removes environment and global stubs. Shared setup runs before local setup.
+- f6732ce: Use `vitestConfig` from `adogm/vitest` with matching versions of `vitest` and `@vitest/coverage-v8`. It enables globals, isolates files and fails on unexpected console errors. Before each test, Vitest restores spies, resets mocks and removes environment and global stubs. Shared setup runs before local setup.
 
   All four V8 coverage thresholds default to 100%, including untested TypeScript under `src/`. Use `mergeConfig` to add patterns or replace `test.coverage.include` to omit `src/`.
 
