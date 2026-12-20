@@ -15,7 +15,7 @@ concurrency: npm-release
 jobs:
     validate:
         if: >-
-            github.repository == 'akysil/standard' &&
+            github.repository == 'akysil/dogm' &&
             github.ref == 'refs/heads/main' &&
             github.actor == github.repository_owner &&
             github.triggering_actor == github.repository_owner &&
