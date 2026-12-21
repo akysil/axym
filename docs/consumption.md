@@ -12,13 +12,15 @@ For a range, use `"axym": "^1.2.3"` in `devDependencies` and run `npm install`. 
 
 ### Verify the fallback tag
 
-For a root npm dependency, read `packages["node_modules/axym"].version` from the lockfile. The range tells npm which versions it may select. The locked version determines which [documentation tag](#agent-instructions) to use, even before installation.
+The range tells npm which versions it may select. The locked version determines which [documentation tag](#agent-instructions) to use, even before installation.
+
+The command and agent example assume `package-lock.json` uses `lockfileVersion` 2 or later and Axym is installed at the repository root. For a workspace with its own nested installation, use its path relative to the lockfile in both places, e.g. `packages["apps/web/node_modules/axym"].version`.
 
 ```sh
 node -p '"v" + require("./package-lock.json").packages["node_modules/axym"].version'
 ```
 
-Open the [fallback documentation](#agent-instructions) at the printed tag. If `AGENTS.md` links directly to a release, check that its tag matches the output. Run `npm ci` and confirm that `npm ls axym --depth=0` reports the same version without the `v` prefix. Commit the dependency, lockfile, local configuration and agent instructions together.
+Open the [fallback documentation](#agent-instructions) at the printed tag. If `AGENTS.md` links directly to a release, check that its tag matches the output. Run `npm ci` and confirm that `npm ls axym --depth=0` reports the same version without the `v` prefix. For a workspace, pass `--workspace apps/web` to `npm ls` and check the link in that workspace’s instructions. Commit the dependency, lockfile, local configuration and agent instructions together.
 
 ### Upgrade and roll back
 
@@ -113,7 +115,7 @@ export default {
 
 ## Agent instructions
 
-Keep `AGENTS.md` at the consumer root. In this example, the last line is a local rule.
+Keep `AGENTS.md` at the consumer root. For a nested installation, adapt the installed documentation link and [lockfile path](#verify-the-fallback-tag) to the workspace. In this example, the last line is a local rule.
 
 ```md
 Follow the [installed standard](node_modules/axym/docs/) for conventions, testing and contributing.
