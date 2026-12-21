@@ -1,5 +1,12 @@
 # axym
 
+## 0.2.1
+
+### Patch Changes
+
+- ffde79c: Correct the repository URL and the fallback link for versioned documentation. Use `akysil/axym` in existing agent instructions and keep the tag matching your installed version.
+- 1bb0f22: Document automatic npm publication after the version PR merges. Consumer configuration is unchanged.
+
 ## 0.2.0
 
 ### Minor Changes
