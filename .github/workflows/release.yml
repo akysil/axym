@@ -1,6 +1,9 @@
 name: Release
 
 on:
+    pull_request:
+        branches: [main]
+        types: [closed]
     workflow_dispatch:
         inputs:
             authorization:
@@ -10,45 +13,56 @@ on:
 
 permissions: {}
 
-concurrency: npm-release
+env:
+    RELEASE_SHA: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
 
 jobs:
     validate:
         if: >-
             github.repository == 'akysil/axym' &&
             github.ref == 'refs/heads/main' &&
-            github.actor == github.repository_owner &&
-            github.triggering_actor == github.repository_owner &&
-            github.run_attempt == '1'
+            github.run_attempt == '1' &&
+            (
+                (github.event_name == 'pull_request' &&
+                 github.event.pull_request.merged &&
+                 github.event.pull_request.head.repo.full_name == github.repository &&
+                 github.event.pull_request.head.ref == 'changeset-release/main') ||
+                (github.event_name == 'workflow_dispatch' &&
+                 github.actor == github.repository_owner &&
+                 github.triggering_actor == github.repository_owner)
+            )
         runs-on: ubuntu-latest
         timeout-minutes: 15
         permissions:
             contents: read
         outputs:
             artifact: ${{ steps.upload.outputs.artifact-id }}
-            version: ${{ steps.authorize.outputs.version }}
+            version: ${{ steps.package.outputs.version }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
                   persist-credentials: false
+                  ref: ${{ env.RELEASE_SHA }}
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version-file: .nvmrc
                   package-manager-cache: false
-            - name: Verify owner authorization and release eligibility
-              id: authorize
+            - name: Check release eligibility
+              id: package
               env:
                   AUTHORIZATION: ${{ inputs.authorization }}
               run: |
                   version=$(node -p 'require("./package.json").version')
-                  test "$AUTHORIZATION" = "publish axym@$version public $GITHUB_SHA"
+                  if [[ $GITHUB_EVENT_NAME == workflow_dispatch ]]; then
+                      test "$AUTHORIZATION" = "publish axym@$version public $RELEASE_SHA"
+                  fi
                   node -e 'require("node:assert/strict").equal(require("./package.json").private, false)'
                   echo "version=$version" >> "$GITHUB_OUTPUT"
             - run: npm ci --ignore-scripts
             - run: bash scripts/validateRelease.sh
             - name: Stage the archive and release notes
               env:
-                  VERSION: ${{ steps.authorize.outputs.version }}
+                  VERSION: ${{ steps.package.outputs.version }}
               run: |
                   mkdir "$RUNNER_TEMP/release"
                   cp "axym-$VERSION.tgz" "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/release/"
@@ -60,6 +74,8 @@ jobs:
                   if-no-files-found: error
 
     publish:
+        name: Publish axym@${{ needs.validate.outputs.version }} to public npm
+        concurrency: npm-release
         needs: validate
         if: github.run_attempt == '1' && needs.validate.outputs.artifact != ''
         runs-on: ubuntu-latest
@@ -74,6 +90,7 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
                   persist-credentials: false
+                  ref: ${{ env.RELEASE_SHA }}
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version-file: .nvmrc
@@ -94,12 +111,10 @@ jobs:
                   test -s "$RUNNER_TEMP/release/axym-$VERSION.tgz"
                   test -s "$RUNNER_TEMP/release/notes.md"
             - name: Publish the validated tarball
-              env:
-                  NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
               run: |
                   npm publish "$RUNNER_TEMP/release/axym-$VERSION.tgz" --ignore-scripts --access public --provenance
             - name: Create the matching tag and release
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
-                  gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release/notes.md"
+                  gh release create "v$VERSION" --target "$RELEASE_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release/notes.md"
