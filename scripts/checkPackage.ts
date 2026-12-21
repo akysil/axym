@@ -6,8 +6,10 @@ import manifest from '../package.json' with { type: 'json' };
 
 const { license, name } = manifest;
 const [, , archive] = process.argv;
+assert.ok(archive, 'Usage: node scripts/checkPackage.ts <archive.tgz>');
 const files = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trimEnd().split('\n');
-const docs = ['consumption.md', 'contributing.md', 'conventions.md', 'testing.md', ...globSync('decisions/*.md', { cwd: 'docs' })];
+const decisions = globSync('decisions/*.md', { cwd: 'docs' }).sort();
+const docs = ['consumption.md', 'contributing.md', 'conventions.md', 'testing.md', ...decisions];
 
 const modules = ['cssConfig', 'eslintConfig', 'formatting', 'htmlConfig', 'index', 'jsonConfig', 'markdownConfig', 'typescriptConfig', 'ymlConfig'];
 const tooling = [...modules.map((file) => `eslintConfig/${file}`), 'setup', 'vitestConfig'].flatMap((file) => [`dist/${file}.js`, `dist/${file}.d.ts`]);
@@ -15,6 +17,10 @@ const tooling = [...modules.map((file) => `eslintConfig/${file}`), 'setup', 'vit
 assert.equal(name, 'axym');
 assert.equal(license, 'MIT');
 assert.equal(manifest.private, false);
+for (const [index, path] of decisions.entries()) {
+    const number = String(index + 1).padStart(4, '0');
+    assert.ok(path.startsWith(`decisions/${number}-`), `Expected ADR ${number}, found ${path}`);
+}
 assert.deepEqual(
     files.sort(),
     ['CHANGELOG.md', 'LICENSE', 'README.md', 'compiler.json', 'package.json', ...tooling, ...docs.map((path) => `docs/${path}`)].map((path) => `package/${path}`).sort(),
