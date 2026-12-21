@@ -1,14 +1,30 @@
 # Consuming the standard
 
-Replace the hypothetical `1.2.3` and `v1.2.3` together with an actual release and its tag.
-
 ## Pin one version
+
+Choose an exact dev dependency or a compatible range in `package.json`. Both use a committed `package-lock.json` to keep [tooling and guidance together](decisions/0004-consumption.md). Versions below are illustrative.
 
 ```sh
 npm install --save-dev --save-exact axym@1.2.3
 ```
 
-Install ESLint and TypeScript within the ranges in [peerDependencies](../package.json). Commit the exact dependency, lockfile, local configuration and agent references together. Each project upgrades independently. Review the changelog, apply migrations and run local checks before merging an upgrade. Revert that change together to roll back.
+For a range, use `"axym": "^1.2.3"` in `devDependencies` and run `npm install`. Install ESLint and TypeScript within the ranges in [peerDependencies](../package.json).
+
+### Verify the fallback tag
+
+For a root npm dependency, read `packages["node_modules/axym"].version` from the lockfile. The range tells npm which versions it may select. The locked version determines which [documentation tag](#agent-instructions) to use, even before installation.
+
+```sh
+node -p '"v" + require("./package-lock.json").packages["node_modules/axym"].version'
+```
+
+Open the [fallback documentation](#agent-instructions) at the printed tag. If `AGENTS.md` links directly to a release, check that its tag matches the output. Run `npm ci` and confirm that `npm ls axym --depth=0` reports the same version without the `v` prefix. Commit the dependency, lockfile, local configuration and agent instructions together.
+
+### Upgrade and roll back
+
+Each project upgrades independently. For example, if `npm update axym` moves the locked version from `1.2.3` to `1.2.4` within `^1.2.3`, leave `package.json` unchanged. The fallback tag becomes `v1.2.4`. If you keep a direct link such as `https://github.com/akysil/axym/tree/v1.2.3/docs` in `AGENTS.md`, replace `v1.2.3` with `v1.2.4` in the same change as the lockfile.
+
+Review the changelog, apply migrations, [verify the fallback tag](#verify-the-fallback-tag) and run local checks before merging. To roll back, revert the entire change, including the lockfile and any link update, then repeat verification and local checks.
 
 ## Version policy
 
@@ -101,10 +117,12 @@ Keep `AGENTS.md` at the consumer root. In this example, the last line is a local
 
 ```md
 Follow the [installed standard](node_modules/axym/docs/) for conventions, testing and contributing.
-If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/axym/tree/v1.2.3/docs).
+If unavailable, read `packages["node_modules/axym"].version` from `package-lock.json` as VERSION.
+Use `https://github.com/akysil/axym/tree/v<VERSION>/docs` with that value.
+If the version or its docs are unavailable, report the problem. Never substitute a moving branch.
 Keep sample inputs in the unit’s `examples/` folder.
 ```
 
-Local commands, permissions, operational policy and extensions remain authoritative in their scope. The pinned written standard governs shared rules and takes precedence over existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
+Local commands, permissions, operational policy and extensions remain authoritative in their scope. The written standard for the locked version governs shared rules and takes precedence over existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
 
-If neither source is accessible, report the missing version and access problem. Never substitute a moving branch. Defer managed Markdown copies until direct access proves unreliable.
+Defer managed Markdown copies until direct access proves unreliable.
