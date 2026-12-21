@@ -20,7 +20,7 @@ Restrict the GitHub `npm` environment to the `main` branch with no required revi
 
 ## Publish
 
-Merging this repository’s `changeset-release/main` PR into `main` starts [Release](.github/workflows/release.yml) at the merge commit. It publishes the [validated archive](docs/decisions/0010-release-validation.md) with provenance, then creates the matching GitHub release and tag.
+On a push to `main` that changes `package.json`, [Release](.github/workflows/release.yml) verifies that the pushed commit merged this repository’s `changeset-release/main` PR. This keeps deployment on the branch allowed by the `npm` environment. It publishes the [validated archive](docs/decisions/0010-release-validation.md) with provenance, then creates the matching GitHub release and tag.
 
 Compare registry integrity with the archive. Install the exact version in a clean project and verify the exports and documentation.
 
