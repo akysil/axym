@@ -1,9 +1,9 @@
 name: Release
 
 on:
-    pull_request:
+    push:
         branches: [main]
-        types: [closed]
+        paths: [package.json]
     workflow_dispatch:
         inputs:
             authorization:
@@ -13,24 +13,36 @@ on:
 
 permissions: {}
 
-env:
-    RELEASE_SHA: ${{ github.event.pull_request.merge_commit_sha || github.sha }}
-
 jobs:
-    validate:
+    plan:
         if: >-
             github.repository == 'akysil/axym' &&
             github.ref == 'refs/heads/main' &&
             github.run_attempt == '1' &&
-            (
-                (github.event_name == 'pull_request' &&
-                 github.event.pull_request.merged &&
-                 github.event.pull_request.head.repo.full_name == github.repository &&
-                 github.event.pull_request.head.ref == 'changeset-release/main') ||
-                (github.event_name == 'workflow_dispatch' &&
-                 github.actor == github.repository_owner &&
-                 github.triggering_actor == github.repository_owner)
-            )
+            (github.event_name == 'push' ||
+             (github.actor == github.repository_owner && github.triggering_actor == github.repository_owner))
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+        permissions:
+            pull-requests: read
+        outputs:
+            version-pr: ${{ steps.check.outputs.merged }}
+        steps:
+            - name: Identify the version PR
+              id: check
+              if: github.event_name == 'push'
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  merged=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" | jq '
+                      any(.[]; .merged_at != null and .merge_commit_sha == env.GITHUB_SHA and
+                          .base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY and
+                          .head.ref == "changeset-release/main")')
+                  echo "merged=$merged" >> "$GITHUB_OUTPUT"
+
+    validate:
+        needs: plan
+        if: github.event_name == 'workflow_dispatch' || needs.plan.outputs.version-pr == 'true'
         runs-on: ubuntu-latest
         timeout-minutes: 15
         permissions:
@@ -42,7 +54,6 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
                   persist-credentials: false
-                  ref: ${{ env.RELEASE_SHA }}
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version-file: .nvmrc
@@ -54,7 +65,7 @@ jobs:
               run: |
                   version=$(node -p 'require("./package.json").version')
                   if [[ $GITHUB_EVENT_NAME == workflow_dispatch ]]; then
-                      test "$AUTHORIZATION" = "publish axym@$version public $RELEASE_SHA"
+                      test "$AUTHORIZATION" = "publish axym@$version public $GITHUB_SHA"
                   fi
                   node -e 'require("node:assert/strict").equal(require("./package.json").private, false)'
                   echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -90,7 +101,6 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
               with:
                   persist-credentials: false
-                  ref: ${{ env.RELEASE_SHA }}
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version-file: .nvmrc
@@ -117,4 +127,4 @@ jobs:
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
-                  gh release create "v$VERSION" --target "$RELEASE_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release/notes.md"
+                  gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/release/notes.md"
