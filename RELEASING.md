@@ -19,7 +19,7 @@ npm run release:dry-run
 1. Verify the `npm` environment permits only main and requires owner approval. The owner must be able to approve their own dispatch.
 2. Confirm repository visibility and record owner authorization to publish the exact version publicly on npm in #13.
 3. For the first publication only, use a short-lived [granular token for CI](https://docs.npmjs.com/using-private-packages-in-a-ci-cd-workflow/#continuous-deployment) as `NPM_TOKEN` in the protected environment. Revoke it and delete the secret after publication.
-4. Before the next release, configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/#for-github-actions) for `akysil/dogm`, workflow `release.yml`, environment `npm`. Allow direct publishing. Publish [within two days of setup](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry).
+4. Before the next release, configure [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/#for-github-actions) for `akysil/axym`, workflow `release.yml`, environment `npm`. Allow direct publishing. Publish [within two days of setup](https://docs.npmjs.com/trusted-publishers/#trusted-publisher-configuration-expiry).
 
 ## Publish
 

@@ -101,7 +101,7 @@ Keep `AGENTS.md` at the consumer root. In this example, the last line is a local
 
 ```md
 Follow the [installed standard](node_modules/axym/docs/) for conventions, testing and contributing.
-If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/dogm/tree/v1.2.3/docs).
+If unavailable, use the [tag matching the exact package pin](https://github.com/akysil/axym/tree/v1.2.3/docs).
 Keep sample inputs in the unit’s `examples/` folder.
 ```
 
