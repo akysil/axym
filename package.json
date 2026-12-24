@@ -28,7 +28,7 @@
         "./docs/*.md": "./docs/*.md",
         "./eslint": "./dist/eslintConfig/index.js",
         "./tsconfig.json": "./compiler.json",
-        "./vitest": "./dist/vitestConfig.js"
+        "./vitest": "./dist/vitestConfig/index.js"
     },
     "files": [
         "CHANGELOG.md",
