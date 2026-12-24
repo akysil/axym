@@ -129,3 +129,12 @@ Keep sample inputs in the unit’s `examples/` folder.
 Local commands, permissions, operational policy and extensions remain authoritative in their scope. The written standard for the locked version governs shared rules and takes precedence over existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
 
 Defer managed Markdown copies until direct access proves unreliable.
+
+## Adopt in an existing project
+
+Adopt in two PRs, so reviewers can tell configuration from code changes.
+
+1. **Setup** — [Pin a version](#pin-one-version), [compose local settings](#compose-local-settings) and add [agent instructions](#agent-instructions). Replace the configuration and written conventions the standard covers, keeping only project-specific ones. Commit the result of `eslint . --fix` separately. Where checks still fail, add temporary [exceptions](contributing.md#conflicts-and-changes), such as a rule override for the affected files or a lower coverage threshold. Each lasts until the migration removes it.
+2. **Migration** — Bring the code in line with the [conventions](conventions.md) and [testing rules](testing.md) without changing behavior. Checks don't cover every rule, so review the code against both documents. Remove the temporary exceptions as you go. If the change is too large to review, propose a split first.
+
+In each PR, report the check results and every remaining exception.
