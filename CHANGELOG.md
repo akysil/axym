@@ -1,5 +1,11 @@
 # axym
 
+## 1.0.1
+
+### Patch Changes
+
+- 2a01ac0: Add steps for adopting axym in an existing project to the consumption guide. Projects already using axym need no changes.
+
 ## 1.0.0
 
 ### Major Changes
