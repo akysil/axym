@@ -63,5 +63,5 @@
         "version:prepare": "changeset version --allow-no-changes && npm install --package-lock-only --ignore-scripts --no-audit --no-fund"
     },
     "type": "module",
-    "version": "0.2.2"
+    "version": "1.0.0"
 }
