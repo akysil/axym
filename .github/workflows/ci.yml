@@ -28,3 +28,8 @@ jobs:
               run: |
                   npm run version:prepare
                   npm run release:dry-run
+            - name: Repeat the checks on the newest supported TypeScript
+              run: |
+                  npm install --no-save typescript@6.0
+                  npm run build
+                  npm run check
