@@ -56,6 +56,11 @@ In `tsconfig.json`, extend the shared defaults for strict type-checking with era
 
 Override individual options in `compilerOptions`. Set `noEmit` to `false` when the compiler must produce output. Use `module: "NodeNext"` for Node.js module resolution.
 
+The peer range covers TypeScript 5.9 and 6.0. When moving to 6.0, set the options whose [defaults changed](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/) if your project relied on them:
+
+- `types` is now empty. List the packages that supply globals, e.g. `["node"]` for Node.js.
+- `rootDir` is now the folder containing `tsconfig.json`. Set it to `"src"` to keep emitting `dist/index.js` rather than `dist/src/index.js`.
+
 ### ESLint
 
 Use the shared defaults in `eslint.config.mjs`.
