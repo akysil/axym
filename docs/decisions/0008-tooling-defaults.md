@@ -1,6 +1,6 @@
 # Apply shared checks by default
 
-Accepted 2026-12-19. [ADR 0009](0009-project-layout.md) supersedes the path policy and ESLint composition.
+Accepted 2026-12-19. [ADR 0009](0009-project-layout.md) supersedes the path policy and ESLint composition. [ADR 0013](0013-vitest-factory.md) supersedes the Vitest composition.
 
 Listing language presets in each project makes it easy to miss checks when a new file type appears. Export one ESLint configuration and let file patterns select the applicable rules. Combine the [six supported languages](../consumption.md#eslint) without extending the TypeScript rules to JavaScript projects. Keep project ignores and overrides local. A new language or rule that breaks an existing compliant project requires a [major version](../consumption.md#version-policy).
 
