@@ -4,5 +4,5 @@
         "types": ["node"]
     },
     "extends": "axym/tsconfig.json",
-    "include": ["*.ts", "eslintConfig", "scripts"]
+    "include": ["*.ts", "eslintConfig", "scripts", "vitestConfig"]
 }
