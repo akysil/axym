@@ -12,7 +12,10 @@ const decisions = globSync('decisions/*.md', { cwd: 'docs' }).sort();
 const docs = ['consumption.md', 'contributing.md', 'conventions.md', 'testing.md', ...decisions];
 
 const modules = ['cssConfig', 'eslintConfig', 'formatting', 'htmlConfig', 'index', 'jsonConfig', 'markdownConfig', 'typescriptConfig', 'ymlConfig'];
-const tooling = [...modules.map((file) => `eslintConfig/${file}`), 'setup', 'vitestConfig'].flatMap((file) => [`dist/${file}.js`, `dist/${file}.d.ts`]);
+const tooling = [...modules.map((file) => `eslintConfig/${file}`), 'vitestConfig/index', 'vitestConfig/setup', 'vitestConfig/vitestConfig'].flatMap((file) => [
+    `dist/${file}.js`,
+    `dist/${file}.d.ts`,
+]);
 
 assert.equal(name, 'axym');
 assert.equal(license, 'MIT');
@@ -27,5 +30,5 @@ assert.deepEqual(
 );
 assert.equal(import.meta.resolve(`${name}/tsconfig.json`), new URL('../compiler.json', import.meta.url).href);
 assert.equal(import.meta.resolve(`${name}/eslint`), new URL('../dist/eslintConfig/index.js', import.meta.url).href);
-assert.equal(import.meta.resolve(`${name}/vitest`), new URL('../dist/vitestConfig.js', import.meta.url).href);
+assert.equal(import.meta.resolve(`${name}/vitest`), new URL('../dist/vitestConfig/index.js', import.meta.url).href);
 assert.equal(import.meta.resolve(`${name}/docs/conventions.md`), new URL('../docs/conventions.md', import.meta.url).href);
