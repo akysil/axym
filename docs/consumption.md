@@ -42,7 +42,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
 
-The examples assume a [local exception](contributing.md#conflicts-and-changes) to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels) for `eslint.config.mjs` and `vitest.config.ts`. Their loaders read a default export. Record the exact paths in the consuming project and remove the exception when the loaders accept named exports. Ordinary units still use named exports.
+ESLint and Vitest find their config files by name and load a default export. In each file, a comment records this exception to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels). It needs no separate record.
 
 ### TypeScript
 
@@ -63,6 +63,7 @@ Use the shared defaults in `eslint.config.mjs`.
 ```js
 import { eslintConfig } from 'axym/eslint';
 
+// ESLint finds this file by name and loads its default export.
 export default eslintConfig();
 ```
 
@@ -73,6 +74,7 @@ ESLint skips root `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. 
 ```js
 import { eslintConfig } from 'axym/eslint';
 
+// ESLint finds this file by name and loads its default export.
 export default eslintConfig({
     ignores: ['generated.json', '!CHANGELOG.md'],
     overrides: [{ files: ['scripts/**/*.ts'], rules: { 'no-console': 'off' } }],
@@ -90,28 +92,27 @@ Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prett
 Install matching versions of `vitest` and `@vitest/coverage-v8` when testing. Both are optional for projects using only the other tools. Use `vitestConfig` in `vitest.config.ts`. Full runs use V8 and enforce the [coverage defaults](testing.md#coverage). For focused or watch runs, use `--coverage.enabled=false` to avoid applying project thresholds to partial results.
 
 ```ts
-export { vitestConfig as default } from 'axym/vitest';
+import { vitestConfig } from 'axym/vitest';
+
+// Vitest finds this file by name and loads its default export.
+export default vitestConfig();
 ```
 
-Use `mergeConfig` from `vitest/config` to override one threshold, such as `test.coverage.thresholds.branches`. Other thresholds remain at 100%. Arrays append, so pass only local setup files.
-
-For global test APIs, add `vitest/globals` to `compilerOptions.types`, e.g. `["node", "vitest/globals"]` for Node.js. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
-
-Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isolation).
-
-To add `lib/`, use `mergeConfig(vitestConfig, { test: { coverage: { include: ['lib/**/*.ts'] } } })`. To exclude `src/` entirely, replace the list.
+Pass local settings in `overrides`. They merge into the defaults with Vitest’s `mergeConfig`, so overriding one threshold keeps the others at 100%. Arrays append, so pass only local setup files. To change the coverage scope, pass `sources`, which replaces the default `src/` pattern.
 
 ```ts
 import { vitestConfig } from 'axym/vitest';
 
-const { test } = vitestConfig;
-const { coverage } = test;
-
-export default {
-    ...vitestConfig,
-    test: { ...test, coverage: { ...coverage, include: ['lib/**/*.ts'] } },
-};
+// Vitest finds this file by name and loads its default export.
+export default vitestConfig({
+    overrides: { test: { coverage: { thresholds: { branches: 90 } }, setupFiles: ['./setup.ts'] } },
+    sources: ['lib/**/*.ts'],
+});
 ```
+
+For global test APIs, add `vitest/globals` to `compilerOptions.types`, e.g. `["node", "vitest/globals"]` for Node.js. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
+
+Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isolation).
 
 ## Agent instructions
 
