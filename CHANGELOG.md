@@ -4,19 +4,19 @@
 
 ### Minor Changes
 
-- ac93bfa: Support TypeScript 6.0 alongside 5.9. Projects on 5.9 need no changes. When moving to 6.0, check the [changed `types` and `rootDir` defaults](https://github.com/akysil/axym/blob/main/docs/consumption.md#typescript).
+- 5daff84: Support TypeScript 6.0 alongside 5.9. Projects on 5.9 need no changes. When moving to 6.0, check the [changed `types` and `rootDir` defaults](https://github.com/akysil/axym/blob/main/docs/consumption.md#typescript).
 
 ## 1.0.1
 
 ### Patch Changes
 
-- 2a01ac0: Add steps for adopting axym in an existing project to the consumption guide. Projects already using axym need no changes.
+- 20740ca: Add steps for adopting axym in an existing project to the consumption guide. Projects already using axym need no changes.
 
 ## 1.0.0
 
 ### Major Changes
 
-- dfa80cd: Call `vitestConfig()` from `axym/vitest`. It was an object and is now a function that accepts `overrides` and `sources`.
+- 1e1fa63: Call `vitestConfig()` from `axym/vitest`. It was an object and is now a function that accepts `overrides` and `sources`.
 
   ```ts
   // Before
@@ -33,20 +33,20 @@
 
 ### Patch Changes
 
-- dfa80cd: Record the ESLint and Vitest config file exceptions in a comment above each default export. After adding the comments, delete any separate exception records.
+- 1e1fa63: Record the ESLint and Vitest config file exceptions in a comment above each default export. After adding the comments, delete any separate exception records.
 
 ## 0.2.2
 
 ### Patch Changes
 
-- bd8ccaf: When using a compatible npm range, derive the fallback documentation tag from `package-lock.json` in `AGENTS.md`. If you link directly to a release, update or revert the link and lockfile together. Existing exact pins need no changes.
+- bf31076: When using a compatible npm range, derive the fallback documentation tag from `package-lock.json` in `AGENTS.md`. If you link directly to a release, update or revert the link and lockfile together. Existing exact pins need no changes.
 
 ## 0.2.1
 
 ### Patch Changes
 
-- ffde79c: Correct the repository URL and the fallback link for versioned documentation. Use `akysil/axym` in existing agent instructions and keep the tag matching your installed version.
-- 1bb0f22: Document automatic npm publication after the version PR merges. Consumer configuration is unchanged.
+- efed71e: Correct the repository URL and the fallback link for versioned documentation. Use `akysil/axym` in existing agent instructions and keep the tag matching your installed version.
+- d914ace: Document automatic npm publication after the version PR merges. Consumer configuration is unchanged.
 
 ## 0.2.0
 
@@ -58,18 +58,18 @@
 
 ### Minor Changes
 
-- 22bfd47: Add `adogm/tsconfig.json` with strict checks, erasable syntax, ES2022, `module: "Preserve"` and `noEmit: true`.
-- d936703: Introduce versioned TypeScript engineering, testing and contribution rules with a guide to exact version pins and local extensions.
-- a758b54: Call `eslintConfig()` from `adogm/eslint`. Install the ESLint and TypeScript peers. Use `eslint --fix` for formatting.
+- 485b865: Add `adogm/tsconfig.json` with strict checks, erasable syntax, ES2022, `module: "Preserve"` and `noEmit: true`.
+- e203760: Introduce versioned TypeScript engineering, testing and contribution rules with a guide to exact version pins and local extensions.
+- 77848cd: Call `eslintConfig()` from `adogm/eslint`. Install the ESLint and TypeScript peers. Use `eslint --fix` for formatting.
 
   ESLint skips root `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. Add patterns or restore a default pattern with `!` in `ignores`. Pass local flat configs in `overrides`. JSONC, tsconfig, jsconfig and VS Code settings allow comments and trailing commas.
 
-- f6732ce: Use `vitestConfig` from `adogm/vitest` with matching versions of `vitest` and `@vitest/coverage-v8`. It enables globals, isolates files and fails on unexpected console errors. Before each test, Vitest restores spies, resets mocks and removes environment and global stubs. Shared setup runs before local setup.
+- 0ff7948: Use `vitestConfig` from `adogm/vitest` with matching versions of `vitest` and `@vitest/coverage-v8`. It enables globals, isolates files and fails on unexpected console errors. Before each test, Vitest restores spies, resets mocks and removes environment and global stubs. Shared setup runs before local setup.
 
   All four V8 coverage thresholds default to 100%, including untested TypeScript under `src/`. Use `mergeConfig` to add patterns or replace `test.coverage.include` to omit `src/`.
 
 ### Patch Changes
 
-- 925817b: Clarify that the ESLint configuration handles formatting. Configure Prettier through ESLint without a separate file or package export.
-- 1c8a1f1: Use the rules and examples included in the pinned package without needing access to other projects.
-- dc53772: Clarify local tool entry point exceptions and show the Vitest preset as a named export.
+- bba5ee9: Clarify that the ESLint configuration handles formatting. Configure Prettier through ESLint without a separate file or package export.
+- 7e134f2: Use the rules and examples included in the pinned package without needing access to other projects.
+- 58b8026: Clarify local tool entry point exceptions and show the Vitest preset as a named export.
