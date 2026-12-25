@@ -42,8 +42,6 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
 
-ESLint and Vitest find their config files by name and load a default export. In each file, a comment records this exception to [file naming](conventions.md#files-and-names) and [named exports](conventions.md#imports-and-barrels). It needs no separate record.
-
 ### TypeScript
 
 In `tsconfig.json`, extend the shared defaults for strict type-checking with erasable syntax, ES2022 and preserved modules.

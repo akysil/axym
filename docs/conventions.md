@@ -32,7 +32,7 @@ At three or more files, put the unit in a folder named after the entry, e.g. `re
 
 ## Files and names
 
-A non-barrel file may export at most one symbol, named after the file. Match the stem exactly, including case. Types used only inside it stay in it.
+A non-barrel file may export at most one symbol, named after the file. Match the stem exactly, including case. Types used only inside it stay in it. Where a tool dictates a file's name or exports, follow the tool, e.g. a default export in `vitest.config.ts`.
 
 Create only the config, labels, constants and data files the unit needs. Place them beside the entry. Each exports one object named after the file stem, with CONSTANT_CASE keys. Choose by meaning, even when every value is a string.
 
