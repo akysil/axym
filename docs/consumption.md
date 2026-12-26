@@ -72,7 +72,7 @@ export default eslintConfig();
 
 The package includes rules, parsers and formatting for TypeScript, CSS, HTML, JSON, Markdown and YAML. Include linted TypeScript files in your `tsconfig.json`. Add JavaScript rules locally.
 
-ESLint skips root `.changeset/`, `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. Add patterns to `ignores` to skip more, or prefix a default with `!` to restore it. Rules in `overrides` replace the defaults.
+ESLint skips root `.changeset/`, `coverage/`, `dist/`, `CHANGELOG.md` and `package-lock.json`. Prefix one with `!` to lint it.
 
 ```js
 import { eslintConfig } from 'axym/eslint';
