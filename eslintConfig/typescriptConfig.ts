@@ -3,6 +3,7 @@ import vitest from '@vitest/eslint-plugin';
 import { defineConfig } from 'eslint/config';
 import perfectionist from 'eslint-plugin-perfectionist';
 import compatible from 'eslint-plugin-prettier/recommended';
+import { projectStructurePlugin } from 'eslint-plugin-project-structure';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tsdoc from 'eslint-plugin-tsdoc';
 import tseslint from 'typescript-eslint';
@@ -100,6 +101,30 @@ export const typescriptConfig = defineConfig([
             ],
             'spaced-comment': ['error', 'always', { block: { balanced: true } }],
             'tsdoc/syntax': 'error',
+        },
+    },
+    {
+        files,
+        ignores: ['**/*.*.*'], // Tools dictate names such as vitest.config.ts
+        plugins: { 'project-structure': projectStructurePlugin },
+        rules: {
+            'project-structure/file-composition': [
+                'error',
+                {
+                    filesRules: [
+                        {
+                            filePattern: '**',
+                            rules: [
+                                {
+                                    format: ['{fileName}', '{FileName}', '{file_name}', '{FILE_NAME}'],
+                                    scope: 'fileExport',
+                                    selector: ['arrowFunction', 'class', 'enum', 'function', 'interface', 'type', 'variable', 'variableExpression'],
+                                },
+                            ],
+                        },
+                    ],
+                },
+            ],
         },
     },
     {

@@ -11,7 +11,7 @@ const files = execFileSync('tar', ['-tzf', archive], { encoding: 'utf8' }).trimE
 const decisions = globSync('decisions/*.md', { cwd: 'docs' }).sort();
 const docs = ['consumption.md', 'contributing.md', 'conventions.md', 'testing.md', ...decisions];
 
-const modules = ['cssConfig', 'eslintConfig', 'formatting', 'htmlConfig', 'index', 'jsonConfig', 'markdownConfig', 'structureConfig', 'typescriptConfig', 'ymlConfig'];
+const modules = ['cssConfig', 'eslintConfig', 'formatting', 'htmlConfig', 'index', 'jsonConfig', 'markdownConfig', 'typescriptConfig', 'ymlConfig'];
 const tooling = [...modules.map((file) => `eslintConfig/${file}`), 'vitestConfig/index', 'vitestConfig/setup', 'vitestConfig/vitestConfig'].flatMap((file) => [
     `dist/${file}.js`,
     `dist/${file}.d.ts`,
