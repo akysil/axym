@@ -2,7 +2,7 @@
 axym: major
 ---
 
-ESLint now checks that imports go through a folder's `index.ts` when it has one, as the conventions already ask. Files inside the folder must import each other directly:
+ESLint now checks that imports go through a folder's `index.ts` when it has one, as the conventions already ask. Code inside the folder must not import that `index.ts`:
 
 ```ts
 // Before: main.ts

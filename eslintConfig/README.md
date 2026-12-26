@@ -12,4 +12,4 @@ The type-aware throw rule covers literal throws. The preset keeps the Prettier p
 
 [matchFileName](rules/matchFileName.ts) checks that named exports are [named after their file](../docs/conventions.md#files-and-names). It skips default exports, `export *`, dotted namespaces such as `declare namespace A.B` and files with extra dots in their name.
 
-[importThroughBarrel](rules/importThroughBarrel.ts) checks that code outside a folder [imports through its `index.ts`](../docs/conventions.md#imports-and-barrels) and that code inside doesn't. It resolves imports with the project's compiler options, so path aliases work. It skips packages, JSON and files TypeScript can't resolve, such as CSS.
+[importThroughBarrel](rules/importThroughBarrel.ts) checks that code outside a folder [imports through its `index.ts`](../docs/conventions.md#imports-and-barrels) and that code inside doesn't. It resolves imports with the project's compiler options, so path aliases work. It skips packages, JSON, `require`, `vi.mock` paths, files TypeScript can't resolve, such as CSS, and files linted without type information.
