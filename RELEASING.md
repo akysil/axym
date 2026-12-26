@@ -2,7 +2,7 @@
 
 ## Version PR
 
-Run `npx changeset` for [consumer-facing changes](docs/consumption.md#version-policy). Build, then format the entry with `npm run lint -- --fix`. On pushes to main, **Version PR** collects pending entries into one PR. Review the version, lockfile, changelog, MIT license and CI results before merging. Merging the version PR [authorizes public npm publication](docs/decisions/0012-release-trigger.md).
+Run `npx changeset` for [consumer-facing changes](docs/consumption.md#version-policy). On pushes to main, **Version PR** collects pending entries into one PR. Review the version, lockfile, changelog, MIT license and CI results before merging. Merging the version PR [authorizes public npm publication](docs/decisions/0012-release-trigger.md).
 
 Install the release GitHub App with write access to contents and pull requests. Set the repository secret `RELEASE_APP_PRIVATE_KEY`, then set the variable `RELEASE_APP_CLIENT_ID` to enable automation.
 
