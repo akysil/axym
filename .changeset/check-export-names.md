@@ -6,14 +6,14 @@ ESLint now checks that each named export matches its file name exactly, as the c
 
 ```ts
 // Before: total.ts
-export type Fee = number;
-export function sum(items: number[], fee: Fee): number {}
-
-// After: Fee.ts
-export type Fee = number;
+export function sum(items: number[]): number {
+    return items.reduce((result, item) => result + item, 0);
+}
 
 // After: total.ts
-export function total(items: number[], fee: Fee): number {}
+export function total(items: number[]): number {
+    return items.reduce((result, item) => result + item, 0);
+}
 ```
 
 Where a framework dictates other names, turn the check off for those files:
