@@ -7,8 +7,8 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tsdoc from 'eslint-plugin-tsdoc';
 import tseslint from 'typescript-eslint';
 
+import { importThroughBarrel, matchFileName } from './rules/index.js';
 import { formatting } from './formatting.js';
-import { matchFileName } from './matchFileName.js';
 
 const sortOptions = { ignoreCase: true, order: 'asc', type: 'natural' } as const;
 const files = ['**/*.{ts,tsx,mts,cts}'];
@@ -105,8 +105,12 @@ export const typescriptConfig = defineConfig([
     },
     {
         files,
+        plugins: { axym: { rules: { 'import-through-barrel': importThroughBarrel, 'match-file-name': matchFileName } } },
+        rules: { 'axym/import-through-barrel': 'error' },
+    },
+    {
+        files,
         ignores: ['**/*.*.*'], // Tools dictate names such as vitest.config.ts
-        plugins: { axym: { rules: { 'match-file-name': matchFileName } } },
         rules: { 'axym/match-file-name': 'error' },
     },
     {
