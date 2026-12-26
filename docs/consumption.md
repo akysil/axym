@@ -2,19 +2,11 @@
 
 ## Pin one version
 
-Choose an exact dev dependency or a compatible range in `package.json`. Both use a committed `package-lock.json` to keep [tooling and guidance together](decisions/0004-consumption.md). Versions below are illustrative.
+Install an exact version or a compatible range and commit the lockfile, which keeps [tooling and guidance together](decisions/0004-consumption.md).
 
 ```sh
-npm install --save-dev --save-exact axym@1.2.3
+npm install --save-dev axym
 ```
-
-For a range, use `"axym": "^1.2.3"` in `devDependencies` and run `npm install`. Install ESLint and TypeScript within the ranges in [peerDependencies](../package.json).
-
-### Upgrade and roll back
-
-Each project upgrades independently. Within a range, `npm update axym` changes only the lockfile. To cross a major version, change the range too.
-
-Review the changelog, apply migrations and run local checks before merging. To roll back, revert the entire change, run `npm ci` and repeat the checks.
 
 ## Version policy
 
@@ -28,7 +20,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 ## Compose local settings
 
-Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
+Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
 
 ### TypeScript
 
@@ -40,7 +32,7 @@ In `tsconfig.json`, extend the shared defaults for strict type-checking with era
 }
 ```
 
-Override individual options in `compilerOptions`. Set `noEmit` to `false` when the compiler must produce output. Use `module: "NodeNext"` for Node.js module resolution.
+Set `noEmit` to `false` when the compiler must produce output. Use `module: "NodeNext"` for Node.js module resolution.
 
 The peer range covers TypeScript 5.9 and 6.0. When moving to 6.0, set the options whose [defaults changed](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/) if your project relied on them:
 
@@ -76,7 +68,7 @@ Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc`
 
 Use explicit values for YAML mappings, such as `pull_request: {}` in GitHub Actions workflows.
 
-Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prettier` rule uses `usePrettierrc: false`. Files listed in `.prettierignore` still skip formatting.
+The `prettier/prettier` rule uses `usePrettierrc: false`. Files listed in `.prettierignore` still skip formatting.
 
 ### Vitest
 
@@ -122,7 +114,7 @@ Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isol
 
 ## Agent instructions
 
-Keep `AGENTS.md` at the consumer root. For a nested installation, adapt the documentation link to the workspace. In this example, the last line is a local rule.
+Link to the installed docs from `AGENTS.md` and add local rules below, such as the last line here.
 
 ```md
 Follow the [installed standard](node_modules/axym/docs/) for conventions, testing and contributing.

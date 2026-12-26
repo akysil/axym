@@ -2,4 +2,4 @@
 axym: patch
 ---
 
-Drop the fallback documentation tag from the agent instructions. You can delete the lines in `AGENTS.md` that read the version from `package-lock.json`. Existing instructions keep working.
+Drop the fallback documentation tag and guidance that npm, ESLint or the rest of the docs already cover. In `AGENTS.md`, keep the link to the installed docs and delete the lines that read the version from `package-lock.json`, or any link to a release tag.
