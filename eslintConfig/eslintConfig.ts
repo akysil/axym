@@ -14,7 +14,7 @@ interface Options {
 
 export function eslintConfig({ ignores = [], overrides = [] }: Options = {}): ConfigObject[] {
     return defineConfig([
-        globalIgnores(['coverage/', 'dist/', 'CHANGELOG.md', 'package-lock.json', ...ignores]),
+        globalIgnores(['.changeset/', 'coverage/', 'dist/', 'CHANGELOG.md', 'package-lock.json', ...ignores]),
         typescriptConfig,
         cssConfig,
         htmlConfig,
