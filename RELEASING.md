@@ -2,17 +2,9 @@
 
 ## Version PR
 
-Run `npx changeset` for [consumer-facing changes](docs/consumption.md#version-policy). On pushes to main, **Version PR** collects pending entries into one PR. Review the version, lockfile, changelog, MIT license and CI results before merging. Merging the version PR [authorizes public npm publication](docs/decisions/0012-release-trigger.md).
+Run `npx changeset` in each PR with [consumer-facing changes](docs/consumption.md#version-policy) and commit the entry. CI rehearses versioning and publication. On pushes to main, **Version PR** collects pending entries into one PR. Review the version, lockfile, changelog, MIT license and CI results before merging. Merging the version PR [authorizes public npm publication](docs/decisions/0012-release-trigger.md).
 
 Install the release GitHub App with write access to contents and pull requests. Set the repository secret `RELEASE_APP_PRIVATE_KEY`, then set the variable `RELEASE_APP_CLIENT_ID` to enable automation.
-
-For manual preparation, run these commands on a branch from current main. For a rehearsal, use a disposable checkout and discard the changes.
-
-```sh
-npm ci
-npm run version:prepare
-npm run release:dry-run
-```
 
 ## Publishing setup
 
@@ -26,6 +18,6 @@ Compare registry integrity with the archive. Install the exact version in a clea
 
 ## Recovery
 
-For a manually prepared version or a failure before publication, first confirm the version is unpublished and no deployment is pending. As owner, dispatch **Release** on main with `publish axym@VERSION public FULL_MAIN_SHA`. This authorizes immediate publication after validation.
+For a failure before publication, first confirm the version is unpublished and no deployment is pending. As owner, dispatch **Release** on main with `publish axym@VERSION public FULL_MAIN_SHA`. This authorizes immediate publication after validation.
 
 If only GitHub failed, verify npm integrity and the authorized commit before completing the missing GitHub step with owner approval. Never move a tag or republish a version.

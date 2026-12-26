@@ -21,6 +21,4 @@ Rebuild after editing the ESLint configuration. ESLint loads the compiled packag
 
 `npm run check` runs TypeScript and ESLint. Use `npm run lint -- --fix` for formatting.
 
-Before review, also rehearse the version PR in a disposable checkout as described in the repository’s `RELEASING.md`.
-
 [Architecture and release constraints](docs/decisions/0001-package.md) · [MIT license](LICENSE) · [Changelog](CHANGELOG.md)
