@@ -113,6 +113,21 @@ export default vitestConfig({
 });
 ```
 
+Some frameworks run Vitest through their own builder. The preset still supplies the setup and thresholds, but the builder may control the coverage scope and test file patterns. For example, Angular measures bundled files, so `sources` alone reports 0%. Call `vitestConfig()` without `sources` and set the scope in the `test` target of `angular.json`:
+
+```json
+{
+    "builder": "@angular/build:unit-test",
+    "options": {
+        "coverageExclude": ["src/main.ts"],
+        "coverageInclude": ["src/**/*.ts"],
+        "runnerConfig": "vitest.config.ts"
+    }
+}
+```
+
+Confirm that the run fails when you add an untested file.
+
 For global test APIs, add `vitest/globals` to `compilerOptions.types`, e.g. `["node", "vitest/globals"]` for Node.js. Vitest isolates files and runs shared setup before local setup. Shared setup throws on `console.error`. Spy on it for expected errors.
 
 Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isolation).
