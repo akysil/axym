@@ -7,19 +7,21 @@ import ts from 'typescript';
 export const importThroughBarrel: Rule.RuleModule = {
     create(context) {
         const { filename, sourceCode } = context;
-        const { program } = sourceCode.parserServices as { program?: ts.Program };
-        if (!program) {
-            return {}; // Type-aware linting is off for this file
-        }
-        const options = program.getCompilerOptions();
-        const mode = program.getSourceFile(filename)?.impliedNodeFormat;
+        const { esTreeNodeToTSNodeMap: nodes, program } = sourceCode.parserServices as {
+            esTreeNodeToTSNodeMap: WeakMap<Rule.Node, ts.StringLiteral>;
+            program?: ts.Program;
+        };
+        const file = program?.getSourceFile(filename);
         const origin = dirname(filename);
 
         function check(node: Rule.Node): void {
-            if (node.type !== 'Literal' || typeof node.value !== 'string') {
+            // Without type-aware linting there is no program
+            if (!program || !file || node.type !== 'Literal' || typeof node.value !== 'string') {
                 return;
             }
-            const { resolvedModule } = ts.resolveModuleName(node.value, filename, options, ts.sys, undefined, undefined, mode);
+            const usage = nodes.get(node);
+            const mode = usage && program.getModeForUsageLocation(file, usage);
+            const { resolvedModule } = ts.resolveModuleName(node.value, filename, program.getCompilerOptions(), ts.sys, undefined, undefined, mode);
             if (!resolvedModule || resolvedModule.isExternalLibraryImport) {
                 return;
             }
@@ -37,7 +39,7 @@ export const importThroughBarrel: Rule.RuleModule = {
                 .slice(0, base === 'index.ts' ? -1 : undefined)
                 .find((path) => !/(^|\/)(\.\.)?$/.test(path) && existsSync(join(origin, path, 'index.ts')));
             if (barrel) {
-                context.report({ data: { path: barrel.startsWith('.') ? barrel : `./${barrel}` }, messageId: 'deep', node });
+                context.report({ data: { path: barrel.startsWith('..') ? barrel : `./${barrel}` }, messageId: 'deep', node });
             }
         }
 
