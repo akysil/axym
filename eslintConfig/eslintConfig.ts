@@ -14,8 +14,7 @@ interface Options {
 
 export function eslintConfig({ ignores = [], overrides = [] }: Options = {}): ConfigObject[] {
     return defineConfig([
-        // Matches only the files Changesets reads as entries.
-        globalIgnores(['.changeset/{,pre/}!(.*|AGENTS|CLAUDE|GEMINI|[Rr][Ee][Aa][Dd][Mm][Ee]).md', 'coverage/', 'dist/', 'CHANGELOG.md', 'package-lock.json', ...ignores]),
+        globalIgnores(['.changeset/', 'coverage/', 'dist/', 'CHANGELOG.md', 'package-lock.json', ...ignores]),
         typescriptConfig,
         cssConfig,
         htmlConfig,
