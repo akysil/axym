@@ -2,31 +2,11 @@
 
 ## Pin one version
 
-Choose an exact dev dependency or a compatible range in `package.json`. Both use a committed `package-lock.json` to keep [tooling and guidance together](decisions/0004-consumption.md). Versions below are illustrative.
+Install an exact version or a compatible range and commit the lockfile, which keeps [tooling and guidance together](decisions/0004-consumption.md).
 
 ```sh
-npm install --save-dev --save-exact axym@1.2.3
+npm install --save-dev axym
 ```
-
-For a range, use `"axym": "^1.2.3"` in `devDependencies` and run `npm install`. Install ESLint and TypeScript within the ranges in [peerDependencies](../package.json).
-
-### Verify the fallback tag
-
-The range tells npm which versions it may select. The locked version determines which [documentation tag](#agent-instructions) to use, even before installation.
-
-The command and agent example assume `package-lock.json` uses `lockfileVersion` 2 or later and Axym is installed at the repository root. For a workspace with its own nested installation, use its path relative to the lockfile in both places, e.g. `packages["apps/web/node_modules/axym"].version`.
-
-```sh
-node -p '"v" + require("./package-lock.json").packages["node_modules/axym"].version'
-```
-
-Open the [fallback documentation](#agent-instructions) at the printed tag. If `AGENTS.md` links directly to a release, check that its tag matches the output. Run `npm ci` and confirm that `npm ls axym --depth=0` reports the same version without the `v` prefix. For a workspace, pass `--workspace apps/web` to `npm ls` and check the link in that workspace’s instructions. Commit the dependency, lockfile, local configuration and agent instructions together.
-
-### Upgrade and roll back
-
-Each project upgrades independently. For example, if `npm update axym` moves the locked version from `1.2.3` to `1.2.4` within `^1.2.3`, leave `package.json` unchanged. The fallback tag becomes `v1.2.4`. If you keep a direct link such as `https://github.com/akysil/axym/tree/v1.2.3/docs` in `AGENTS.md`, replace `v1.2.3` with `v1.2.4` in the same change as the lockfile.
-
-Review the changelog, apply migrations, [verify the fallback tag](#verify-the-fallback-tag) and run local checks before merging. To roll back, revert the entire change, including the lockfile and any link update, then repeat verification and local checks.
 
 ## Version policy
 
@@ -40,7 +20,7 @@ One version covers the rules, examples and tooling. Judge impact on a compliant 
 
 ## Compose local settings
 
-Use the package defaults first. Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
+Local settings supply project details and apply [reviewed exceptions](contributing.md#conflicts-and-changes).
 
 ### TypeScript
 
@@ -52,7 +32,7 @@ In `tsconfig.json`, extend the shared defaults for strict type-checking with era
 }
 ```
 
-Override individual options in `compilerOptions`. Set `noEmit` to `false` when the compiler must produce output. Use `module: "NodeNext"` for Node.js module resolution.
+Set `noEmit` to `false` when the compiler must produce output. Use `module: "NodeNext"` for Node.js module resolution.
 
 The peer range covers TypeScript 5.9 and 6.0. When moving to 6.0, set the options whose [defaults changed](https://devblogs.microsoft.com/typescript/announcing-typescript-6-0/) if your project relied on them:
 
@@ -88,7 +68,7 @@ Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc`
 
 Use explicit values for YAML mappings, such as `pull_request: {}` in GitHub Actions workflows.
 
-Run `eslint .` to check and `eslint . --fix` to apply fixes. The `prettier/prettier` rule uses `usePrettierrc: false`. Files listed in `.prettierignore` still skip formatting.
+The `prettier/prettier` rule uses `usePrettierrc: false`. Files listed in `.prettierignore` still skip formatting.
 
 ### Vitest
 
@@ -134,19 +114,14 @@ Set up per-test stubs in `beforeEach`, after [automatic cleanup](testing.md#isol
 
 ## Agent instructions
 
-Keep `AGENTS.md` at the consumer root. For a nested installation, adapt the installed documentation link and [lockfile path](#verify-the-fallback-tag) to the workspace. In this example, the last line is a local rule.
+Link to the installed docs from `AGENTS.md` and add local rules below, such as the last line here.
 
 ```md
 Follow the [installed standard](node_modules/axym/docs/) for conventions, testing and contributing.
-If unavailable, read `packages["node_modules/axym"].version` from `package-lock.json` as VERSION.
-Use `https://github.com/akysil/axym/tree/v<VERSION>/docs` with that value.
-If the version or its docs are unavailable, report the problem. Never substitute a moving branch.
 Keep sample inputs in the unit’s `examples/` folder.
 ```
 
 Local commands, permissions, operational policy and extensions remain authoritative in their scope. The written standard for the locked version governs shared rules and takes precedence over existing patterns. An extension adds a role without changing the shared rules. Handle conflicts through [the exception process](contributing.md#conflicts-and-changes).
-
-Defer managed Markdown copies until direct access proves unreliable.
 
 ## Adopt in an existing project
 

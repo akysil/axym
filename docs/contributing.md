@@ -13,11 +13,11 @@ Branches are `type/issue-slug` with a [Conventional Commits](https://www.convent
 
 Trace the change from a caller's perspective. Report each actionable finding with severity, file and line where applicable, evidence, practical impact and a concrete correction. Cite the rule, failing case or reproduction that supports it. Separate optional suggestions from required fixes.
 
-Resolve findings with a correction and renewed verification or explain with evidence why no change is warranted. Reviewers check the resulting diff.
+Resolve findings with a correction and renewed verification or explain with evidence why no change is warranted.
 
 ## Conflicts and changes
 
-Apply the [documented rule](conventions.md#fundamentals) when existing code differs. An existing violation sets no precedent. Keep unrelated cleanup separate.
+Keep unrelated cleanup separate.
 
 For a project exception, propose the narrowest local deviation in a reviewed change. Cite the pinned rule, constraint, affected paths, rationale and condition for removal. Follow the rule until the exception is accepted under local policy. Keep project commands, permissions and workflow exceptions local.
 
