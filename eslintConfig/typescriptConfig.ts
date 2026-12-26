@@ -7,9 +7,8 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tsdoc from 'eslint-plugin-tsdoc';
 import tseslint from 'typescript-eslint';
 
+import { importThroughBarrel, matchFileName } from './rules/index.js';
 import { formatting } from './formatting.js';
-import { importThroughBarrel } from './importThroughBarrel.js';
-import { matchFileName } from './matchFileName.js';
 
 const sortOptions = { ignoreCase: true, order: 'asc', type: 'natural' } as const;
 const files = ['**/*.{ts,tsx,mts,cts}'];
