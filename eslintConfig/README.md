@@ -10,4 +10,4 @@ The TypeScript preset uses `@typescript-eslint/member-ordering` for alphabetical
 
 The type-aware throw rule covers literal throws. The preset keeps the Prettier plugin’s recommended exclusions for unsafe arrow fixes.
 
-`project-structure/file-composition` checks that exports are [named after their file](../docs/conventions.md#files-and-names). It accepts any casing and misses re-exports and destructured exports. The plugin's type declarations don't resolve under `NodeNext`, so this repository sets `skipLibCheck`.
+[matchFileName](matchFileName.ts) checks that named exports are [named after their file](../docs/conventions.md#files-and-names). It skips default exports and `export *`.

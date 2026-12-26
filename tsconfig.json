@@ -1,7 +1,6 @@
 {
     "compilerOptions": {
         "module": "NodeNext",
-        "skipLibCheck": true,
         "types": ["node"]
     },
     "extends": "axym/tsconfig.json",
