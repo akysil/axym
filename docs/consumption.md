@@ -64,6 +64,15 @@ export default eslintConfig({
 });
 ```
 
+Add `structureConfig` to check that each export is [named after its file](conventions.md#files-and-names). It skips names with extra dots, such as `total.test.ts`.
+
+```js
+import { eslintConfig, structureConfig } from 'axym/eslint';
+
+// ESLint finds this file by name and loads its default export.
+export default eslintConfig({ overrides: [structureConfig] });
+```
+
 Files matching `tsconfig*.json`, `jsconfig*.json`, `.vscode/*.json` or `*.jsonc` allow comments and trailing commas. ESLint removes trailing commas from `.json` files with `--fix`.
 
 Use explicit values for YAML mappings, such as `pull_request: {}` in GitHub Actions workflows.

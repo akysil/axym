@@ -9,6 +9,7 @@
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-perfectionist": "^5.14.0",
         "eslint-plugin-prettier": "^5.5.7",
+        "eslint-plugin-project-structure": "^3.14.7",
         "eslint-plugin-simple-import-sort": "^14.0.0",
         "eslint-plugin-tsdoc": "^0.5.3",
         "eslint-plugin-yml": "^3.10.1",
