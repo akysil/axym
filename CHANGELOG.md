@@ -1,5 +1,11 @@
 # axym
 
+## 1.1.2
+
+### Patch Changes
+
+- a16c61d: Skip `.changeset/` in ESLint. Quoted strings in fenced code and scoped package names in new entries no longer fail formatting. To keep checking the folder, add `!.changeset/` to `ignores`.
+
 ## 1.1.1
 
 ### Patch Changes
