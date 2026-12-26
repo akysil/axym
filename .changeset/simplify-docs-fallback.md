@@ -2,4 +2,4 @@
 axym: patch
 ---
 
-Replace the fallback documentation tag with `npm ci` in the agent instructions. In `AGENTS.md`, you can replace the lines that read the version from `package-lock.json` with "If it is missing, run `npm ci`." Existing instructions keep working.
+Drop the fallback documentation tag from the agent instructions. You can delete the lines in `AGENTS.md` that read the version from `package-lock.json`. Existing instructions keep working.

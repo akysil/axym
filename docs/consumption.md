@@ -126,7 +126,6 @@ Keep `AGENTS.md` at the consumer root. For a nested installation, adapt the docu
 
 ```md
 Follow the [installed standard](node_modules/axym/docs/) for conventions, testing and contributing.
-If it is missing, run `npm ci`.
 Keep sample inputs in the unit’s `examples/` folder.
 ```
 
