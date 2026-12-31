@@ -1,5 +1,23 @@
 # axym
 
+## 3.0.0
+
+### Major Changes
+
+- ef4d0f8: In barrels, replace folder-wide re-exports with the names you intend to expose. `axym/match-file-name` now skips `index.ts`.
+
+  ```ts
+  // Before
+  export * from "./models";
+
+  // After
+  export type { TextBox } from "./models";
+  ```
+
+### Patch Changes
+
+- 8b46722: Clarify how to apply “Every character must earn its place” during review.
+
 ## 2.0.0
 
 ### Major Changes
