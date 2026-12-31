@@ -11,6 +11,8 @@ Branches are `type/issue-slug` with a [Conventional Commits](https://www.convent
 
 ## Reviewing
 
+Remove every addition that nobody would miss, from the whole down to the word.
+
 Trace the change from a caller's perspective. Report each actionable finding with severity, file and line where applicable, evidence, practical impact and a concrete correction. Cite the rule, failing case or reproduction that supports it. Separate optional suggestions from required fixes.
 
 Resolve findings with a correction and renewed verification or explain with evidence why no change is warranted.
