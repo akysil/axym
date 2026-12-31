@@ -22,6 +22,7 @@ const modules = [
     'rules/importThroughBarrel',
     'rules/index',
     'rules/matchFileName',
+    'rules/tsdocSyntax',
     'typescriptConfig',
     'ymlConfig',
 ];
@@ -39,7 +40,9 @@ for (const [index, path] of decisions.entries()) {
 }
 assert.deepEqual(
     files.sort(),
-    ['CHANGELOG.md', 'LICENSE', 'README.md', 'compiler.json', 'package.json', ...tooling, ...docs.map((path) => `docs/${path}`)].map((path) => `package/${path}`).sort(),
+    ['CHANGELOG.md', 'LICENSE', 'README.md', 'compiler.json', 'dist/eslintConfig/markdown.LICENSE.md', 'package.json', ...tooling, ...docs.map((path) => `docs/${path}`)]
+        .map((path) => `package/${path}`)
+        .sort(),
 );
 assert.equal(import.meta.resolve(`${name}/tsconfig.json`), new URL('../compiler.json', import.meta.url).href);
 assert.equal(import.meta.resolve(`${name}/eslint`), new URL('../dist/eslintConfig/index.js', import.meta.url).href);

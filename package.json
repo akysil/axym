@@ -3,14 +3,14 @@
         "@eslint/css": "^2.0.1",
         "@eslint/js": "^10.0.1",
         "@eslint/json": "^2.1.0",
-        "@eslint/markdown": "^9.0.0",
         "@html-eslint/eslint-plugin": "^0.69.0",
+        "@microsoft/tsdoc": "^0.17.1",
+        "@microsoft/tsdoc-config": "^0.18.3",
         "@vitest/eslint-plugin": "1.6.27",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-perfectionist": "^5.14.0",
         "eslint-plugin-prettier": "^5.5.7",
         "eslint-plugin-simple-import-sort": "^14.0.0",
-        "eslint-plugin-tsdoc": "^0.5.3",
         "eslint-plugin-yml": "^3.10.1",
         "prettier": "^3.10.1",
         "typescript-eslint": "^8.74.0"
@@ -18,10 +18,12 @@
     "description": "Engineering conventions and tooling for TypeScript projects",
     "devDependencies": {
         "@changesets/cli": "^3.2.0",
+        "@eslint/markdown": "^9.1.0",
         "@types/node": "^24.19.5",
         "eslint": "^10.16.0",
         "jiti": "^2.7.0",
         "typescript": "~5.9.3",
+        "vite": "^8.4.4",
         "vitest": "^5.1.2"
     },
     "exports": {
@@ -55,7 +57,7 @@
     "private": false,
     "repository": "github:akysil/axym",
     "scripts": {
-        "build": "tsc -p tsconfig.build.json && npm pack",
+        "build": "tsc -p tsconfig.build.json && node scripts/buildMarkdown.ts && npm pack",
         "check": "npm run typecheck && npm run lint",
         "lint": "eslint .",
         "release:dry-run": "bash scripts/validateRelease.sh",

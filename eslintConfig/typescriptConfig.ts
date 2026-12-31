@@ -4,10 +4,9 @@ import { defineConfig } from 'eslint/config';
 import perfectionist from 'eslint-plugin-perfectionist';
 import compatible from 'eslint-plugin-prettier/recommended';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
-import tsdoc from 'eslint-plugin-tsdoc';
 import tseslint from 'typescript-eslint';
 
-import { importThroughBarrel, matchFileName } from './rules/index.js';
+import { importThroughBarrel, matchFileName, tsdocSyntax } from './rules/index.js';
 import { formatting } from './formatting.js';
 
 const sortOptions = { ignoreCase: true, order: 'asc', type: 'natural' } as const;
@@ -25,7 +24,7 @@ export const typescriptConfig = defineConfig([
         plugins: {
             perfectionist,
             'simple-import-sort': simpleImportSort,
-            tsdoc,
+            tsdoc: { rules: { syntax: tsdocSyntax } },
         },
         rules: {
             '@typescript-eslint/consistent-type-definitions': 'off',
