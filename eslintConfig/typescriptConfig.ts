@@ -110,7 +110,7 @@ export const typescriptConfig = defineConfig([
     },
     {
         files,
-        ignores: ['**/*.*.*'], // Tools dictate names such as vitest.config.ts
+        ignores: ['**/index.ts', '**/*.*.*'], // Tools dictate names such as vitest.config.ts
         rules: { 'axym/match-file-name': 'error' },
     },
     {
