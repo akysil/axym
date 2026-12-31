@@ -47,7 +47,7 @@ A retry limit chosen for tuning belongs in `CONFIG`. The same limit imposed by a
 
 ## Imports and barrels
 
-Give every unit folder and every `helpers/` and `models/` folder an `index.ts`. Re-export only public files using `export *`. Use named exports so they cross these boundaries.
+Give every unit folder and every `helpers/` and `models/` folder an `index.ts`. Use named exports. Re-export a public file with `export *`. From a folder, name each public export so additions stay internal by default.
 
 Import through a folder's barrel when importing from outside that folder. This applies at every boundary, including type-only imports and re-exports. From outside `render/`, target `render/index.ts`, even for a nested model. Inside `render/`, reference siblings directly and reach models through `models/index.ts`, including from the unit barrel. Use the spelling required by the resolver, e.g. `./render` with a bundler or `./render/index.js` for compiled Node ESM. Never import your own barrel. Where no barrel exists, use the file path, respecting any intervening barrels.
 
