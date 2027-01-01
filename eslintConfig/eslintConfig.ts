@@ -1,4 +1,4 @@
-import { type ConfigObject, defineConfig, globalIgnores } from 'eslint/config';
+import { ConfigObject, defineConfig, globalIgnores } from 'eslint/config';
 
 import { cssConfig } from './cssConfig.js';
 import { htmlConfig } from './htmlConfig.js';

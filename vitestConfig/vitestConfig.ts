@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 
-import { mergeConfig, type ViteUserConfig } from 'vitest/config';
+import { mergeConfig, ViteUserConfig } from 'vitest/config';
 
 interface Options {
     overrides?: ViteUserConfig;

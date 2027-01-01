@@ -1,4 +1,4 @@
-import type { Linter } from 'eslint';
+import { Linter } from 'eslint';
 import prettier from 'eslint-plugin-prettier';
 
 const formattingOptions = { endOfLine: 'auto', printWidth: 175, singleQuote: true, tabWidth: 4, trailingComma: 'all' };
