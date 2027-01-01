@@ -29,6 +29,7 @@ export const typescriptConfig = defineConfig([
         },
         rules: {
             '@typescript-eslint/consistent-type-definitions': 'off',
+            '@typescript-eslint/consistent-type-imports': ['error', { disallowTypeAnnotations: false, prefer: 'no-type-imports' }],
             '@typescript-eslint/explicit-function-return-type': 'error',
             '@typescript-eslint/explicit-module-boundary-types': 'error',
             '@typescript-eslint/member-ordering': [
