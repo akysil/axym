@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { dirname, join, parse, relative, sep } from 'node:path';
 
-import type { Rule } from 'eslint';
+import { Rule } from 'eslint';
 import ts from 'typescript';
 
 export const importThroughBarrel: Rule.RuleModule = {

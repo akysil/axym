@@ -1,6 +1,6 @@
 import { parse } from 'node:path';
 
-import type { Rule } from 'eslint';
+import { Rule } from 'eslint';
 
 export const matchFileName: Rule.RuleModule = {
     create(context) {
