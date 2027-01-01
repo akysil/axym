@@ -65,7 +65,7 @@ Sort object keys, interfaces, object types, unions and intersections in ascendin
 
 ## Functions
 
-Name functions with a `function` declaration. Arrows stay inline. Start a function's name with a verb, e.g. `getLatest` instead of `latest`.
+Name functions with a `function` declaration. Arrows stay inline. Start a function's name with a verb so calls read as actions, e.g. `getLatest` instead of `latest`.
 
 ## Parameters
 
