@@ -1,6 +1,6 @@
 # Testing
 
-[Place tests beside what they test](conventions.md#units), e.g. `total.test.ts` beside `total.ts`. Name the suite after the unit with `describe(total, …)` so renames carry through. Write one test for each way callers use the code, including relevant failure paths. Exercise the unit's own logic and mock its dependencies. Assert what callers rely on, never implementation details or values copied from the output.
+[Place tests beside what they test](conventions.md#units), e.g. `getTotal.test.ts` beside `getTotal.ts`. Name the suite after the unit with `describe(getTotal, …)` so renames carry through. Write one test for each way callers use the code, including relevant failure paths. Exercise the unit's own logic and mock its dependencies. Assert what callers rely on, never implementation details or values copied from the output.
 
 ## Fixture lifetime
 
@@ -14,29 +14,29 @@ For example, a total adds the current fee once to the sum of the items:
 ```ts
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { total } from './total';
+import { getTotal } from './getTotal';
 
 vi.mock('./fees', () => ({
-    fee: (): number => charge,
+    getFee: (): number => charge,
 }));
 
 let charge: number;
 let input: { items: number[] };
 
-describe(total, () => {
+describe(getTotal, () => {
     beforeEach(() => {
         charge = 2;
         input = { items: [3, 5] };
     });
 
     it('includes the standard fee', () => {
-        const actual = total(input);
+        const actual = getTotal(input);
         expect(actual).toBe(10);
     });
 
     it('omits a waived fee', () => {
         charge = 0;
-        expect(total(input)).toBe(8);
+        expect(getTotal(input)).toBe(8);
     });
 });
 ```

@@ -16,7 +16,7 @@ A unit consists of an entry file and its supporting files. Units can nest. Tests
 | Role   | Example path             | Purpose                                            |
 | ------ | ------------------------ | -------------------------------------------------- |
 | Entry  | `render.ts`              | Gives the unit its name                            |
-| Step   | `layout.ts`              | Performs a distinct stage of the unit's workflow   |
+| Step   | `placeText.ts`           | Performs a distinct stage of the unit's workflow   |
 | Helper | `helpers/measureText.ts` | Performs a stateless operation for a step          |
 | Model  | `models/TextBox.ts`      | Defines an exported type                           |
 | Barrel | `index.ts`               | Defines a folder's public surface                  |
@@ -65,7 +65,7 @@ Sort object keys, interfaces, object types, unions and intersections in ascendin
 
 ## Functions
 
-Name functions with a `function` declaration. Arrows stay inline.
+Name functions with a `function` declaration. Arrows stay inline. Start a function's name with a verb, e.g. `getLatest` instead of `latest`.
 
 ## Parameters
 
