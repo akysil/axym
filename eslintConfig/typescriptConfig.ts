@@ -7,7 +7,7 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import tsdoc from 'eslint-plugin-tsdoc';
 import tseslint from 'typescript-eslint';
 
-import { importThroughBarrel, matchFileName } from './rules/index.js';
+import { importThroughBarrel, matchFileName, putPropsAboveFunction } from './rules/index.js';
 import { formatting } from './formatting.js';
 
 const sortOptions = { ignoreCase: true, order: 'asc', type: 'natural' } as const;
@@ -106,8 +106,16 @@ export const typescriptConfig = defineConfig([
     },
     {
         files,
-        plugins: { axym: { rules: { 'import-through-barrel': importThroughBarrel, 'match-file-name': matchFileName } } },
-        rules: { 'axym/import-through-barrel': 'error' },
+        plugins: {
+            axym: {
+                rules: {
+                    'import-through-barrel': importThroughBarrel,
+                    'match-file-name': matchFileName,
+                    'put-props-above-function': putPropsAboveFunction,
+                },
+            },
+        },
+        rules: { 'axym/import-through-barrel': 'error', 'axym/put-props-above-function': 'error' },
     },
     {
         files,

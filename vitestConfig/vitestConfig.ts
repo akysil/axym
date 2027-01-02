@@ -2,12 +2,12 @@ import { fileURLToPath } from 'node:url';
 
 import { mergeConfig, ViteUserConfig } from 'vitest/config';
 
-type Options = {
+type Props = {
     overrides?: ViteUserConfig;
     sources?: readonly string[];
 };
 
-export function vitestConfig({ overrides = {}, sources = ['src/**/*.{ts,tsx,mts,cts}'] }: Options = {}): ViteUserConfig {
+export function vitestConfig({ overrides = {}, sources = ['src/**/*.{ts,tsx,mts,cts}'] }: Props = {}): ViteUserConfig {
     const defaults: ViteUserConfig = {
         test: {
             coverage: {

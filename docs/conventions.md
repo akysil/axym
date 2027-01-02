@@ -75,7 +75,15 @@ Name functions with a `function` declaration. Arrows stay inline. Start a functi
 
 ## Parameters
 
-A function with parameters takes one destructured object, unless a library or a fixed contract dictates its signature.
+A function with parameters takes one destructured object, unless a library or a fixed contract dictates its signature. Declare the object's type directly above the function, with only comments between them. Name it `Props` for an exported function and after the function otherwise, e.g. `FormatProps` for `format`. Overloaded functions and types that are imported, exported or used elsewhere are exempt.
+
+```ts
+type Props = { boxes: TextBox[] };
+/** Joins the boxes in reading order. */
+export function getText({ boxes }: Props): string {
+    return boxes.map(({ text }) => text).join(' ');
+}
+```
 
 ## Destructuring
 
