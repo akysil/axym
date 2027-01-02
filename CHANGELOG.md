@@ -1,5 +1,29 @@
 # axym
 
+## 4.0.0
+
+### Major Changes
+
+- 1f5ff64: ESLint now checks that imports omit the `type` keyword. Where a tool needs it, e.g. Node.js running the file without a build, first turn off `@typescript-eslint/consistent-type-imports` for the affected files. Then run `eslint . --fix`:
+
+  ```ts
+  // Before
+  import type { TextBox } from "./models";
+
+  // After
+  import { TextBox } from "./models";
+  ```
+
+- 22df13b: Start function names with a verb. Rename functions that don't, along with the files named after them:
+
+  ```ts
+  // Before: latest.ts
+  export function latest() {}
+
+  // After: getLatest.ts
+  export function getLatest() {}
+  ```
+
 ## 3.0.0
 
 ### Major Changes
