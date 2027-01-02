@@ -67,7 +67,7 @@ Sort object keys, interfaces, object types, unions and intersections in ascendin
 
 ## Object types
 
-Define object types with `type` so that declarations can't merge by accident. Use `interface` to extend another type, because `extends` reports conflicting properties, or to add to a library's type or a global one. Add to global types in a `.d.ts` file or `declare global`.
+Define object types with `type` so that declarations can't merge by accident. Use `interface` to extend another type, because `extends` reports conflicting properties, or to add to a library's type or a global one. Add to global types in a `.d.ts` file or, in a file with imports or exports, `declare global`.
 
 ## Functions
 
