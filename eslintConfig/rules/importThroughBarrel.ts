@@ -14,6 +14,11 @@ export const importThroughBarrel: Rule.RuleModule = {
         const file = program?.getSourceFile(filename);
         const origin = dirname(filename);
 
+        return {
+            ':matches(ExportAllDeclaration, ExportNamedDeclaration, ImportDeclaration, ImportExpression) > Literal.source': check,
+            'TSImportType > Literal.source': check,
+        };
+
         function check(node: Rule.Node): void {
             // Without type-aware linting there is no program
             if (!program || !file || node.type !== 'Literal' || typeof node.value !== 'string') {
@@ -42,11 +47,6 @@ export const importThroughBarrel: Rule.RuleModule = {
                 context.report({ data: { path: barrel.startsWith('..') ? barrel : `./${barrel}` }, messageId: 'deep', node });
             }
         }
-
-        return {
-            ':matches(ExportAllDeclaration, ExportNamedDeclaration, ImportDeclaration, ImportExpression) > Literal.source': check,
-            'TSImportType > Literal.source': check,
-        };
     },
     meta: {
         messages: {
