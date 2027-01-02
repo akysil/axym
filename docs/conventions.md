@@ -65,6 +65,10 @@ Sort object keys, interfaces, object types, unions and intersections in ascendin
 2. Constructor.
 3. Instance methods, then static methods, each public to protected to private.
 
+## Object types
+
+Define object types with `type`. Use `interface` to extend another type, because `extends` reports conflicting properties, or to add to a library's or global type.
+
 ## Functions
 
 Name functions with a `function` declaration. Arrows stay inline. Start a function's name with a verb so calls read as actions, e.g. `getLatest` instead of `latest`.

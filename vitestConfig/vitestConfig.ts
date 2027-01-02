@@ -2,10 +2,10 @@ import { fileURLToPath } from 'node:url';
 
 import { mergeConfig, ViteUserConfig } from 'vitest/config';
 
-interface Options {
+type Options = {
     overrides?: ViteUserConfig;
     sources?: readonly string[];
-}
+};
 
 export function vitestConfig({ overrides = {}, sources = ['src/**/*.{ts,tsx,mts,cts}'] }: Options = {}): ViteUserConfig {
     const defaults: ViteUserConfig = {

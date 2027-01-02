@@ -7,10 +7,10 @@ import { markdownConfig } from './markdownConfig.js';
 import { typescriptConfig } from './typescriptConfig.js';
 import { ymlConfig } from './ymlConfig.js';
 
-interface Options {
+type Options = {
     ignores?: readonly string[];
     overrides?: Parameters<typeof defineConfig>;
-}
+};
 
 export function eslintConfig({ ignores = [], overrides = [] }: Options = {}): ConfigObject[] {
     return defineConfig([

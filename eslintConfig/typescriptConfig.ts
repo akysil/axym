@@ -115,6 +115,19 @@ export const typescriptConfig = defineConfig([
         rules: { 'axym/match-file-name': 'error' },
     },
     {
+        files,
+        ignores: ['**/*.d.{ts,mts,cts}'], // Interfaces there can extend global types
+        rules: {
+            'no-restricted-syntax': [
+                'error',
+                {
+                    message: 'Use `type`, or `interface` with `extends`.',
+                    selector: 'TSInterfaceDeclaration[extends.length=0]:not(TSModuleBlock TSInterfaceDeclaration)',
+                },
+            ],
+        },
+    },
+    {
         extends: [vitest.configs.recommended],
         files: ['**/*.test.{ts,tsx,mts,cts}'],
         settings: { vitest: { typecheck: true } },
