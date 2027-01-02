@@ -6,32 +6,24 @@ ESLint now checks that object types use `type`. Keep `interface` to extend anoth
 
 ```ts
 // Before
-interface TextBox {
+export interface TextBox {
     width: number;
 }
+```
 
+```ts
 // After
-type TextBox = {
+export type TextBox = {
     width: number;
 };
 ```
 
 Converting an exported interface breaks projects that add to it.
 
-Move interfaces that add to global types into a `.d.ts` file or, in a file with imports or exports, `declare global`. Interfaces there and in `declare module` or a namespace aren't checked.
+Add to global types with `declare global` in a module. Interfaces there, in `declare module`, in a namespace and in declaration files aren't checked.
 
-If you pass your own selectors to `no-restricted-syntax`, they replace this check. To keep both, follow your setting with an override that adds the check outside declaration files:
+If you pass your own selectors to `no-restricted-syntax`, they replace this check in the files they cover. To keep both, add this selector to yours, except in declaration files:
 
-```js
-{
-    files: ['**/*.{ts,tsx,mts,cts}'],
-    ignores: ['**/*.d.{ts,mts,cts}'],
-    rules: {
-        'no-restricted-syntax': [
-            'error',
-            'WithStatement', // Your selectors
-            'TSInterfaceDeclaration[extends.length=0]:not(TSModuleBlock TSInterfaceDeclaration)',
-        ],
-    },
-},
+```text
+TSInterfaceDeclaration[extends.length=0]:not(TSModuleBlock TSInterfaceDeclaration)
 ```
