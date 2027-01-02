@@ -2,7 +2,7 @@
 'axym': major
 ---
 
-ESLint now checks that object types use `type`. Keep `interface` to extend another type or to add to a library's type or a global one. Convert the rest by hand, combining interfaces that merge first. If other projects may add to an exported interface, converting it breaks them:
+ESLint now checks that object types use `type`. Keep `interface` to extend another type or to add to a library's type or a global one. Convert the rest by hand, combining interfaces that merge first:
 
 ```ts
 // Before
@@ -15,6 +15,8 @@ type TextBox = {
     width: number;
 };
 ```
+
+Converting an exported interface breaks projects that add to it.
 
 Move interfaces that add to global types into a `.d.ts` file or, in a file with imports or exports, `declare global`. Interfaces there and in `declare module` or a namespace aren't checked.
 
