@@ -6,7 +6,8 @@ Put the main flow first and nested helper functions below it. Move helpers that 
 
 ```ts
 // Before
-export function renderAll({ boxes }: { boxes: TextBox[] }): string[] {
+type Props = { boxes: TextBox[] };
+export function renderAll({ boxes }: Props): string[] {
     function render({ text }: TextBox): string {
         return text.trim();
     }
@@ -17,7 +18,8 @@ export function renderAll({ boxes }: { boxes: TextBox[] }): string[] {
 
 ```ts
 // After
-export function renderAll({ boxes }: { boxes: TextBox[] }): string[] {
+type Props = { boxes: TextBox[] };
+export function renderAll({ boxes }: Props): string[] {
     return boxes.map(render);
 
     function render({ text }: TextBox): string {

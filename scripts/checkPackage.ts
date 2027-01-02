@@ -22,6 +22,7 @@ const modules = [
     'rules/importThroughBarrel',
     'rules/index',
     'rules/matchFileName',
+    'rules/putPropsAboveFunction',
     'typescriptConfig',
     'ymlConfig',
 ];
