@@ -20,9 +20,9 @@ export type TextBox = {
 
 Converting an exported interface breaks projects that add to it.
 
-Add to global types with `declare global` in a module. Interfaces there, in `declare module`, in a namespace and in declaration files aren't checked.
+Add to global types with `declare global` in a module. Interfaces there, in `declare module`, in a namespace and in `.d.ts`, `.d.mts` and `.d.cts` files aren't checked.
 
-If you pass your own selectors to `no-restricted-syntax`, they replace this check in the files they cover. To keep both, add this selector to yours, except in declaration files:
+If you pass your own selectors to `no-restricted-syntax`, they replace this check in the files they cover. To keep both, add this selector to yours, except in those declaration files:
 
 ```text
 TSInterfaceDeclaration[extends.length=0]:not(TSModuleBlock TSInterfaceDeclaration)
