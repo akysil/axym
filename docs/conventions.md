@@ -71,7 +71,7 @@ Define object types with `type` so that declarations can't merge by accident. Us
 
 ## Functions
 
-Name functions with a `function` declaration. Arrows stay inline. Start a function's name with a verb so calls read as actions, e.g. `getLatest` instead of `latest`.
+Name functions with a `function` declaration. Arrows stay inline. Start a function's name with a verb so calls read as actions, e.g. `getLatest` instead of `latest`. Put the main flow first and nested helper functions below it.
 
 ## Parameters
 
