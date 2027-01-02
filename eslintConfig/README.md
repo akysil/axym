@@ -16,4 +16,4 @@ The type-aware throw rule covers literal throws. The preset keeps the Prettier p
 
 [importThroughBarrel](rules/importThroughBarrel.ts) checks that code outside a folder [imports through its `index.ts`](../docs/conventions.md#imports-and-barrels) and that code inside doesn't. It resolves imports with the project's compiler options, so path aliases work. It skips packages, JSON, `require`, `vi.mock` paths, template literals, files TypeScript can't resolve, such as CSS, and files linted without type information.
 
-[putPropsAboveFunction](rules/putPropsAboveFunction.ts) checks that a `function` declaration with one destructured parameter has its type [directly above it](../docs/conventions.md#parameters) under the expected name. It skips merged interfaces, type parameters and types without a declaration in the file, such as `Pick<…>`.
+[putPropsAboveFunction](rules/putPropsAboveFunction.ts) checks that a `function` declaration with one destructured object parameter has its type [directly above it](../docs/conventions.md#parameters) under the expected name. It skips merged interfaces, type parameters and global types without type arguments, such as `MouseEvent`.
